@@ -1,0 +1,12 @@
+# Local agent & working scratch directories (never publish to public repo)
+.claude/
+enhanced_photos/
+assets/nokia225/
+assets/plates/
+assets/plates_curated_2026-11-24/
+assets/plates_measure/
+assets/arka-mark-2.svg
+assets/arka-mark-4.svg
+*.tmp
+*.bak
+.DS_Store

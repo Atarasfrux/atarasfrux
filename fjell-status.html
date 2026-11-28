@@ -1,5 +1,7 @@
 <title>FJELL — Engineered, Not Yet Built</title>
 <meta charset="utf-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' https://gc.zgo.at 'sha256-7/896sRDDRYbHkuzCgrxnPtpdmQDYaNNIUKwJwO8+Gc=' 'sha256-RENWjQNG3GXhNOF9twCIjwY7dJ7rpvU8feOc9Jj/HRc='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://mantaspagalys.goatcounter.com; connect-src 'self' https://mantaspagalys.goatcounter.com; font-src 'self'">
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://greifiks.org/fjell-status.html">
 <meta name="description" content="A modular Norwegian cabin, fully engineered down to real cutting files — 8 DXF, 9 STL, zero units built. Stated plainly, not oversold.">
@@ -240,6 +242,7 @@ footer{ margin-top:3rem; padding-top:1.5rem; border-top:1px solid var(--line); f
   });
 
   function setLang(lang){
+    if (!/^(en|no|lt)$/.test(lang)) lang = 'en';
     targets.forEach(function(el){
       var key = el.getAttribute('data-i18n');
       var dict = translations[lang];
@@ -261,7 +264,7 @@ footer{ margin-top:3rem; padding-top:1.5rem; border-top:1px solid var(--line); f
 
   var saved;
   try { saved = localStorage.getItem('site-lang'); } catch(e){}
-  if (saved && saved !== 'en') setLang(saved);
+  if (saved && /^(en|no|lt)$/.test(saved) && saved !== 'en') setLang(saved);
 })();
 
 (function(){
@@ -285,5 +288,4 @@ footer{ margin-top:3rem; padding-top:1.5rem; border-top:1px solid var(--line); f
   });
 })();
 </script>
-<script data-goatcounter="https://mantaspagalys.goatcounter.com/count"
-        async src="//gc.zgo.at/count.js"></script>
+<script data-goatcounter="https://mantaspagalys.goatcounter.com/count" async src="https://gc.zgo.at/count.js" crossorigin="anonymous" referrerpolicy="strict-origin-when-cross-origin"></script>

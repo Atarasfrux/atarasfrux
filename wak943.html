@@ -1,5 +1,7 @@
 <title>WAK943 — The Cost of Getting There</title>
 <meta charset="utf-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'self' https://formspree.io; script-src 'self' https://gc.zgo.at 'sha256-I63fDI+W49RvbRjT6fy33IqAML6TnS3UrgTICzSLB9w=' 'sha256-Lj5RRk2mQrrLkJ66IYX2QA8ylWIS7FFLHYfd1YiiAxk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://mantaspagalys.goatcounter.com; connect-src 'self' https://mantaspagalys.goatcounter.com https://formspree.io; font-src 'self'">
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://greifiks.org/wak943.html">
 <meta name="description" content="What it actually costs to make a boat seaworthy enough to cross an ocean, itemised and plainly stated.">
@@ -596,6 +598,17 @@ table.items td.cost{
   font-style:italic;
   margin:0 0 0.2rem;
 }
+.sr-only{
+  position:absolute;
+  width:1px;
+  height:1px;
+  padding:0;
+  margin:-1px;
+  overflow:hidden;
+  clip:rect(0,0,0,0);
+  white-space:nowrap;
+  border:0;
+}
 
 @media (max-width:520px){
   .masthead{flex-direction:column;align-items:flex-start;}
@@ -932,9 +945,10 @@ table.items td.cost{
     </button>
 
     <form class="message-form" id="bottleForm" action="https://formspree.io/f/mykqqzjg" method="POST" hidden>
-      <label>Name<input type="text" name="name" required></label>
-      <label>Email<input type="email" name="email" required></label>
-      <label>Message<textarea name="message" rows="4" required></textarea></label>
+      <input type="text" name="_gotcha" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label>Name<input type="text" name="name" maxlength="120" required></label>
+      <label>Email<input type="email" name="email" maxlength="180" required></label>
+      <label>Message<textarea name="message" rows="4" maxlength="4000" required></textarea></label>
       <button type="submit">Send it out</button>
     </form>
   </div>
@@ -1300,6 +1314,7 @@ table.items td.cost{
   });
 
   function setLang(lang){
+    if (!/^(en|no|lt)$/.test(lang)) lang = 'en';
     targets.forEach(function(el){
       var key = el.getAttribute('data-i18n');
       var dict = translations[lang];
@@ -1321,8 +1336,7 @@ table.items td.cost{
 
   var saved;
   try { saved = localStorage.getItem('site-lang'); } catch(e){}
-  if (saved && saved !== 'en') setLang(saved);
+  if (saved && /^(en|no|lt)$/.test(saved) && saved !== 'en') setLang(saved);
 })();
 </script>
-<script data-goatcounter="https://mantaspagalys.goatcounter.com/count"
-        async src="//gc.zgo.at/count.js"></script>
+<script data-goatcounter="https://mantaspagalys.goatcounter.com/count" async src="https://gc.zgo.at/count.js" crossorigin="anonymous" referrerpolicy="strict-origin-when-cross-origin"></script>

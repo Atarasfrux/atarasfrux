@@ -2,9 +2,10 @@
    One blue word (Stay / Likis / Bli / Fique) frames each actual piece of work, beside its title.
    Pressing it shows that work in full screen, which holds the page. Nothing else stops the clock.
    Includes seamless full-viewport fallback for iPhone Safari where HTMLElement.requestFullscreen is unsupported.
-   The collapse starts at the centre and spreads outward: the text turns porous and breaks into
-   particles. While a blue word is still visible it can be pressed, which rescues the page. After the
-   last word has gone, input does nothing until the page reaches zero and the site returns to its start.
+   The collapse starts at the centre and spreads outward as dark peat-amber (or warm peat-tea in light
+   mode) reflective water with basin-wall rebounds: text and media sink smoothly beneath the surface.
+   While a blue word is still visible it can be pressed, which rescues the page. After the
+   last word has gone, input does nothing until the page settles to pure zero and returns to its start.
    Active only when entered through the front page (index.html) (sessionStorage flag) or with ?entropy=1.
    Testing: ?idle=10 sets the clock in seconds (kept for the session). */
 (function () {
@@ -18,13 +19,13 @@
   if (!on) return;
 
   var CLOCK = 60000, DUR = 39000, HOME = "./";
-  try { var q = parseFloat(ss.getItem("greifiks-idle")); if (q > 0) CLOCK = q * 1000; } catch (e) {}
+  try { var q = parseFloat(ss.getItem("greifiks-idle")); if (isFinite(q) && q > 0) CLOCK = Math.max(5, Math.min(3600, q)) * 1000; } catch (e) {}
 
   var root = document.documentElement;
   function on_(name) { return new RegExp("/" + name + "(\\.html)?$").test(location.pathname); }
   var pageSlug = (location.pathname.split("/").pop() || "index").replace(/\.html$/, "") || "index";
   function track(ev) { if (window.greifiksTrack) window.greifiksTrack(ev + "/" + pageSlug, ev + ": " + pageSlug); }
-  var L = { en: ["Stay", "Leave"], lt: ["Likis", "Išeik"], nb: ["Bli", "Gå"], pt: ["Fique", "Saia"] };
+  var L = { en: ["Stay", "Leave"], lt: ["Likis", "Maukt"], nb: ["Bli", "Gå"], pt: ["Fique", "Saia"] };
   function lbl(i) { return (L[root.lang] || L.en)[i]; }
 
   /* ---------- styles: blue is the only colour on the site, and it means "stay with this work" ---------- */
@@ -59,8 +60,7 @@
     ".lightbox:fullscreen .lb-bar,.lightbox.fs-pseudo .lb-bar{top:0;}.lightbox:fullscreen .lb-foot,.lightbox.fs-pseudo .lb-foot{bottom:0;}",
     ".lightbox:fullscreen.ui-show .lb-bar,.lightbox:fullscreen.ui-show .lb-foot,.lightbox.fs-pseudo.ui-show .lb-bar,.lightbox.fs-pseudo.ui-show .lb-foot{opacity:1;}",
     /* the collapse layers */
-    "#entropy-veil{position:fixed;left:50%;top:50%;width:0;height:0;transform:translate(-50%,-50%);border-radius:50%;z-index:2147483645;pointer-events:none;}",
-    "#entropy-dust{position:fixed;inset:0;width:100vw;height:100vh;z-index:2147483646;pointer-events:none;}",
+    "#entropy-water{position:fixed;inset:0;width:100vw;height:100vh;z-index:2147483645;pointer-events:none;display:block;}",
     "#entropy-block{position:fixed;inset:0;z-index:2147483647;pointer-events:all;background:transparent;cursor:default;}",
     "#entropy-block.over-stay{cursor:pointer;}"
   ].join("");
@@ -236,8 +236,17 @@
   }, 250);
   window.greifiksClock = function () { return running ? -1 : Math.max(0, CLOCK - (performance.now() - start0)); };
 
-  /* ---------- the collapse ---------- */
-  var items = [], parts = [], S = null;
+  /* ---------- the collapse (dark peat-amber reflective liquid with Neumann wall rebound) ---------- */
+  var items = [], S = null;
+  var isLE = new Uint8Array(new Uint32Array([1]).buffer)[0] === 1;
+  function packRGBA(r, g, b, a) {
+    return isLE ? (((a << 24) | (b << 16) | (g << 8) | r) >>> 0) : (((r << 24) | (g << 16) | (b << 8) | a) >>> 0);
+  }
+  /* Same studio raking key light + half-vector as index.html */
+  var Lx = -0.40, Ly = -0.60, Lz = 0.69, lLen = Math.sqrt(Lx * Lx + Ly * Ly + Lz * Lz);
+  var Hx = Lx / lLen, Hy = Ly / lLen, Hz = Lz / lLen + 1, hLen = Math.sqrt(Hx * Hx + Hy * Hy + Hz * Hz);
+  Hx /= hLen; Hy /= hLen; Hz /= hLen;
+  var invOneMinusHz = 1 / (1 - Hz);
 
   function liveStay(x, y) {
     if (!S) return null;
@@ -248,7 +257,7 @@
       var it = null;
       for (var k = 0; k < items.length; k++) if (items[k].el === b || items[k].el.contains(b)) { it = items[k]; break; }
       if (!it) continue;
-      if ((t - it.delay) / it.len < 0.6) return b;
+      if ((t - it.delay) / it.len < 0.62) return b;
     }
     return null;
   }
@@ -265,54 +274,188 @@
     window.addEventListener(ev, guard, { capture: true, passive: false });
   });
 
-  var NF = 14;
-  function filters() {
-    if (document.getElementById("entropy-defs")) return;
-    var s = '<svg id="entropy-defs" width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true"><defs>';
-    for (var k = 1; k < NF; k++) {
-      var a = k / (NF - 1), thr = 0.3 + a * 0.5, sl = 22;
-      s += '<filter id="egp' + k + '" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">' +
-        '<feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="4" result="n"/>' +
-        '<feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 0 0 0 0" result="na"/>' +
-        '<feComponentTransfer in="na" result="m"><feFuncA type="linear" slope="' + sl + '" intercept="' + (0.5 - sl * thr).toFixed(2) + '"/></feComponentTransfer>' +
-        '<feComposite in="SourceGraphic" in2="m" operator="in" result="p"/>' +
-        '<feTurbulence type="turbulence" baseFrequency="0.05" numOctaves="2" seed="9" result="d"/>' +
-        '<feDisplacementMap in="p" in2="d" scale="' + (a * a * 46).toFixed(1) + '" xChannelSelector="R" yChannelSelector="G"/></filter>';
+  function pokePool(pool, gx, gy, amt, radPx) {
+    var W = pool.W, H = pool.H, cur = pool.cur, prev = pool.prev;
+    var rad = Math.max(4.5, radPx / pool.C);
+    var r0 = Math.ceil(rad), ix0 = Math.round(gx), iy0 = Math.round(gy);
+    for (var j = -r0; j <= r0; j++) {
+      var Y = iy0 + j; if (Y < 1 || Y >= H - 1) continue;
+      var dy = Y - gy;
+      for (var i = -r0; i <= r0; i++) {
+        var X = ix0 + i; if (X < 1 || X >= W - 1) continue;
+        var dx = X - gx, d = Math.sqrt(dx * dx + dy * dy); if (d >= rad) continue;
+        var w = 0.5 * (1 + Math.cos(Math.PI * d / rad)), dv = amt * w * w;
+        var idx = Y * W + X;
+        cur[idx] -= dv;
+        prev[idx] -= dv * 0.78;
+      }
     }
-    document.body.insertAdjacentHTML("beforeend", s + "</defs></svg>");
+  }
+
+  function initPool(vw, vh) {
+    var targetCells = 48000;
+    var C = Math.max(6, Math.round(Math.sqrt((vw * vh) / targetCells)));
+    var W = Math.max(64, Math.ceil(vw / C) + 2);
+    var H = Math.max(48, Math.ceil(vh / C) + 2);
+    /* Grid-invariant physics matching index.html identically (V_PX = 3.46 CSS px/step) */
+    var vCell = 3.46 / C;
+    var waveC2 = Math.min(1.60, (vCell * vCell) / 0.3);
+    var waveVisc = Math.max(0.014, waveC2 * 0.014);
+    var slopeGain = 3.2 * (5 / C);
+    var cv = document.createElement("canvas");
+    cv.id = "entropy-water";
+    cv.width = W; cv.height = H;
+    var ctx = cv.getContext("2d");
+    var img = ctx.createImageData(W, H);
+    var u32 = new Uint32Array(img.data.buffer);
+    var cur = new Float32Array(W * H), prev = new Float32Array(W * H), nxt = new Float32Array(W * H), ren = new Float32Array(W * H);
+    var radMap = new Float32Array(W * H);
+    var cx = W * 0.5, cy = H * 0.5;
+    for (var y = 0; y < H; y++) {
+      var dy = y - cy;
+      for (var x = 0; x < W; x++) {
+        var dx = x - cx;
+        radMap[y * W + x] = Math.sqrt(dx * dx + dy * dy);
+      }
+    }
+    var pool = {
+      cv: cv, ctx: ctx, img: img, u32: u32,
+      W: W, H: H, C: C, cx: cx, cy: cy, Rmax: Math.hypot(cx, cy) + 8,
+      c2: waveC2, visc: waveVisc, slopeGain: slopeGain,
+      cur: cur, prev: prev, nxt: nxt, ren: ren, radMap: radMap,
+      stepAcc: 0, nextPulse: 0, splashes: 0,
+      pulses: [0.09, 0.21, 0.34, 0.47, 0.61]
+    };
+    /* Identical opening center plunge as index.html (28px plunge + 52px meniscus rim) */
+    pokePool(pool, cx, cy, 1.45, 28);
+    pokePool(pool, cx, cy, -0.28, 52);
+    return pool;
+  }
+
+  function stepPool(pool, damp, rest) {
+    var W = pool.W, H = pool.H, cur = pool.cur, prev = pool.prev, nxt = pool.nxt;
+    var c2 = pool.c2, visc = pool.visc;
+    for (var y = 1; y < H - 1; y++) {
+      var row = y * W;
+      for (var x = 1, i = row + 1; x < W - 1; x++, i++) {
+        var lapC = 0.2 * (cur[i - 1] + cur[i + 1] + cur[i - W] + cur[i + W])
+                 + 0.05 * (cur[i - W - 1] + cur[i - W + 1] + cur[i + W - 1] + cur[i + W + 1])
+                 - cur[i];
+        var lapP = 0.2 * (prev[i - 1] + prev[i + 1] + prev[i - W] + prev[i + W])
+                 + 0.05 * (prev[i - W - 1] + prev[i - W + 1] + prev[i + W - 1] + prev[i + W + 1])
+                 - prev[i];
+        nxt[i] = (cur[i] + (cur[i] - prev[i]) * damp + c2 * lapC + visc * (lapC - lapP)) * rest;
+      }
+    }
+    /* Neumann basin-wall reflection: waves bounce off screen edges realistically back toward center */
+    var wEnd = W - 1, lastRow = (H - 1) * W, prevRow = (H - 2) * W;
+    for (var bx = 1; bx < wEnd; bx++) {
+      nxt[bx] = nxt[W + bx] * 0.994;
+      nxt[lastRow + bx] = nxt[prevRow + bx] * 0.994;
+    }
+    for (var by = 0; by < H; by++) {
+      var br = by * W;
+      nxt[br] = nxt[br + 1] * 0.994;
+      nxt[br + wEnd] = nxt[br + wEnd - 1] * 0.994;
+    }
+    pool.prev = cur; pool.cur = nxt; pool.nxt = prev;
+  }
+
+  function shadePool(pool, ep, light) {
+    var W = pool.W, H = pool.H, ren = pool.ren, u32 = pool.u32, radMap = pool.radMap, sg = pool.slopeGain;
+    var fp = ep <= 0.14 ? 0 : (ep >= 0.86 ? 1 : (ep - 0.14) / 0.72);
+    var poolR = fp * fp * (3 - 2 * fp) * (pool.Rmax + 26);
+    var fullFlood = ep >= 0.88;
+    var invSoft = 1 / Math.max(14, 180 / pool.C);
+    var flatDark = packRGBA(0, 0, 0, 255), flatLight = packRGBA(255, 254, 252, 255);
+
+    for (var y = 0; y < H; y++) {
+      var yu0 = y > 0 ? y - 1 : 0, yd0 = y < H - 1 ? y + 1 : H - 1;
+      var row = y * W, rowU = yu0 * W, rowD = yd0 * W;
+      for (var x = 0; x < W; x++) {
+        var xl0 = x > 0 ? x - 1 : 0, xr0 = x < W - 1 ? x + 1 : W - 1;
+        var i = row + x;
+        var h = ren[i];
+        var gx = 0.5 * (ren[row + xr0] - ren[row + xl0])
+               + 0.25 * (ren[rowU + xr0] - ren[rowU + xl0] + ren[rowD + xr0] - ren[rowD + xl0]);
+        var gy = 0.5 * (ren[rowD + x] - ren[rowU + x])
+               + 0.25 * (ren[rowD + xl0] - ren[rowU + xl0] + ren[rowD + xr0] - ren[rowU + xr0]);
+
+        var fa;
+        if (fullFlood) {
+          fa = 1;
+        } else if (fp <= 0) {
+          fa = 0;
+        } else {
+          /* Organic wave-perturbed tide edge (zero rigid geometric black circle) */
+          var edge = (radMap[i] - h * (450 / pool.C)) - poolR;
+          var s0 = 0.5 - edge * invSoft;
+          fa = s0 <= 0 ? 0 : (s0 >= 1 ? 1 : s0 * s0 * (3 - 2 * s0));
+        }
+
+        if (gx > -0.0012 && gx < 0.0012 && gy > -0.0012 && gy < 0.0012) {
+          if (fa <= 0.003) { u32[i] = 0; continue; }
+          if (fa >= 0.997) { u32[i] = light ? flatLight : flatDark; continue; }
+          var a0 = (fa * 255) | 0;
+          u32[i] = light ? packRGBA(255, 254, 252, a0) : packRGBA(0, 0, 0, a0);
+          continue;
+        }
+
+        var sx = -gx * sg, sy = -gy * sg;
+        var invL = 1 / Math.sqrt(1 + sx * sx + sy * sy);
+        var nx = sx * invL, ny = sy * invL, nz = invL;
+        var ndh = nx * Hx + ny * Hy + nz * Hz;
+        var rim = 1 - nz, rimP = rim * 0.36 + Math.sqrt(rim) * 0.64;
+
+        if (!light) {
+          var su = ndh > Hz ? (ndh - Hz) * invOneMinusHz : 0;
+          var ndh2 = -nx * Hx - ny * Hy + nz * Hz;
+          var su2 = ndh2 > Hz ? (ndh2 - Hz) * invOneMinusHz : 0;
+          var raw = su * su * 460 + su * 165 + su2 * su2 * 32 + rimP * 135;
+          var tv = (242 * raw / (165 + raw)) / 255;
+          var sky = su * su * 0.14;
+          var rr = Math.min(255, ((tv * 0.88 + sky) * 255) | 0);
+          var gg = Math.min(255, ((tv * (0.31 + 0.24 * tv) + sky * 0.82) * 255) | 0);
+          var bb = Math.min(255, ((tv * (0.05 + 0.13 * tv * tv) + sky * 0.52) * 255) | 0);
+          var wa = tv * 1.38; if (wa > 0.92) wa = 0.92;
+          var alpha = fa > wa ? fa : wa;
+          u32[i] = alpha <= 0.003 ? 0 : packRGBA(rr, gg, bb, (alpha * 255) | 0);
+        } else {
+          var sd = ndh < Hz ? (Hz - ndh) * invOneMinusHz : 0;
+          var suL = ndh > Hz ? (ndh - Hz) * invOneMinusHz : 0;
+          var sdP = sd > 0 ? sd * (0.90 * Math.sqrt(sd) + 0.10 * sd) : 0;
+          var rawL = sdP * 340 + rimP * 145;
+          var sh = (225 * rawL / (150 + rawL) - suL * suL * 24 - h * 5) / 255;
+          if (sh < 0) sh = 0; else if (sh > 0.88) sh = 0.88;
+          var rl = Math.max(0, Math.min(255, ((1 - sh * 0.62) * 255) | 0));
+          var gl = Math.max(0, Math.min(255, ((0.997 - sh * 0.82) * 255) | 0));
+          var bl = Math.max(0, Math.min(255, ((0.988 - sh * 0.94) * 255) | 0));
+          var waL = sh * 1.45; if (waL > 0.88) waL = 0.88;
+          var alphaL = fa > waL ? fa : waL;
+          u32[i] = alphaL <= 0.003 ? 0 : packRGBA(rl, gl, bl, (alphaL * 255) | 0);
+        }
+      }
+    }
+    pool.ctx.putImageData(pool.img, 0, 0);
   }
 
   function start() {
     running = true;
-    var col = root.getAttribute("data-theme") === "light" ? "#fff" : "#000";
     var blk = document.createElement("div"); blk.id = "entropy-block";
-    var veil = null, dust = null, ctx = null, dpr = Math.min(2, window.devicePixelRatio || 1);
+    var pool = null;
     if (!isTar) {
-      veil = document.createElement("div"); veil.id = "entropy-veil";
-      dust = document.createElement("canvas"); dust.id = "entropy-dust";
-      dust.width = innerWidth * dpr; dust.height = innerHeight * dpr;
-      var soft = Math.round(Math.min(innerWidth, innerHeight) * 0.1);
-      veil.style.background = col; veil.style.boxShadow = "0 0 " + soft + "px " + Math.round(soft * 0.4) + "px " + col;
-      document.body.appendChild(veil); document.body.appendChild(dust);
-      ctx = dust.getContext("2d");
+      pool = initPool(innerWidth, innerHeight);
+      document.body.appendChild(pool.cv);
     }
     document.body.appendChild(blk);
     blk.addEventListener("mousemove", function (e) { blk.classList.toggle("over-stay", !!liveStay(e.clientX, e.clientY)); });
 
-    S = { t0: performance.now(), col: col, veil: veil, dust: dust, blk: blk, ctx: ctx, dpr: dpr, raf: 0, end: 0, last: performance.now() };
+    S = { t0: performance.now(), pool: pool, blk: blk, raf: 0, end: 0, last: performance.now() };
     window.greifiksEntropy = { t0: S.t0, dur: DUR };
     try { window.dispatchEvent(new CustomEvent("greifiks-entropy", { detail: { dur: DUR } })); } catch (e) {}
 
     if (!isTar) {
-      filters(); collect();
-      var sh = veil.style.boxShadow;
-      veil.animate([
-        { width: "0px", height: "0px", boxShadow: sh, offset: 0 },
-        { width: "0px", height: "0px", boxShadow: sh, offset: 0.3 },
-        { width: innerWidth * 1.25 + "px", height: innerHeight * 1.25 + "px", boxShadow: sh, offset: 0.93 },
-        { width: innerWidth * 1.8 + "px", height: innerHeight * 1.8 + "px", boxShadow: sh, offset: 0.985 },
-        { width: innerWidth * 1.8 + "px", height: innerHeight * 1.8 + "px", boxShadow: "0 0 0 300vmax " + col, offset: 1 }
-      ], { duration: DUR, easing: "linear", fill: "forwards" });
+      collect(pool);
       S.raf = requestAnimationFrame(frame);
     }
 
@@ -329,22 +472,23 @@
     if (!S) return;
     track("rescue");
     clearTimeout(S.end); cancelAnimationFrame(S.raf);
-    if (S.veil) S.veil.remove(); if (S.dust) S.dust.remove(); if (S.blk) S.blk.remove();
+    if (S.pool && S.pool.cv) S.pool.cv.remove();
+    if (S.blk) S.blk.remove();
     items.forEach(function (it) {
       var st = it.el.style;
-      st.filter = it.o.filter; st.opacity = it.o.opacity; st.transform = it.o.transform; st.display = it.o.display;
+      st.opacity = it.o.opacity; st.transform = it.o.transform; st.display = it.o.display;
     });
-    items = []; parts = []; S = null;
+    items = []; S = null;
     window.greifiksEntropy = null;
     running = false; start0 = performance.now();
   }
 
-  function collect() {
+  function collect(pool) {
     var vh = innerHeight, picked = [];
     var all = document.body.querySelectorAll("h1,h2,h3,h4,p,li,a,button,span,img,video,figure,canvas,svg,blockquote,code,td,th,label,input,textarea,figcaption,hr");
     for (var i = 0; i < all.length; i++) {
       var el = all[i];
-      if (el.closest("#entropy-defs")) continue;
+      if (el.id === "entropy-water" || el.id === "entropy-block") continue;
       var r = el.getBoundingClientRect();
       if (r.width < 2 || r.height < 1 || r.bottom < 0 || r.top > vh || r.right < 0 || r.left > innerWidth) continue;
       var dup = false;
@@ -352,68 +496,77 @@
       if (!dup) picked.push(el);
     }
     var cx = innerWidth / 2, cy = vh / 2;
-    items = picked.map(function (el) {
+    items = picked.map(function (el, idx) {
       var st = el.style, cs = getComputedStyle(el);
-      var it = { el: el, o: { filter: st.filter, opacity: st.opacity, transform: st.transform, display: st.display } };
+      var it = { el: el, o: { opacity: st.opacity, transform: st.transform, display: st.display } };
       if (cs.display === "inline") st.display = "inline-block";
       var r = el.getBoundingClientRect();
       var dx = (Math.max(r.left, Math.min(cx, r.right)) - cx) / cx, dy = (Math.max(r.top, Math.min(cy, r.bottom)) - cy) / cy;
-      var d = Math.min(1, Math.sqrt(dx * dx + dy * dy) / 1.2);
-      it.len = DUR * (0.2 + Math.random() * 0.08);
-      it.delay = d * DUR * 0.66 + Math.random() * DUR * 0.03;
-      if (it.delay + it.len > DUR * 0.96) it.delay = DUR * 0.96 - it.len;
-      var mx = (r.left + r.right) / 2 - cx, my = (r.top + r.bottom) / 2 - cy, m = Math.hypot(mx, my) || 1;
-      it.ux = mx / m; it.uy = my / m;
-      it.r = r; it.k = 0; it.acc = 0; it.p = 0;
-      var media = /^(IMG|VIDEO|CANVAS|SVG|svg)$/.test(el.tagName);
-      it.c = media ? (S.col === "#000" ? "rgba(170,170,170," : "rgba(80,80,80,") : rgbaPrefix(cs.color);
-      it.total = Math.max(10, Math.min(media ? 900 : 420, r.width * r.height / (media ? 120 : 160)));
+      var d = Math.min(1, Math.sqrt(dx * dx + dy * dy) / 1.18);
+      it.len = DUR * (0.20 + Math.random() * 0.06);
+      it.delay = DUR * 0.12 + d * DUR * 0.62 + Math.random() * DUR * 0.02;
+      if (it.delay + it.len > DUR * 0.92) it.delay = DUR * 0.92 - it.len;
+      it.gx = (r.left + r.right) * 0.5 / pool.C;
+      it.gy = (r.top + r.bottom) * 0.5 / pool.C;
+      it.seed = idx * 1.37;
+      it.splashed = false;
       return it;
     });
   }
-  function rgbaPrefix(c) {
-    var m = c.match(/[\d.]+/g) || [128, 128, 128];
-    return "rgba(" + m[0] + "," + m[1] + "," + m[2] + ",";
-  }
 
+  var STEP = 1000 / 60;
   function frame(now) {
-    if (!S) return;
-    var t = now - S.t0, dt = Math.min(0.05, (now - S.last) / 1000); S.last = now;
+    if (!S || !S.pool) return;
+    var pool = S.pool;
+    var t = now - S.t0, ep = Math.min(1, t / DUR);
+    var dt = Math.min(34, Math.max(0, now - S.last));
+    if (dt > 15.0 && dt < 18.4) dt = STEP;
+    S.last = now;
+
+    /* Identical central peat-water pulse cadence as index.html */
+    while (pool.nextPulse < pool.pulses.length && ep >= pool.pulses[pool.nextPulse]) {
+      var amp = 0.88 - pool.nextPulse * 0.06;
+      pokePool(pool, pool.cx, pool.cy, amp, 32);
+      pool.nextPulse++;
+    }
+
+    /* Smooth liquid submersion of page elements (mirror of index.html emergence; zero B&W pixelation) */
+    var sec = t * 0.001;
     for (var i = 0; i < items.length; i++) {
       var it = items[i], p = (t - it.delay) / it.len;
-      if (p <= 0 || it.p >= 1) continue;
-      p = Math.min(1, p);
-      var k = Math.min(NF - 1, Math.floor(p * NF));
-      if (k !== it.k) { it.k = k; it.el.style.filter = k ? "url(#egp" + k + ")" : ""; }
-      var push = p * p * 18;
-      it.el.style.transform = "translate(" + (it.ux * push).toFixed(1) + "px," + (it.uy * push).toFixed(1) + "px)";
-      it.el.style.opacity = p > 0.7 ? Math.max(0, 1 - (p - 0.7) / 0.3).toFixed(3) : "";
-      it.acc += it.total * (p - it.p) * (0.4 + 1.2 * p);
-      it.p = p;
-      while (it.acc >= 1 && parts.length < 6000) {
-        it.acc -= 1;
-        var sp = 14 + Math.random() * 60, a = (Math.random() - 0.5) * 1.4;
-        var vx = it.ux * Math.cos(a) - it.uy * Math.sin(a), vy = it.ux * Math.sin(a) + it.uy * Math.cos(a);
-        parts.push({ x: it.r.left + Math.random() * it.r.width + it.ux * push, y: it.r.top + Math.random() * it.r.height + it.uy * push,
-          vx: vx * sp, vy: vy * sp, life: 0, max: 1.4 + Math.random() * 2.2, s: Math.random() < 0.8 ? 1 : 1.8, c: it.c });
+      if (p <= 0) continue;
+      if (p > 1) p = 1;
+      if (!it.splashed && p >= 0.22) {
+        it.splashed = true;
+        if (pool.splashes < 14) {
+          pool.splashes++;
+          pokePool(pool, it.gx, it.gy, 0.52, 26);
+        }
       }
-      if (it.acc > 50) it.acc = 50;
+      var sink = p * p * 20;
+      var sway = Math.sin(sec * 2.1 + it.seed) * p * 3.2;
+      it.el.style.transform = "translate3d(" + sway.toFixed(1) + "px," + sink.toFixed(1) + "px,0)";
+      it.el.style.opacity = Math.max(0, 1 - p * p * 1.05).toFixed(3);
     }
-    var ctx = S.ctx, dpr = S.dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.clearRect(0, 0, innerWidth, innerHeight);
-    var keep = [];
-    for (var j = 0; j < parts.length; j++) {
-      var p2 = parts[j];
-      p2.life += dt; if (p2.life >= p2.max) continue;
-      p2.vx *= 1 + dt * 0.35; p2.vy *= 1 + dt * 0.35;
-      p2.x += p2.vx * dt; p2.y += p2.vy * dt;
-      var al = (1 - p2.life / p2.max); al = al * al * 0.9;
-      ctx.fillStyle = p2.c + al.toFixed(3) + ")";
-      ctx.fillRect(p2.x, p2.y, p2.s, p2.s);
-      keep.push(p2);
+
+    /* Fixed-timestep wave simulation with exact same damping & tail parameters as index.html */
+    var tail = ep > 0.78 ? (ep - 0.78) / 0.22 : 0;
+    var damp = 0.9962 - tail * tail * 0.095;
+    var rest = 0.9997 - tail * tail * 0.085;
+    pool.stepAcc = Math.min(pool.stepAcc + dt, STEP * 2.2);
+    var steps = 0;
+    while (pool.stepAcc >= STEP && steps < 2) {
+      stepPool(pool, damp, rest);
+      pool.stepAcc -= STEP;
+      steps++;
     }
-    parts = keep;
+    var alpha = Math.min(1, pool.stepAcc / STEP), invA = 1 - alpha;
+    var cur = pool.cur, prev = pool.prev, ren = pool.ren;
+    for (var k = 0; k < cur.length; k++) ren[k] = prev[k] * invA + cur[k] * alpha;
+
+    var light = root.getAttribute("data-theme") === "light";
+    shadePool(pool, ep, light);
+
     S.raf = requestAnimationFrame(frame);
   }
 })();

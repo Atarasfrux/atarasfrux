@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' https://gc.zgo.at 'sha256-q5EeXFhUpt/ar1eVNVfv9AK/dht/DmUzIhpbzbjgQaI='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https://mantaspagalys.goatcounter.com; connect-src 'self' https://mantaspagalys.goatcounter.com; font-src 'self' https://fonts.gstatic.com">
 <meta name="darkreader-lock">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="author" content="Mantas Pagalys">
@@ -22,6 +24,7 @@
 
 <title>ARKA · From temporary to permanent</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -135,7 +138,7 @@ details.fold[open]>summary::after{content:" \2212"}
 </style>
 </head>
 <body>
-<div class="nav"><a href="archive.html" style="font-size:13px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:6px 12px;text-decoration:none">&larr; Vault</a><a href="arka_kalkulator.html" style="font-size:13px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:6px 12px;text-decoration:none">Calculator</a><a href="arka_no.html" hreflang="nb" lang="nb" style="font-size:13px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:6px 12px;text-decoration:none">Norsk</a><button id="theme" aria-label="Toggle theme">Light / dark</button><button onclick="window.print()">Print</button></div>
+<div class="nav"><a href="archive.html" style="font-size:13px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:6px 12px;text-decoration:none">&larr; Vault</a><a href="arka_kalkulator.html" style="font-size:13px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:6px 12px;text-decoration:none">Calculator</a><a href="arka_no.html" hreflang="nb" lang="nb" style="font-size:13px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:6px 12px;text-decoration:none">Norsk</a><button id="theme" aria-label="Toggle theme">Light / dark</button><button id="btn-print" type="button">Print</button></div>
 <div class="tip" id="tip" role="tooltip"></div>
 <main class="deck">
 
@@ -401,6 +404,8 @@ details.fold[open]>summary::after{content:" \2212"}
     const next = dark ? "light" : "dark"; root.setAttribute("data-theme",next);
     try{localStorage.setItem(KEY,next);}catch(e){}
   };
+  const printBtn=document.getElementById("btn-print");
+  if(printBtn)printBtn.addEventListener("click",()=>{window.print();});
   const tip=document.getElementById("tip");
   function show(e,t){tip.textContent=t;tip.style.opacity=1;tip.style.left=Math.min(e.clientX+14,innerWidth-300)+"px";tip.style.top=(e.clientY+14)+"px";}
   function hide(){tip.style.opacity=0;}
@@ -453,6 +458,6 @@ details.fold[open]>summary::after{content:" \2212"}
   ],{max:42,aria:"Homes per 10 M kr donor money"});
 })();
 </script>
-<script data-goatcounter="https://mantaspagalys.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script data-goatcounter="https://mantaspagalys.goatcounter.com/count" async src="https://gc.zgo.at/count.js" crossorigin="anonymous" referrerpolicy="strict-origin-when-cross-origin"></script>
 </body>
 </html>

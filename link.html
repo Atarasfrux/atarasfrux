@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'self' https://formspree.io; script-src 'self' https://gc.zgo.at 'sha256-9gVFhQquu4mgzLeQzrL8/Y5bVS+ET2jAxPZ5gVU0h5w='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https://mantaspagalys.goatcounter.com; connect-src 'self' https://mantaspagalys.goatcounter.com https://formspree.io; font-src 'self' https://fonts.gstatic.com">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Back · Mantas Pagalys</title>
 <meta name="description" content="Direct message to Mantas Pagalys.">
@@ -13,8 +15,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css?v=10">
-<script src="assets/theme.js?v=11"></script>
-<script src="assets/entropy.js?v=12"></script>
+<script src="assets/theme.js?v=12"></script>
+<script src="assets/entropy.js?v=13"></script>
 <style>
 body.link-page {
   display: flex;
@@ -153,17 +155,18 @@ body.link-page footer.colophon {
 
   <section class="form-sheet" aria-label="Direct message">
     <form class="msg-form" id="back-form" action="https://formspree.io/f/mykqqzjg" method="POST">
+      <input type="text" name="_gotcha" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true">
       <label>
         <span data-i18n="f_name">Name</span>
-        <input type="text" name="name" autocomplete="name" required>
+        <input type="text" name="name" autocomplete="name" maxlength="120" required>
       </label>
       <label>
         <span data-i18n="f_email">Email</span>
-        <input type="email" name="email" autocomplete="email" required>
+        <input type="email" name="email" autocomplete="email" maxlength="180" required>
       </label>
       <label>
         <span data-i18n="f_msg">Message</span>
-        <textarea name="message" rows="5" required></textarea>
+        <textarea name="message" rows="5" maxlength="4000" required></textarea>
       </label>
       <button type="submit" class="btn-ink" data-i18n="f_send">Send</button>
     </form>
@@ -186,9 +189,9 @@ body.link-page footer.colophon {
     lt: {
       page_title: "Atliepk · Mantas Pagalys",
       nav_index: "Rodyklė", nav_dossier: "Bio", nav_mech: "Forma",
-      nav_writing: "Rašalas", nav_images: "Objektyvas", nav_archive: "Saugykla", nav_link: "Atliepk",
-      h1: "Žinutė", f_name: "Vardas", f_email: "El. paštas", f_msg: "Žinutė", f_send: "Siųsti",
-      support_note: "Viskas čia atvira. Dėl atspaudų ar darbų rašykite aukščiau, arba prisidėkite.",
+      nav_writing: "Rašalas", nav_images: "Lęšis", nav_archive: "Klėtis", nav_link: "Atliepk",
+      h1: "Žinia", f_name: "Vardas", f_email: "Paštas", f_msg: "Žodis", f_send: "Duoti žinią",
+      support_note: "Viskas čia atvira. Dėl atspaudų ar darbų duok žinią aukščiau arba atliepk tiesiai.",
       support_cta: "Gryna pagautė &middot; Revolut &nearr;"
     },
     pt: {
@@ -236,6 +239,6 @@ body.link-page footer.colophon {
   });
 })();
 </script>
-<script data-goatcounter="https://mantaspagalys.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script data-goatcounter="https://mantaspagalys.goatcounter.com/count" async src="https://gc.zgo.at/count.js" crossorigin="anonymous" referrerpolicy="strict-origin-when-cross-origin"></script>
 </body>
 </html>

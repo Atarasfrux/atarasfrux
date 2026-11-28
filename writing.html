@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' https://gc.zgo.at 'sha256-Y/GtzQMGW/n2i3Rm3GjazH84GGEIOBVHeGokWgjyfsg='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https://mantaspagalys.goatcounter.com; connect-src 'self' https://mantaspagalys.goatcounter.com; font-src 'self' https://fonts.gstatic.com">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ink · Mantas Pagalys</title>
 <meta name="description" content="Selected excerpts from Antinovelė and eight bilingual fragments by Mantas Pagalys.">
@@ -13,8 +15,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Jost:wght@300;400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css?v=10">
-<script src="assets/theme.js?v=11"></script>
-<script src="assets/entropy.js?v=12"></script>
+<script src="assets/theme.js?v=12"></script>
+<script src="assets/entropy.js?v=13"></script>
 <style>
 main.wrap {
   width: min(680px, 100%);
@@ -305,16 +307,16 @@ main.wrap {
   var LT = {
     page_title: "Rašalas · Mantas Pagalys",
     nav_index: "Rodyklė", nav_dossier: "Bio", nav_mech: "Forma",
-    nav_writing: "Rašalas", nav_images: "Objektyvas", nav_archive: "Saugykla", nav_link: "Atliepk",
+    nav_writing: "Rašalas", nav_images: "Lęšis", nav_archive: "Klėtis", nav_link: "Atliepk",
     h1: "Rašalas",
     toc_1: "I &middot; Ežeras ir penkiasdešimt kilometrų",
     toc_2: "II &middot; eval-no route to host",
-    toc_3: "III &middot; Devyni fragmentai",
+    toc_3: "III &middot; Devynios nuotrupos",
     t1: "Ežeras ir penkiasdešimt kilometrų",
     src_1: "Antinovelė &middot; Rankraštis",
     src_2: "Antinovelė &middot; Rankraštis",
     t3: "The Sea Keeps Giving",
-    src_3: "Lietuviškas originalas &middot; Devyni fragmentai",
+    src_3: "Lietuviškas pirminis tekstas &middot; Devynios nuotrupos",
     prose_1:
       "<p>Kaimas žemėlapyje, bet kaimo nėra, tik vietoje vieškelio išasfaltuotas keliukas per mišką į vieną naują sodybą, per visą ežero ilgį irstosi jaunas vyras su „Helly Hansen“ striuke ir slidininko kepure, kaip iš „Lego“ figūrų sudėliotas spalvingas žaislas, gyventojų cenzas cariniuose bažnytiniuose metrikuose 1905. Gyventojų skaičius nulinis.</p>" +
       "<p>Faksimilės bažnytinėse knygose, su metrikais susipažinau, kunigo parašas. Vanduo juodas kaip veidrodis, po vandeniu, sako, paskendęs varpas, kiti kalba, kad vokiečių tankas su visa įgula bandė pervažiuoti ir nugarmėjo po karo.</p>" +
@@ -351,10 +353,10 @@ main.wrap {
       "<div class=\"frag\"><p class=\"frag-text\">Mirtis nebus nugalėta, po didele tuopa pasiklojęs, užmigo budriai, naktimis staiga pakeldamas galvą.</p></div>" +
       "<div class=\"frag\"><p class=\"frag-text\">Svarbu nepasiduoti ir suvokti, jog tai esu ne aš, jog tai yra mano protas, jog tai yra mano ego, kuris nenori pasiduoti, kuris priešinasi, kuris priešinasi.</p></div>",
     bib_1_h: "Rankraštis",
-    bib_1_p: "<em>Antinovelė</em> (~30 000 žodžių, lietuvių k.). Ištraukos paprašius.",
-    bib_2_h: "Publikacijos",
+    bib_1_p: "<em>Antinovelė</em> (~30 000 žodžių, lietuvių k.). Nuotrupos paprašius.",
+    bib_2_h: "Spaudoje",
     bib_2_p: "<em>The Big Issue</em> (Londonas, 2006–2012); <em>Širvinta</em> (2009).",
-    bib_3_h: "Studijos",
+    bib_3_h: "Mokslai",
     bib_3_p: "Režisūra (LMTA, 2001–2004); lietuvių filologija (VU, 2012–2016, 2 kursai); režisieriaus asistentas, <em>Menų spaustuvė</em>."
   };
 
@@ -473,6 +475,6 @@ main.wrap {
   if (window.greifiksI18n) window.greifiksI18n({ lt: LT, no: NO, pt: PT });
 })();
 </script>
-<script data-goatcounter="https://mantaspagalys.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script data-goatcounter="https://mantaspagalys.goatcounter.com/count" async src="https://gc.zgo.at/count.js" crossorigin="anonymous" referrerpolicy="strict-origin-when-cross-origin"></script>
 </body>
 </html>

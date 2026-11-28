@@ -12,8 +12,8 @@
   function syncThemeBtn() {
     var cur = root.getAttribute("data-theme") === "light" ? "light" : "dark";
     var l = (root.lang || "en").toLowerCase();
-    var lightLbl = l === "lt" ? "Šviesi" : ((l === "no" || l === "nb") ? "Lys" : (l === "pt" ? "Claro" : "Light"));
-    var darkLbl = l === "lt" ? "Tamsi" : ((l === "no" || l === "nb") ? "Mørk" : (l === "pt" ? "Escuro" : "Dark"));
+    var lightLbl = l === "lt" ? "Šviesa" : ((l === "no" || l === "nb") ? "Lys" : (l === "pt" ? "Claro" : "Light"));
+    var darkLbl = l === "lt" ? "Tamsa" : ((l === "no" || l === "nb") ? "Mørk" : (l === "pt" ? "Escuro" : "Dark"));
     var btns = document.querySelectorAll("[data-theme-set]");
     for (var i = 0; i < btns.length; i++) {
       var target = btns[i].getAttribute("data-theme-set");

@@ -2,6 +2,8 @@
 <html lang="nb">
 <head>
 <meta charset="utf-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' https://gc.zgo.at 'sha256-cmLV4V/4wxqSYPQiO1T24DesgeyMfsl8JUve4PdSHuA='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https://mantaspagalys.goatcounter.com; connect-src 'self' https://mantaspagalys.goatcounter.com; font-src 'self' https://fonts.gstatic.com">
 <meta name="darkreader-lock">
 <meta name="robots" content="noindex, nofollow, noai, noimageai">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -161,13 +163,21 @@ b,strong{font-weight:500}
   function loadHash(){
     const raw=(location.hash||"").replace(/^#/,"");
     if(!raw||raw.indexOf("=")===-1)return false;
-    const map={};
-    raw.split("&").forEach(kv=>{const eq=kv.indexOf("=");if(eq>0)map[kv.slice(0,eq)]=decodeURIComponent(kv.slice(eq+1));});
+    const map=Object.create(null);
+    raw.split("&").forEach(kv=>{const eq=kv.indexOf("=");if(eq>0){try{map[kv.slice(0,eq)]=decodeURIComponent(kv.slice(eq+1));}catch(e){}}});
     FIELDS.forEach(([k,id])=>{
       if(!(k in map))return;
       const el=$(id);
       if(el.tagName==="SELECT"){if([].some.call(el.options,o=>o.value===map[k]))el.value=map[k];}
-      else{const num=parseFloat(map[k]);if(isFinite(num))el.value=String(num);}
+      else{
+        let num=parseFloat(map[k]);
+        if(isFinite(num)){
+          const mn=parseFloat(el.min), mx=parseFloat(el.max);
+          if(isFinite(mn)&&num<mn)num=mn;
+          if(isFinite(mx)&&num>mx)num=mx;
+          el.value=String(num);
+        }
+      }
     });
     if(map.l==="en"&&document.documentElement.lang!=="en") setLang(true,false);
     else if(map.l==="nb"&&document.documentElement.lang!=="nb") setLang(false,false);
@@ -203,6 +213,6 @@ b,strong{font-weight:500}
   calc();
 })();
 </script>
-<script data-goatcounter="https://mantaspagalys.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script data-goatcounter="https://mantaspagalys.goatcounter.com/count" async src="https://gc.zgo.at/count.js" crossorigin="anonymous" referrerpolicy="strict-origin-when-cross-origin"></script>
 </body>
 </html>

@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' https://gc.zgo.at 'sha256-nTpcOerXUlgKE+dWnUcyq7T7Zk4Qr1l7ZmsFOLafW/0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https://mantaspagalys.goatcounter.com; connect-src 'self' https://mantaspagalys.goatcounter.com; font-src 'self' https://fonts.gstatic.com">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mantas Pagalys</title>
 <meta name="description" content="Mantas Pagalys. Bio, Form, Ink, Lens, Vault, and Back.">
@@ -21,8 +23,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400&display=swap" rel="stylesheet">
-<script src="assets/theme.js?v=11"></script>
-<script src="assets/entropy.js?v=12"></script>
+<script src="assets/theme.js?v=12"></script>
+<script src="assets/entropy.js?v=13"></script>
 <style>
 html { --bg: #000; --ink: #f2efe8; --dim: rgba(242,239,232,0.42); }
 html[data-theme="light"] { --bg: #fff; --ink: #0a0a0a; --dim: rgba(10,10,10,0.42); }
@@ -97,9 +99,9 @@ html.still canvas { display: none; }
 <script>
 (function () {
   window.greifiksI18n({
-    lt: { nav_index: "Rodyklė", c1_t: "Bio", c1_m: "2006&ndash;2026", c2_t: "Forma", c2_m: "Mechanika ir karkasas",
-      c3_t: "Rašalas", c3_m: "Antinovelė &middot; Fragmentai", c4_t: "Objektyvas", c4_s1: "Kadrai", c4_s2: "Filmas",
-      c5_t: "Saugykla", c5_m: "ARKA", c6_t: "Atliepk", c6_m: "Žinutė &middot; Parama" },
+    lt: { nav_index: "Rodyklė", c1_t: "Bio", c1_m: "2006&ndash;2026", c2_t: "Forma", c2_m: "Sąranga ir sąspara",
+      c3_t: "Rašalas", c3_m: "Antinovelė &middot; Nuotrupos", c4_t: "Lęšis", c4_s1: "Atvaizdai", c4_s2: "Juosta",
+      c5_t: "Klėtis", c5_m: "ARKA", c6_t: "Atliepk", c6_m: "Žinia &middot; Pagautė" },
     pt: { nav_index: "Índice", c1_t: "Bio", c1_m: "2006&ndash;2026", c2_t: "Forma", c2_m: "Mecânica &amp; Estrutura",
       c3_t: "Tinta", c3_m: "Antinovel&#279; &middot; Fragmentos", c4_t: "Lente", c4_s1: "Fotos", c4_s2: "Filme",
       c5_t: "Cofre", c5_m: "ARKA", c6_t: "Retorno", c6_m: "Mensagem &middot; Apoio" },
@@ -131,12 +133,13 @@ html.still canvas { display: none; }
   var ink = document.getElementById("ink"), ictx = ink.getContext("2d");
   var src = document.createElement("canvas"), sctx = src.getContext("2d");
   var main = document.getElementById("idx");
-  var C = 5;                       // adaptive css px per simulation cell (hardware-scaled)
-  var W, H, cur, prev, nxt, ren, sponge, img, u32, dpr, vw, vh;
+  var C = 5, V_PX = 3.46, waveC2 = 1.60, waveVisc = 0.016, slopeGain = 3.2;
+  var W, H, cur, prev, nxt, ren, img, u32, dpr, vw, vh;
   var mx = -1, my = -1, lx = -1, ly = -1, wx = 0, wy = 0, held = false;
   var depth = 0, depthT = 0, boost = 0, touchUntil = 0;
   var energy = 0, vel = 0, hold = 0, hovered = null, focusIn = false;
-  var groups = [], t0 = performance.now(), lastNow = 0, stepAcc = 0, rafId = 0, lastEntR = 0;
+  var groups = [], t0 = performance.now(), lastNow = 0, stepAcc = 0, rafId = 0;
+  var entPulses = [0.09, 0.21, 0.34, 0.47, 0.61], entNextPulse = 0;
   var warmFrames = 0, inkDirty = false, dL = 0, dT = 0, dR = 0, dB = 0;
   var lowTier = (navigator.deviceMemory && navigator.deviceMemory <= 4) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4);
   var perfSlow = 0, perfScaled = false;
@@ -161,6 +164,7 @@ html.still canvas { display: none; }
         "uniform vec4 u_well;",
         "uniform vec4 u_hv;",
         "uniform float u_light;",
+        "uniform float u_slope;",
         "in vec2 v_uv;",
         "out vec4 outCol;",
         "void main(){",
@@ -185,7 +189,7 @@ html.still canvas { display: none; }
         "      gx += fac * d.x; gy += fac * d.y; h -= D * R / q;",
         "    }",
         "  }",
-        "  vec3 n = normalize(vec3(-gx * 3.2, -gy * 3.2, 1.0));",
+        "  vec3 n = normalize(vec3(-gx * u_slope, -gy * u_slope, 1.0));",
         "  float Hz = u_hv.z, inv1 = u_hv.w;",
         "  float ndh = dot(n, u_hv.xyz);",
         "  float rim = max(0.0, 1.0 - n.z);",
@@ -203,9 +207,9 @@ html.still canvas { display: none; }
         "    float sd = max(0.0, (Hz - ndh) * inv1);",
         "    float suL = max(0.0, (ndh - Hz) * inv1);",
         "    float sdP = sd * (0.90 * sqrt(sd) + 0.10 * sd);",
-        "    float raw = sdP * 280.0 + rimP * 130.0;",
-        "    float sh = clamp((205.0 * raw / (155.0 + raw) - suL * suL * 24.0 - h * 5.0) / 255.0, 0.0, 0.85);",
-        "    outCol = vec4(clamp(vec3(1.0 - sh * 0.56, 0.997 - sh * 0.78, 0.988 - sh * 0.92), 0.0, 1.0), 1.0);",
+        "    float raw = sdP * 340.0 + rimP * 145.0;",
+        "    float sh = clamp((225.0 * raw / (150.0 + raw) - suL * suL * 24.0 - h * 5.0) / 255.0, 0.0, 0.88);",
+        "    outCol = vec4(clamp(vec3(1.0 - sh * 0.62, 0.997 - sh * 0.82, 0.988 - sh * 0.94), 0.0, 1.0), 1.0);",
         "  }",
         "}"
       ].join("\n");
@@ -230,7 +234,8 @@ html.still canvas { display: none; }
       glU = {
         grid: ctx.getUniformLocation(pr, "u_grid"),
         well: ctx.getUniformLocation(pr, "u_well"),
-        light: ctx.getUniformLocation(pr, "u_light")
+        light: ctx.getUniformLocation(pr, "u_light"),
+        slope: ctx.getUniformLocation(pr, "u_slope")
       };
       gl = ctx; glProg = pr;
       return true;
@@ -241,26 +246,12 @@ html.still canvas { display: none; }
     fctx = fab.getContext("2d", { alpha: false }) || fab.getContext("2d");
   }
 
-  /* Precomputed 256-entry 32-bit RGBA palettes for 2D fallback (endian-safe) */
+  /* Endian-safe 32-bit RGBA packer for 2D fallback (exact same Beer-Lambert + sky glint optics as WebGL2 & entropy.js) */
   var isLE = new Uint8Array(new Uint32Array([1]).buffer)[0] === 1;
   function packRGBA(r, g, b) {
     return isLE ? ((255 << 24) | (b << 16) | (g << 8) | r) >>> 0 : ((r << 24) | (g << 16) | (b << 8) | 255) >>> 0;
   }
-  var palDark = new Uint32Array(256), palLight = new Uint32Array(256);
-  for (var pv = 0; pv < 256; pv++) {
-    var pt = pv / 255;
-    palDark[pv] = packRGBA(
-      Math.min(255, (pt * 0.90 * 255) | 0),
-      Math.min(255, (pt * (0.31 + 0.25 * pt) * 255) | 0),
-      Math.min(255, (pt * (0.05 + 0.14 * pt * pt) * 255) | 0)
-    );
-    var psh = 1 - pt;
-    palLight[pv] = packRGBA(
-      Math.max(0, Math.min(255, ((1 - psh * 0.56) * 255) | 0)),
-      Math.max(0, Math.min(255, ((0.997 - psh * 0.78) * 255) | 0)),
-      Math.max(0, Math.min(255, ((0.988 - psh * 0.92) * 255) | 0))
-    );
-  }
+  var flatDarkPx = packRGBA(0, 0, 0), flatLightPx = packRGBA(255, 254, 252);
 
   function wake() { if (!rafId) { lastNow = 0; warmFrames = 0; rafId = requestAnimationFrame(frame); } }
 
@@ -270,7 +261,7 @@ html.still canvas { display: none; }
       gl.clearColor(light ? 1 : 0, light ? 0.997 : 0, light ? 0.988 : 0, 1);
       gl.clear(gl.COLOR_BUFFER_BIT);
     } else if (fctx) {
-      u32.fill(light ? palLight[255] : palDark[0]);
+      u32.fill(light ? flatLightPx : flatDarkPx);
       fctx.putImageData(img, 0, 0);
     }
     if (inkDirty) { ictx.clearRect(dL, dT, dR - dL, dB - dT); inkDirty = false; }
@@ -281,19 +272,13 @@ html.still canvas { display: none; }
     vw = window.innerWidth; vh = window.innerHeight;
     var targetCells = lowTier ? 52000 : 88000;
     C = Math.max(lowTier ? 6 : 5, Math.round(Math.sqrt(vw * vh / targetCells))) + (extraStep || 0);
+    /* Grid-invariant physics: identical CSS-px wave speed, viscosity, and surface slope at any C */
+    var vCell = V_PX / C;
+    waveC2 = Math.min(1.60, (vCell * vCell) / 0.3);
+    waveVisc = Math.max(0.014, waveC2 * 0.014);
+    slopeGain = 3.2 * (5 / C);
     W = Math.ceil(vw / C) + 2; H = Math.ceil(vh / C) + 2;
     cur = new Float32Array(W * H); prev = new Float32Array(W * H); nxt = new Float32Array(W * H); ren = new Float32Array(W * H);
-    /* Absorbing viscous sponge margin so outgoing ripples exit smoothly with zero box-wall reflection */
-    sponge = new Float32Array(W * H);
-    var M = Math.max(10, Math.round(64 / C));
-    for (var y = 0; y < H; y++) {
-      var dy = y < H - 1 - y ? y : H - 1 - y;
-      for (var x = 0; x < W; x++) {
-        var dx = x < W - 1 - x ? x : W - 1 - x;
-        var ed = dx < dy ? dx : dy;
-        sponge[y * W + x] = ed < M ? 0.85 + 0.15 * (ed / M) * (ed / M) : 1;
-      }
-    }
     if (gl) {
       /* Render fluid at 1x CSS pixel resolution (crisp liquid lighting, 2.25x less GPU fill-rate & VRAM) */
       fab.width = vw; fab.height = vh;
@@ -301,6 +286,7 @@ html.still canvas { display: none; }
       gl.bindTexture(gl.TEXTURE_2D, glTex);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.R16F, W, H, 0, gl.RED, gl.FLOAT, ren);
       gl.uniform2f(glU.grid, W, H);
+      gl.uniform1f(glU.slope, slopeGain);
     } else {
       fab.width = W; fab.height = H; img = fctx.createImageData(W, H);
       u32 = new Uint32Array(img.data.buffer);
@@ -346,9 +332,9 @@ html.still canvas { display: none; }
   }
   window.__tarRedraw = function () { drawSrc(); wake(); };
 
-  /* Smooth C2 cosine-squared viscous press (CSS-pixel consistent across any adaptive grid C) */
-  function poke(x, y, amt, rad) {
-    var r = Math.max(3, rad * (4 / C));
+  /* Smooth C2 cosine-squared press with exact CSS-pixel radius (radPx) invariant across any grid C */
+  function poke(x, y, amt, radPx) {
+    var r = Math.max(4.5, radPx / C);
     var cx = x / C, cy = y / C, r0 = Math.ceil(r);
     var ix0 = Math.round(cx), iy0 = Math.round(cy);
     for (var j = -r0; j <= r0; j++) {
@@ -365,7 +351,7 @@ html.still canvas { display: none; }
     }
     wake();
   }
-  function lift(x, y, amt, rad) { poke(x, y, -amt, rad); }
+  function lift(x, y, amt, radPx) { poke(x, y, -amt, radPx); }
 
   function ent() { return window.greifiksEntropy; }
   function move(x, y) {
@@ -377,7 +363,7 @@ html.still canvas { display: none; }
       var dx = x - lx, dy = y - ly, sp = Math.sqrt(dx * dx + dy * dy);
       /* Continuous wake sampling every 1.5 cells -> seamless Kelvin V-wake with zero beaded dots */
       var n = Math.max(1, Math.ceil(sp / (C * 1.5))), a = Math.min(sp, 55) * 0.028;
-      for (var k = 1; k <= n; k++) poke(lx + dx * k / n, ly + dy * k / n, a / n, 5.5);
+      for (var k = 1; k <= n; k++) poke(lx + dx * k / n, ly + dy * k / n, a / n, 22);
       if (sp > 40) energy = Math.min(1.4, energy + (sp - 40) / 1400);
     }
     lx = x; ly = y;
@@ -394,13 +380,13 @@ html.still canvas { display: none; }
     boost = Math.min(1.5, boost + 0.55);
     energy = Math.min(1.4, energy + 0.42);
     vel = Math.min(0.9, vel + 0.35);
-    poke(mx, my, 1.35, 7.5);
-    lift(mx, my, 0.28, 14);
+    poke(mx, my, 1.45, 28);
+    lift(mx, my, 0.28, 52);
   }, { passive: true });
   window.addEventListener("mouseup", function (e) {
     if (!held) return;
     held = false;
-    if (!ent()) lift(e.clientX, e.clientY, 0.48, 9);
+    if (!ent()) lift(e.clientX, e.clientY, 0.48, 36);
   }, { passive: true });
   window.addEventListener("touchstart", function (e) {
     if (ent()) return;
@@ -408,8 +394,8 @@ html.still canvas { display: none; }
     wx = mx = p.clientX; wy = my = p.clientY;
     depthT = 1; touchUntil = 0;
     boost = Math.min(1.4, boost + 0.45);
-    poke(p.clientX, p.clientY, 1.15, 7);
-    lift(p.clientX, p.clientY, 0.22, 13);
+    poke(p.clientX, p.clientY, 1.35, 28);
+    lift(p.clientX, p.clientY, 0.26, 52);
   }, { passive: true });
   window.addEventListener("touchmove", function (e) {
     if (ent()) return;
@@ -432,7 +418,7 @@ html.still canvas { display: none; }
     energy = Math.min(1.4, energy + d / 650);
     vel = Math.min(0.85, vel + d / 340);
     boost = Math.min(1.4, boost + d / 360);
-    if (mx >= 0) poke(mx, my, Math.min(d, 180) / 160, 7.5);
+    if (mx >= 0) poke(mx, my, Math.min(d, 180) / 160, 30);
     wake();
   }, { passive: true });
 
@@ -451,20 +437,19 @@ html.still canvas { display: none; }
   });
   document.addEventListener("focusout", function () { focusIn = false; wake(); });
 
-  /* Entropy collapse: snapshot surfaced chapters so each stays afloat until the expanding concentric ripple washes it under */
+  /* Entropy collapse: exact same center plunge & rhythmic wall-rebound pulses as assets/entropy.js */
   window.addEventListener("greifiks-entropy", function () {
     groups.forEach(function (G) { G.entHold = G.vis > 0.12 ? 1 : 0; });
     depthT = 0; held = false; touchUntil = 0; energy = 0; vel = 0; hovered = null; hold = 0; focusIn = false;
-    mx = my = lx = ly = -1; lastEntR = 0;
+    mx = my = lx = ly = -1; entNextPulse = 0;
     if (pinned) { pinned = false; indexBtn.setAttribute("aria-expanded", "false"); indexBtn.classList.remove("active"); }
-    /* Initial center pulse waking the outward entropy wave */
-    poke(vw / 2, vh / 2, 1.05, 7);
-    lift(vw / 2, vh / 2, 0.22, 13);
+    poke(vw / 2, vh / 2, 1.45, 28);
+    lift(vw / 2, vh / 2, 0.28, 52);
     drawSrc(); wake();
   });
   window.addEventListener("greifiks-entropy-done", function () {
     cur.fill(0); prev.fill(0); nxt.fill(0); ren.fill(0); depth = depthT = boost = energy = vel = touchUntil = 0;
-    mx = my = lx = ly = -1; stepAcc = 0; lastEntR = 0;
+    mx = my = lx = ly = -1; stepAcc = 0; entNextPulse = 0;
     groups.forEach(function (G) { G.vis = 0; G.up = false; G.entHold = 0; G.li.classList.remove("on"); });
     fillFlat();
   });
@@ -473,15 +458,11 @@ html.still canvas { display: none; }
   window.addEventListener("resize", function () { resize(perfScaled ? 1 : 0); });
 
   var STEP = 1000 / 60;
-  /* 9-point isotropic Mehrstellen Laplacian + Kelvin-Voigt viscosity + absorbing sponge boundary */
-  function stepWave(damp, rest, entR, entAmp) {
-    var c2 = 0.68, visc = 0.062;
-    var cx0 = W * 0.5, cy0 = H * 0.5;
-    var hasRing = entAmp > 0.0001;
-    var rMin = Math.max(0, entR - 8), rMax = entR + 8;
-    var rMin2 = rMin * rMin, rMax2 = rMax * rMax;
+  /* 9-point isotropic Mehrstellen Laplacian + grid-invariant wave speed + Neumann basin-wall reflection */
+  function stepWave(damp, rest) {
+    var c2 = waveC2, visc = waveVisc;
     for (var y = 1; y < H - 1; y++) {
-      var row = y * W, dy = y - cy0, dy2 = dy * dy;
+      var row = y * W;
       for (var x = 1, i = row + 1; x < W - 1; x++, i++) {
         var lapC = 0.2 * (cur[i - 1] + cur[i + 1] + cur[i - W] + cur[i + W])
                  + 0.05 * (cur[i - W - 1] + cur[i - W + 1] + cur[i + W - 1] + cur[i + W + 1])
@@ -489,25 +470,27 @@ html.still canvas { display: none; }
         var lapP = 0.2 * (prev[i - 1] + prev[i + 1] + prev[i - W] + prev[i + W])
                  + 0.05 * (prev[i - W - 1] + prev[i - W + 1] + prev[i + W - 1] + prev[i + W + 1])
                  - prev[i];
-        var nv = (cur[i] + (cur[i] - prev[i]) * damp + c2 * lapC + visc * (lapC - lapP)) * rest * sponge[i];
-        if (hasRing) {
-          var dx = x - cx0, r2 = dx * dx + dy2;
-          if (r2 > rMin2 && r2 < rMax2) {
-            /* Zero-mean traveling circular dipole (leading crest + trailing trough): real wave energy, zero DC sinkhole */
-            var u = (Math.sqrt(r2) - entR) / 2.6;
-            nv += entAmp * u * Math.exp(-0.5 * u * u);
-          }
-        }
-        nxt[i] = nv;
+        nxt[i] = (cur[i] + (cur[i] - prev[i]) * damp + c2 * lapC + visc * (lapC - lapP)) * rest;
       }
+    }
+    /* Open-surface Neumann pool walls: outgoing ripples rebound in-phase back toward center */
+    var wEnd = W - 1, lastRow = (H - 1) * W, prevRow = (H - 2) * W;
+    for (var bx = 1; bx < wEnd; bx++) {
+      nxt[bx] = nxt[W + bx] * 0.994;
+      nxt[lastRow + bx] = nxt[prevRow + bx] * 0.994;
+    }
+    for (var by = 0; by < H; by++) {
+      var br = by * W;
+      nxt[br] = nxt[br + 1] * 0.994;
+      nxt[br + wEnd] = nxt[br + wEnd - 1] * 0.994;
     }
     var tmp = prev; prev = cur; cur = nxt; nxt = tmp;
   }
 
   function shadeField(D, R, gcx, gcy, light) {
     var R2 = R * R, wellR2 = R2 * 20, DR2 = 2 * D * R, DR = D * R;
-    var pal = light ? palLight : palDark;
-    var flatPx = light ? palLight[255] : palDark[0];
+    var flatPx = light ? flatLightPx : flatDarkPx;
+    var sg = slopeGain;
     var y, x, i;
     for (y = 0; y < H; y++) {
       var dy = y - gcy, dy2 = dy * dy;
@@ -534,25 +517,35 @@ html.still canvas { display: none; }
           u32[i] = flatPx;
           continue;
         }
-        var sx = -gx * 3.2, sy = -gy * 3.2;
+        var sx = -gx * sg, sy = -gy * sg;
         var invL = 1 / Math.sqrt(1 + sx * sx + sy * sy);
         var nx = sx * invL, ny = sy * invL, nz = invL;
         var ndh = nx * Hx + ny * Hy + nz * Hz;
-        var rim = 1 - nz, rimP = rim * 0.36 + Math.sqrt(rim) * 0.64, raw, v;
+        var rim = 1 - nz, rimP = rim * 0.36 + Math.sqrt(rim) * 0.64;
         if (!light) {
           var su = ndh > Hz ? (ndh - Hz) * invOneMinusHz : 0;
           var ndh2 = -nx * Hx - ny * Hy + nz * Hz;
           var su2 = ndh2 > Hz ? (ndh2 - Hz) * invOneMinusHz : 0;
-          raw = su * su * 460 + su * 165 + su2 * su2 * 32 + rimP * 135;
-          v = (246 * raw / (165 + raw)) | 0;
-          u32[i] = pal[v > 255 ? 255 : v];
+          var raw = su * su * 460 + su * 165 + su2 * su2 * 32 + rimP * 135;
+          var tv = (242 * raw / (165 + raw)) / 255;
+          var sky = su * su * 0.14;
+          u32[i] = packRGBA(
+            Math.min(255, ((tv * 0.88 + sky) * 255) | 0),
+            Math.min(255, ((tv * (0.31 + 0.24 * tv) + sky * 0.82) * 255) | 0),
+            Math.min(255, ((tv * (0.05 + 0.13 * tv * tv) + sky * 0.52) * 255) | 0)
+          );
         } else {
           var sd = ndh < Hz ? (Hz - ndh) * invOneMinusHz : 0;
           var suL = ndh > Hz ? (ndh - Hz) * invOneMinusHz : 0;
           var sdP = sd > 0 ? sd * (0.90 * Math.sqrt(sd) + 0.10 * sd) : 0;
-          raw = sdP * 280 + rimP * 130;
-          v = (255 - (205 * raw / (155 + raw)) + suL * suL * 24 + h * 5) | 0;
-          u32[i] = pal[v < 0 ? 0 : (v > 255 ? 255 : v)];
+          var rawL = sdP * 340 + rimP * 145;
+          var sh = (225 * rawL / (150 + rawL) - suL * suL * 24 - h * 5) / 255;
+          if (sh < 0) sh = 0; else if (sh > 0.88) sh = 0.88;
+          u32[i] = packRGBA(
+            Math.max(0, Math.min(255, ((1 - sh * 0.62) * 255) | 0)),
+            Math.max(0, Math.min(255, ((0.997 - sh * 0.82) * 255) | 0)),
+            Math.max(0, Math.min(255, ((0.988 - sh * 0.94) * 255) | 0))
+          );
         }
       }
     }
@@ -589,27 +582,29 @@ html.still canvas { display: none; }
     stepAcc = Math.min(stepAcc + dt, STEP * 2.2);
     var t = (now - t0) / 1000, i, maxWave = 0;
     var E = ent(), ep = E ? Math.min(1, (now - E.t0) / E.dur) : -1;
-    /* Smooth tail settle across ep 0.78..1.00 so waves glide organically to literal zero before reset */
+    /* Smooth tail settle across ep 0.78..1.00 so wall rebounds glide organically to literal zero before reset */
     var tail = ep > 0.78 ? (ep - 0.78) / 0.22 : 0;
-    var damp = E ? 0.989 - tail * tail * 0.095 : 0.989;
-    var rest = E ? 0.999 - tail * tail * 0.085 : 0.999;
+    var damp = E ? 0.9962 - tail * tail * 0.095 : 0.9962;
+    var rest = E ? 0.9997 - tail * tail * 0.085 : 0.9997;
     var light = root.getAttribute("data-theme") === "light";
 
-    /* Expanding circular entropy wavefront (center -> outer corners over ep 0..0.78, calm settle 0.78..1.0) */
+    /* Expanding submersion radius (center -> outer over ep 0..0.72) + unified rhythmic center pulses */
     var Rmax = Math.hypot(W * 0.5, H * 0.5) + 8;
-    var ew = E ? Math.min(1, ep / 0.78) : 0;
+    var ew = E ? Math.min(1, ep / 0.72) : 0;
     var entR = E ? Rmax * (ew * ew * (3 - 2 * ew)) : -1;
-    var dEntR = E ? Math.max(0, entR - lastEntR) : 0;
-    if (E) lastEntR = entR;
-    /* Velocity-compensated wave drive -> consistent realistic ripple height at any duration */
-    var entAmp = E && ew < 1 ? 0.048 * Math.min(1.4, Math.sqrt(Math.max(0.08, dEntR))) * Math.sin(Math.PI * ew) : 0;
+    if (E) {
+      while (entNextPulse < entPulses.length && ep >= entPulses[entNextPulse]) {
+        poke(vw / 2, vh / 2, 0.88 - entNextPulse * 0.06, 32);
+        entNextPulse++;
+      }
+    }
 
     if (touchUntil && now >= touchUntil) { touchUntil = 0; depthT = 0; }
 
     /* 1. fixed-timestep isotropic liquid wave + sub-frame temporal interpolation */
     var steps = 0;
     while (stepAcc >= STEP && steps < 2) {
-      stepWave(damp, rest, entR, entAmp);
+      stepWave(damp, rest);
       stepAcc -= STEP;
       steps++;
     }
@@ -658,10 +653,10 @@ html.still canvas { display: none; }
       /* Exact mirror meniscus rings: +lift at 0.25 rising, -poke at 0.75 sinking */
       if (!G.up && tg > 0.5 && G.vis > 0.25) {
         G.up = true;
-        lift(G.cx, G.cy, 0.72, 8);
+        lift(G.cx, G.cy, 0.72, 32);
       } else if (G.up && tg < 0.5 && G.vis < 0.75) {
         G.up = false;
-        poke(G.cx, G.cy, 0.72, 8);
+        poke(G.cx, G.cy, 0.72, 32);
       } else if (G.up && G.vis < 0.12) {
         G.up = false;
       }
@@ -734,7 +729,7 @@ html.still canvas { display: none; }
       var mid = (H >> 1) * W + (W >> 1);
       cur[mid] = -0.6;
       for (var wk = 0; wk < 3; wk++) {
-        stepWave(0.989, 0.999, -1, 0);
+        stepWave(0.9962, 0.9997);
         for (var wi0 = 0; wi0 < cur.length; wi0++) ren[wi0] = cur[wi0];
         if (!gl) shadeField(1, 24, W * 0.5, H * 0.5, isLight);
       }
@@ -745,8 +740,8 @@ html.still canvas { display: none; }
       requestAnimationFrame(function () {
         requestAnimationFrame(function () {
           if (!ent() && mx < 0 && !pinned) {
-            poke(vw / 2, vh / 2, 1.25, 7);
-            lift(vw / 2, vh / 2, 0.25, 13);
+            poke(vw / 2, vh / 2, 1.45, 28);
+            lift(vw / 2, vh / 2, 0.28, 52);
           }
         });
       });
@@ -760,6 +755,6 @@ html.still canvas { display: none; }
   }
 })();
 </script>
-<script data-goatcounter="https://mantaspagalys.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script data-goatcounter="https://mantaspagalys.goatcounter.com/count" async src="https://gc.zgo.at/count.js" crossorigin="anonymous" referrerpolicy="strict-origin-when-cross-origin"></script>
 </body>
 </html>
