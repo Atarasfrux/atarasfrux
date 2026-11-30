@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' https://gc.zgo.at 'sha256-nTpcOerXUlgKE+dWnUcyq7T7Zk4Qr1l7ZmsFOLafW/0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https://mantaspagalys.goatcounter.com; connect-src 'self' https://mantaspagalys.goatcounter.com; font-src 'self' https://fonts.gstatic.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' https://gc.zgo.at 'sha256-zhYa9VJIUKS1PgDyBigLeLt29B2zsETKe/GsFyNSyGc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https://mantaspagalys.goatcounter.com; connect-src 'self' https://mantaspagalys.goatcounter.com; font-src 'self' https://fonts.gstatic.com">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mantas Pagalys</title>
-<meta name="description" content="Mantas Pagalys. Bio, Form, Ink, Lens, Vault, and Back.">
+<meta name="description" content="Mantas Pagalys. On things that hold weight: roof trusses, technical standards, and spare sentences.">
 <link rel="canonical" href="https://greifiks.org/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Mantas Pagalys">
-<meta property="og:description" content="Bio, Form, Ink, Lens, Vault, and Back.">
+<meta property="og:description" content="On things that hold weight: roof trusses, technical standards, and spare sentences.">
 <meta property="og:url" content="https://greifiks.org/">
 <meta property="og:image" content="https://greifiks.org/assets/og/greifiks.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -45,6 +45,10 @@ canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block;
 .th-dark  { position: fixed; top: 20px; left: 24px; z-index: 3; }
 .th-light { position: fixed; top: 20px; right: 24px; z-index: 3; }
 .foot  { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%); z-index: 3; }
+.thesis { position: fixed; top: 21px; left: 50%; transform: translateX(-50%); z-index: 3; cursor: default; white-space: nowrap; text-align: center; padding: 4px 0; }
+.thesis span { display: inline-block; }
+@media (max-width: 1100px) { .thesis { top: 54px; } .thesis span { display: block; margin: 0 auto; width: max-content; } }
+@media (max-width: 520px) { .thesis { font-size: 0.54rem; letter-spacing: 0.05em; } }
 
 main {
   position: fixed; inset: 0; z-index: 2;
@@ -82,15 +86,16 @@ html.still canvas { display: none; }
 
 <button type="button" class="ui isle dw th-dark" data-theme-set="dark">Dark</button>
 <button type="button" class="ui isle dw th-light" data-theme-set="light">Light</button>
+<p class="ui isle thesis"><span class="dw" data-i18n="th1">On things that hold weight:</span> <span class="dw" data-i18n="th2">roof trusses, technical standards, and spare sentences.</span></p>
 
 <main id="idx">
   <ul>
     <li class="isle"><a class="t dw" href="dossier.html" data-i18n="c1_t">Bio</a><span class="s dw" data-i18n="c1_m">2006&ndash;2026</span></li>
-    <li class="isle"><a class="t dw" href="mechanics.html" data-i18n="c2_t">Form</a><span class="s dw" data-i18n="c2_m">Mechanics &amp; Frame</span></li>
-    <li class="isle"><a class="t dw" href="writing.html" data-i18n="c3_t">Ink</a><span class="s dw" data-i18n="c3_m">Antinovel&#279; &middot; Fragments</span></li>
+    <li class="isle"><a class="t dw" href="mechanics.html" data-i18n="c2_t">Form</a><span class="s dw" data-i18n="c2_m">Timber Frame &middot; Skiftesverk</span></li>
+    <li class="isle"><a class="t dw" href="writing.html" data-i18n="c3_t">Ink</a><span class="s dw" data-i18n="c3_m">Antinovel&#279; &middot; Fragments &middot; Legends</span></li>
     <li class="isle"><a class="t dw" href="images.html" data-i18n="c4_t">Lens</a><span class="s"><a class="dw" href="plates.html" data-i18n="c4_s1">Stills</a> <span class="dw">&middot;</span> <a class="dw" href="vestiges.html" data-i18n="c4_s2">Motion</a></span></li>
-    <li class="isle"><a class="t dw" href="archive.html" data-i18n="c5_t">Vault</a><span class="s dw" data-i18n="c5_m">ARKA</span></li>
-    <li class="isle"><a class="t dw" href="link.html" data-i18n="c6_t">Back</a><span class="s dw" data-i18n="c6_m">Message &middot; Support</span></li>
+    <li class="isle"><a class="t dw" href="archive.html" data-i18n="c5_t">Vault</a><span class="s dw" data-i18n="c5_m">ARKA &middot; Small Timber House</span></li>
+    <li class="isle"><a class="t dw" href="link.html" data-i18n="c6_t">Back</a><span class="s dw" data-i18n="c6_m">Commission &middot; Support</span></li>
   </ul>
 </main>
 
@@ -99,15 +104,15 @@ html.still canvas { display: none; }
 <script>
 (function () {
   window.greifiksI18n({
-    lt: { nav_index: "Rodyklė", c1_t: "Bio", c1_m: "2006&ndash;2026", c2_t: "Forma", c2_m: "Sąranga ir sąspara",
-      c3_t: "Rašalas", c3_m: "Antinovelė &middot; Nuotrupos", c4_t: "Lęšis", c4_s1: "Atvaizdai", c4_s2: "Juosta",
-      c5_t: "Klėtis", c5_m: "ARKA", c6_t: "Atliepk", c6_m: "Žinia &middot; Pagautė" },
-    pt: { nav_index: "Índice", c1_t: "Bio", c1_m: "2006&ndash;2026", c2_t: "Forma", c2_m: "Mecânica &amp; Estrutura",
-      c3_t: "Tinta", c3_m: "Antinovel&#279; &middot; Fragmentos", c4_t: "Lente", c4_s1: "Fotos", c4_s2: "Filme",
-      c5_t: "Cofre", c5_m: "ARKA", c6_t: "Retorno", c6_m: "Mensagem &middot; Apoio" },
-    no: { nav_index: "Indeks", c1_t: "Bio", c1_m: "2006&ndash;2026", c2_t: "Form", c2_m: "Mekanikk og rammeverk",
-      c3_t: "Blekk", c3_m: "Antinovelė &middot; Fragmenter", c4_t: "Linse", c4_s1: "Stillbilder", c4_s2: "Film",
-      c5_t: "Hvelv", c5_m: "ARKA", c6_t: "Gjensvar", c6_m: "Melding &middot; Støtte" },
+    lt: { th1: "Apie tai, kas laiko svorį:", th2: "stogo santvaros, techniniai standartai ir taupūs sakiniai.", nav_index: "Rodyklė", c1_t: "Bio", c1_m: "2006&ndash;2026", c2_t: "Forma", c2_m: "Medinis karkasas &middot; Skiftesverk",
+      c3_t: "Rašalas", c3_m: "Antinovelė &middot; Nuotrupos &middot; Padavimai", c4_t: "Lęšis", c4_s1: "Atvaizdai", c4_s2: "Juosta",
+      c5_t: "Klėtis", c5_m: "ARKA &middot; Mažas medinis namas", c6_t: "Atliepk", c6_m: "Užsakymai &middot; Pagautė" },
+    pt: { th1: "Sobre o que sustenta peso:", th2: "tesouras de telhado, normas técnicas e frases enxutas.", nav_index: "Índice", c1_t: "Bio", c1_m: "2006&ndash;2026", c2_t: "Forma", c2_m: "Estrutura de madeira &middot; Skiftesverk",
+      c3_t: "Tinta", c3_m: "Antinovel&#279; &middot; Fragmentos &middot; Lendas", c4_t: "Lente", c4_s1: "Fotos", c4_s2: "Filme",
+      c5_t: "Cofre", c5_m: "ARKA &middot; Casa pequena de madeira", c6_t: "Retorno", c6_m: "Encomendas &middot; Apoio" },
+    no: { th1: "Om det som bærer vekt:", th2: "takstoler, tekniske standarder og knappe setninger.", nav_index: "Indeks", c1_t: "Bio", c1_m: "2006&ndash;2026", c2_t: "Form", c2_m: "Trekonstruksjon &middot; Skiftesverk",
+      c3_t: "Blekk", c3_m: "Antinovelė &middot; Fragmenter &middot; Sagn", c4_t: "Linse", c4_s1: "Stillbilder", c4_s2: "Film",
+      c5_t: "Hvelv", c5_m: "ARKA &middot; Lite trehus", c6_t: "Gjensvar", c6_m: "Oppdrag &middot; Støtte" },
     onChange: function () { if (window.__tarRedraw) requestAnimationFrame(window.__tarRedraw); }
   });
 

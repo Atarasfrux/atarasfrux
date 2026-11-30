@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'self' https://formspree.io; script-src 'self' https://gc.zgo.at 'sha256-9gVFhQquu4mgzLeQzrL8/Y5bVS+ET2jAxPZ5gVU0h5w='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https://mantaspagalys.goatcounter.com; connect-src 'self' https://mantaspagalys.goatcounter.com https://formspree.io; font-src 'self' https://fonts.gstatic.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'self' https://formspree.io; script-src 'self' https://gc.zgo.at 'sha256-fiXAdJFzg9iuLQrnlVP6hLPBd3YeL2gEdejZTTMWDwM='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https://mantaspagalys.goatcounter.com; connect-src 'self' https://mantaspagalys.goatcounter.com https://formspree.io; font-src 'self' https://fonts.gstatic.com">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Back · Mantas Pagalys</title>
 <meta name="description" content="Direct message to Mantas Pagalys.">
@@ -39,6 +39,13 @@ body.link-page main.wrap {
 .link-top .fs-head {
   margin-bottom: 14px;
 }
+.commission { margin-bottom: clamp(22px, 3.4vh, 34px); }
+.commission h2 { font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); font-weight: 400; margin: 0 0 12px; }
+.commission dl { margin: 0; display: grid; gap: 12px; }
+.commission dt { font-family: var(--sans); font-size: 0.98rem; color: var(--ink); }
+.commission dd { margin: 2px 0 0; font-size: 0.9rem; line-height: 1.5; color: var(--muted); }
+.commission .c-terms { margin: 14px 0 0; font-size: 0.86rem; color: var(--muted); }
+.support-row .support-note, .support-row .text-link { font-size: 0.82rem; }
 .form-sheet {
   margin-top: 0;
   padding: clamp(24px, 3.6vh, 36px) 0;
@@ -153,6 +160,19 @@ body.link-page footer.colophon {
     <h1 class="sr-only" data-i18n="h1">Message</h1>
   </div>
 
+  <section class="commission" aria-labelledby="c-h">
+    <h2 id="c-h" data-i18n="c_h">Commission</h2>
+    <dl>
+      <dt data-i18n="c1_t">Hard letters</dt>
+      <dd data-i18n="c1_d">Personal letters and plain explanations to institutions or employers. Lithuanian, English, Russian. From &euro;45.</dd>
+      <dt data-i18n="c2_t">Documents</dt>
+      <dd data-i18n="c2_d">Chronologies, document indexes, bilingual Lithuanian&ndash;English document sets. Priced by scope.</dd>
+      <dt data-i18n="c3_t">Site quality control</dt>
+      <dd data-i18n="c3_d">Checks of timber frame and carpentry work, with photo records. Priced by scope.</dd>
+    </dl>
+    <p class="c-terms" data-i18n="c_terms">One conversation, one draft, one round of changes. Describe briefly below what you need.</p>
+  </section>
+
   <section class="form-sheet" aria-label="Direct message">
     <form class="msg-form" id="back-form" action="https://formspree.io/f/mykqqzjg" method="POST">
       <input type="text" name="_gotcha" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -172,7 +192,7 @@ body.link-page footer.colophon {
     </form>
   </section>
   <div class="support-row">
-    <p class="support-note" data-i18n="support_note">Everything here is open. Write above for prints or commissions, or back it directly.</p>
+    <p class="support-note" data-i18n="support_note">Everything here is open and free. To back it without a commission:</p>
     <a class="text-link" id="support-link" href="https://revolut.me/mantas3vq" target="_blank" rel="noopener noreferrer" data-i18n="support_cta">Pure backing &middot; Revolut &nearr;</a>
   </div>
 </main>
@@ -191,7 +211,12 @@ body.link-page footer.colophon {
       nav_index: "Rodyklė", nav_dossier: "Bio", nav_mech: "Forma",
       nav_writing: "Rašalas", nav_images: "Lęšis", nav_archive: "Klėtis", nav_link: "Atliepk",
       h1: "Žinia", f_name: "Vardas", f_email: "Paštas", f_msg: "Žodis", f_send: "Duoti žinią",
-      support_note: "Viskas čia atvira. Dėl atspaudų ar darbų duok žinią aukščiau arba atliepk tiesiai.",
+      support_note: "Viskas čia atvira ir nemokama. Paremti be užsakymo:",
+      c_h: "Užsakymai",
+      c1_t: "Sunkūs laiškai", c1_d: "Asmeniniai laiškai ir aiškūs paaiškinimai institucijoms ar darbdaviui. Lietuvių, anglų, rusų kalba. Nuo 45 €.",
+      c2_t: "Dokumentai", c2_d: "Chronologijos, dokumentų rodyklės, dvikalbiai lietuvių–anglų dokumentų rinkiniai. Kaina pagal apimtį.",
+      c3_t: "Statybos kokybės patikra", c3_d: "Medinio karkaso ir dailidės darbų patikra su nuotraukų įrašais. Kaina pagal apimtį.",
+      c_terms: "Vienas pokalbis, vienas juodraštis, vienas pataisymų ratas. Žemiau trumpai aprašykite, ko reikia.",
       support_cta: "Gryna pagautė &middot; Revolut &nearr;"
     },
     pt: {
@@ -199,7 +224,12 @@ body.link-page footer.colophon {
       nav_index: "Índice", nav_dossier: "Bio", nav_mech: "Forma",
       nav_writing: "Tinta", nav_images: "Lente", nav_archive: "Cofre", nav_link: "Retorno",
       h1: "Mensagem", f_name: "Nome", f_email: "E-mail", f_msg: "Mensagem", f_send: "Enviar",
-      support_note: "Tudo aqui é aberto. Escreva acima para impressões ou trabalho, ou contribua livremente.",
+      support_note: "Tudo aqui é aberto e gratuito. Para apoiar sem encomenda:",
+      c_h: "Encomendas",
+      c1_t: "Cartas difíceis", c1_d: "Cartas pessoais e explicações claras para instituições ou empregadores. Lituano, inglês, russo. A partir de 45 €.",
+      c2_t: "Documentos", c2_d: "Cronologias, índices de documentos, conjuntos bilíngues lituano–inglês. Preço conforme o volume.",
+      c3_t: "Controle de qualidade em obra", c3_d: "Verificação de estrutura de madeira e carpintaria, com registro fotográfico. Preço conforme o volume.",
+      c_terms: "Uma conversa, um rascunho, uma rodada de ajustes. Descreva abaixo, em poucas linhas, o que precisa.",
       support_cta: "Sustento livre &middot; Revolut &nearr;"
     },
     no: {
@@ -207,7 +237,12 @@ body.link-page footer.colophon {
       nav_index: "Indeks", nav_dossier: "Bio", nav_mech: "Form",
       nav_writing: "Blekk", nav_images: "Linse", nav_archive: "Hvelv", nav_link: "Gjensvar",
       h1: "Melding", f_name: "Navn", f_email: "E-post", f_msg: "Melding", f_send: "Send",
-      support_note: "Alt her ligger åpent. Skriv ovenfor for trykk eller oppdrag, eller bidra fritt.",
+      support_note: "Alt her er åpent og gratis. For å støtte uten oppdrag:",
+      c_h: "Oppdrag",
+      c1_t: "Vanskelige brev", c1_d: "Personlige brev og klare forklaringer til offentlige etater eller arbeidsgivere. Litauisk, engelsk, russisk. Fra 45 €.",
+      c2_t: "Dokumenter", c2_d: "Kronologier, dokumentregistre, tospråklige litauisk–engelske dokumentsett. Pris etter omfang.",
+      c3_t: "Kvalitetskontroll på byggeplass", c3_d: "Kontroll av trekonstruksjon og tømrerarbeid, med fotodokumentasjon. Pris etter omfang.",
+      c_terms: "Én samtale, ett utkast, én runde med endringer. Beskriv kort nedenfor hva du trenger.",
       support_cta: "Ren støtte &middot; Revolut &nearr;"
     }
   });

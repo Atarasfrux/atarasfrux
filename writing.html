@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' https://gc.zgo.at 'sha256-Y/GtzQMGW/n2i3Rm3GjazH84GGEIOBVHeGokWgjyfsg='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https://mantaspagalys.goatcounter.com; connect-src 'self' https://mantaspagalys.goatcounter.com; font-src 'self' https://fonts.gstatic.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' https://gc.zgo.at 'sha256-u1diG2NoJ6y4XoRYlpg/mRtHDu3FNClleALNvxSYoI0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https://mantaspagalys.goatcounter.com; connect-src 'self' https://mantaspagalys.goatcounter.com; font-src 'self' https://fonts.gstatic.com">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ink · Mantas Pagalys</title>
-<meta name="description" content="Selected excerpts from Antinovelė and eight bilingual fragments by Mantas Pagalys.">
+<meta name="description" content="Selected excerpts from Antinovelė, nine bilingual fragments, and Lendas da Lituânia, a Lithuanian–Portuguese edition of folk legends, by Mantas Pagalys.">
 <link rel="canonical" href="https://greifiks.org/writing.html">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
@@ -123,6 +123,10 @@ main.wrap {
   color: var(--ink);
 }
 
+.book-card { display: grid; grid-template-columns: 150px 1fr; gap: 24px; align-items: start; }
+.book-cover img { width: 100%; height: auto; display: block; border: 1px solid rgba(128,128,128,.35); }
+.book-link { margin-top: 14px; font-family: "Jost", sans-serif; font-size: .9rem; letter-spacing: .02em; }
+@media (max-width: 560px) { .book-card { grid-template-columns: 1fr; } .book-cover img { width: 160px; } }
 .biblio {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -187,6 +191,7 @@ main.wrap {
       <li><a href="#lake" data-i18n="toc_1">I &middot; The Lake &amp; Fifty Kilometres</a></li>
       <li><a href="#no-route" data-i18n="toc_2">II &middot; eval-no route to host</a></li>
       <li><a href="#fragments" data-i18n="toc_3">III &middot; Nine Fragments</a></li>
+      <li><a href="#legends" data-i18n="toc_4">IV &middot; Lendas da Litu&acirc;nia</a></li>
     </ul>
 
     <article id="lake" class="piece">
@@ -278,6 +283,24 @@ main.wrap {
       </div>
     </article>
 
+    <article id="legends" class="piece">
+      <div class="piece-head">
+        <span class="piece-num">IV</span>
+        <h2>Lendas da Litu&acirc;nia</h2>
+        <p class="piece-src" data-i18n="src_4">Edited anthology &middot; Lithuanian &amp; Portuguese &middot; 2026</p>
+      </div>
+      <div class="book-card">
+        <a class="book-cover" href="assets/books/Lendas_da_Lituania.pdf"><img src="assets/books/lendas_cover.webp" width="360" height="509" alt="Cover: Kanutas Ruseckas, Lithuanian Girl with Palms, 1844" loading="lazy"></a>
+        <div>
+          <div class="prose" data-i18n="prose_4">
+            <p>Twenty-one Lithuanian folk legends, with a prologue and an epilogue, set opposite a new translation into Brazilian Portuguese. The Lithuanian texts come from published collections and folklore archive records. Every text names its source; most carry a note on the place they belong to.</p>
+            <p>Selection, order, notes and layout: Mantas Pagalys. The Portuguese was translated by AI (Claude, Anthropic) directly from the Lithuanian, under the editor&rsquo;s direction. It has not yet been reviewed by a native speaker; corrections are welcome.</p>
+          </div>
+          <p class="book-link"><a href="assets/books/Lendas_da_Lituania.pdf" data-i18n="link_4">Read the book &middot; PDF, 72 pages, 8 MB</a></p>
+        </div>
+      </div>
+    </article>
+
     <section class="biblio" aria-label="Publication record">
       <div>
         <h3 data-i18n="bib_1_h">Manuscript</h3>
@@ -352,6 +375,11 @@ main.wrap {
       "<div class=\"frag\"><p class=\"frag-text\">Kuo viskas baigiasi, jeigu ne tuo, kad išsilaipini krante kur apsnigtas tavo laivas. Grįžti į tą kitą pasaulį, kuriame viskas neaišku ir atsitiktinumas, nėra tavo šeimos, nėra tavo genties.</p></div>" +
       "<div class=\"frag\"><p class=\"frag-text\">Mirtis nebus nugalėta, po didele tuopa pasiklojęs, užmigo budriai, naktimis staiga pakeldamas galvą.</p></div>" +
       "<div class=\"frag\"><p class=\"frag-text\">Svarbu nepasiduoti ir suvokti, jog tai esu ne aš, jog tai yra mano protas, jog tai yra mano ego, kuris nenori pasiduoti, kuris priešinasi, kuris priešinasi.</p></div>",
+    toc_4: "IV &middot; Lendas da Litu&acirc;nia",
+    src_4: "Sudaryta antologija &middot; lietuvių ir portugalų k. &middot; 2026",
+    prose_4: "<p>Dvidešimt viena lietuvių liaudies sakmė, prologas ir epilogas, o šalia – naujas vertimas į Brazilijos portugalų kalbą. Lietuviški tekstai paimti iš skelbtų rinkinių ir tautosakos archyvo įrašų. Prie kiekvieno teksto nurodytas šaltinis, prie daugumos – pastaba apie vietą, iš kurios jis kilęs.</p>" +
+      "<p>Atranka, seka, pastabos ir maketas – Mantas Pagalys. Į portugalų kalbą išvertė dirbtinis intelektas (Anthropic „Claude“) tiesiai iš lietuvių kalbos, sudarytojui vadovaujant. Gimtakalbis vertimo dar neperžiūrėjo; pataisymai laukiami.</p>",
+    link_4: "Skaityti knygą &middot; PDF, 72 psl., 8 MB",
     bib_1_h: "Rankraštis",
     bib_1_p: "<em>Antinovelė</em> (~30 000 žodžių, lietuvių k.). Nuotrupos paprašius.",
     bib_2_h: "Spaudoje",
@@ -408,6 +436,11 @@ main.wrap {
       "<div class=\"frag\"><p class=\"frag-orig\">Kuo viskas baigiasi, jeigu ne tuo, kad i&#353;silaipini krante kur apsnigtas tavo laivas. Gr&#303;&#382;ti &#303; t&#261; kit&#261; pasaul&#303;, kuriame viskas neai&#353;ku ir atsitiktinumas, n&#279;ra tavo &#353;eimos, n&#279;ra tavo genties.</p><p class=\"frag-text\">Como termina: você pisa numa margem, seu barco sob a neve. De volta ao outro mundo, nenhuma certeza, nenhuma família, nenhuma tribo.</p></div>" +
       "<div class=\"frag\"><p class=\"frag-orig\">Mirtis nebus nugal&#279;ta, po didele tuopa pasikloj&#281;s, u&#382;migo budriai, naktimis staiga pakeldamas galv&#261;.</p><p class=\"frag-text\">A morte não será vencida; tendo estendido o leito sob um álamo alto, adormeceu alerta, erguendo a cabeça de repente à noite.</p></div>" +
       "<div class=\"frag\"><p class=\"frag-orig\">Svarbu nepasiduoti ir suvokti, jog tai esu ne a&#353;, jog tai yra mano protas, jog tai yra mano ego, kuris nenori pasiduoti, kuris prie&#353;inasi, kuris prie&#353;inasi.</p><p class=\"frag-text\">Isto não sou eu. Isto é minha mente. Isto é meu ego, resistindo. Ainda resistindo.</p></div>",
+    toc_4: "IV &middot; Lendas da Litu&acirc;nia",
+    src_4: "Antologia organizada &middot; lituano e português &middot; 2026",
+    prose_4: "<p>Vinte e uma lendas populares lituanas, com prólogo e epílogo, diante de uma nova tradução para o português do Brasil. Os textos lituanos vêm de coletâneas publicadas e de registros de arquivo de folclore. Cada texto indica a sua fonte; a maioria traz uma nota sobre o lugar de onde vem.</p>" +
+      "<p>Seleção, ordem, notas e diagramação: Mantas Pagalys. A tradução foi feita por inteligência artificial (Claude, da Anthropic), diretamente do lituano, sob a orientação do organizador. Ainda não foi revista por um falante nativo; correções são bem-vindas.</p>",
+    link_4: "Ler o livro &middot; PDF, 72 páginas, 8 MB",
     bib_1_h: "Manuscrito",
     bib_1_p: "<em>Antinovel&#279;</em> (~30.000 palavras, em lituano). Trechos sob consulta.",
     bib_2_h: "Publicações",
@@ -464,6 +497,11 @@ main.wrap {
       "<div class=\"frag\"><p class=\"frag-orig\">Kuo viskas baigiasi, jeigu ne tuo, kad i&#353;silaipini krante kur apsnigtas tavo laivas. Gr&#303;&#382;ti &#303; t&#261; kit&#261; pasaul&#303;, kuriame viskas neai&#353;ku ir atsitiktinumas, n&#279;ra tavo &#353;eimos, n&#279;ra tavo genties.</p><p class=\"frag-text\">Hvordan det ender: du går i land på en kyst, båten din under snø. Tilbake i den andre verden, ingen visshet, ingen familie, ingen stamme.</p></div>" +
       "<div class=\"frag\"><p class=\"frag-orig\">Mirtis nebus nugal&#279;ta, po didele tuopa pasikloj&#281;s, u&#382;migo budriai, naktimis staiga pakeldamas galv&#261;.</p><p class=\"frag-text\">Døden skal ikke beseires; etter å ha redd opp under en høy poppel, sovnet han årvåkent og løftet hodet brått om natten.</p></div>" +
       "<div class=\"frag\"><p class=\"frag-orig\">Svarbu nepasiduoti ir suvokti, jog tai esu ne a&#353;, jog tai yra mano protas, jog tai yra mano ego, kuris nenori pasiduoti, kuris prie&#353;inasi, kuris prie&#353;inasi.</p><p class=\"frag-text\">Dette er ikke meg. Dette er mitt sinn. Dette er mitt ego, som gjør motstand. Fortsatt gjør motstand.</p></div>",
+    toc_4: "IV &middot; Lendas da Litu&acirc;nia",
+    src_4: "Redigert antologi &middot; litauisk og portugisisk &middot; 2026",
+    prose_4: "<p>Tjueen litauiske folkesagn, med prolog og epilog, side om side med en ny oversettelse til brasiliansk portugisisk. De litauiske tekstene er hentet fra utgitte samlinger og fra opptegnelser i folkeminnearkiv. Hver tekst oppgir kilden, og de fleste har en merknad om stedet de hører til.</p>" +
+      "<p>Utvalg, rekkefølge, merknader og layout: Mantas Pagalys. Oversettelsen er gjort av kunstig intelligens (Claude, Anthropic) direkte fra litauisk, etter redaktørens anvisninger. Den er ennå ikke gjennomlest av en morsmålsbruker; rettelser mottas gjerne.</p>",
+    link_4: "Les boken &middot; PDF, 72 sider, 8 MB",
     bib_1_h: "Manuskript",
     bib_1_p: "<em>Antinovelė</em> (~30 000 ord, litauisk). Tekstprøver på forespørsel.",
     bib_2_h: "Publisert",
