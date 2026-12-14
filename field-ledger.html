@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' https://gc.zgo.at 'sha256-evsUCvSt6MjVCDnTOsTKwqMCU3tjn/ZOo7ZmFFAOb38='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https://mantaspagalys.goatcounter.com; connect-src 'self' https://mantaspagalys.goatcounter.com; font-src 'self' https://fonts.gstatic.com">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field Ledger · Mantas Pagalys</title>
+<meta name="description" content="Field Ledger: a 60-second kill gate for bad models, six physical laws for small operators, and a problem-first technical learning loop.">
+<link rel="canonical" href="https://greifiks.org/field-ledger.html">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Jost:wght@300;400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=10">
+<script src="assets/theme.js?v=12"></script>
+<script src="assets/entropy.js?v=13"></script>
+<style>
+.ledger { max-width: 780px; margin: 0 auto; padding: 3.5rem 0 5rem; }
+.ledger-head { padding-bottom: 2.2rem; border-bottom: 1px solid var(--rule); margin-bottom: 2.8rem; }
+.ledger-kicker { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin: 0 0 0.7rem; }
+.ledger-head h1 { font-family: var(--serif-display); font-weight: 400; font-size: clamp(2rem, 4.4vw, 3rem); line-height: 1.08; margin: 0 0 1rem; letter-spacing: 0.01em; }
+.ledger-lead { font-family: var(--serif-body); font-size: 1.12rem; line-height: 1.6; color: var(--soft); max-width: 58ch; margin: 0; }
+.ledger-sec { padding: 2.2rem 0; border-bottom: 1px solid var(--rule); }
+.ledger-sec:last-of-type { border-bottom: 0; }
+.sec-num { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); display: block; margin-bottom: 0.35rem; }
+.ledger-sec h2 { font-family: var(--serif-display); font-weight: 400; font-size: 1.55rem; margin: 0 0 0.65rem; }
+.sec-why { color: var(--muted); font-size: 0.94rem; margin: 0 0 1.4rem; max-width: 60ch; }
+.gate-list { list-style: none; padding: 0; margin: 0; counter-reset: gate; }
+.gate-list li { counter-increment: gate; display: grid; grid-template-columns: 2.1rem 1fr; gap: 0.6rem; padding: 0.8rem 0; border-top: 1px solid var(--rule); }
+.gate-list li:first-child { border-top: 0; }
+.gate-list li::before { content: "0" counter(gate); font-family: var(--mono); font-size: 0.75rem; color: var(--accent); padding-top: 0.2rem; }
+.gate-list strong { font-weight: 500; color: var(--ink); }
+.gate-list span { color: var(--soft); }
+.killed-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin-top: 1.4rem; }
+.killed-card { background: var(--surface); border: 1px solid var(--rule); padding: 1rem 1.1rem; }
+.killed-card .tag { font-family: var(--mono); font-size: 0.65rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); display: block; margin-bottom: 0.35rem; }
+.killed-card h3 { font-family: var(--sans); font-weight: 500; font-size: 0.94rem; margin: 0 0 0.35rem; color: var(--ink); }
+.killed-card p { font-size: 0.85rem; line-height: 1.5; color: var(--muted); margin: 0; }
+.laws-table { width: 100%; border-collapse: collapse; margin-top: 0.5rem; font-size: 0.92rem; }
+.laws-table th, .laws-table td { text-align: left; padding: 0.75rem 0.6rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.laws-table th { font-family: var(--mono); font-size: 0.67rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); font-weight: 400; }
+.laws-table td:first-child { font-weight: 500; color: var(--ink); white-space: nowrap; padding-right: 1.2rem; }
+.laws-table td:last-child { color: var(--soft); }
+.method-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+.m-step { border-left: 2px solid var(--rule-strong); padding: 0.2rem 0 0.2rem 1rem; }
+.m-step h3 { font-family: var(--sans); font-weight: 500; font-size: 0.95rem; margin: 0 0 0.3rem; }
+.m-step p { font-size: 0.88rem; color: var(--soft); margin: 0; line-height: 1.55; }
+.closing { font-family: var(--serif-body); font-size: 1.08rem; line-height: 1.7; color: var(--ink); max-width: 58ch; }
+.closing p { margin: 0 0 1rem; }
+.ledger-links { margin-top: 1.6rem; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); display: flex; gap: 1.5rem; flex-wrap: wrap; }
+.ledger-links a { text-decoration: none; border-bottom: 1px solid var(--rule-strong); padding-bottom: 2px; }
+.ledger-links a:hover { color: var(--accent); border-color: var(--accent); }
+@media (max-width: 600px) { .laws-table td:first-child { white-space: normal; } }
+</style>
+</head>
+<body>
+
+<header class="site-nav">
+  <div class="wrap nav-inner">
+    <div class="brand-cluster">
+      <a class="brand" href="index.html">Mantas Pagalys</a>
+      <span class="brand-sep" aria-hidden="true">&middot;</span>
+      <a class="brand-sub" href="index.html" data-i18n="nav_index">Index</a>
+    </div>
+    <div class="nav-right">
+      <nav class="nav-links" aria-label="Primary">
+        <a href="dossier.html" data-i18n="nav_dossier">Bio</a>
+        <a href="mechanics.html" data-i18n="nav_mech">Form</a>
+        <a href="writing.html" data-i18n="nav_writing">Ink</a>
+        <a href="images.html" data-i18n="nav_images">Lens</a>
+        <a href="archive.html" class="active" data-i18n="nav_archive">Vault</a>
+        <a href="link.html" data-i18n="nav_link">Back</a>
+      </nav>
+      <div class="nav-utils">
+        <div class="theme-switch" role="group" aria-label="Theme">
+          <button type="button" data-theme-set="light">Light</button>
+          <button type="button" data-theme-set="dark" class="active">Dark</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <article class="ledger">
+
+    <header class="ledger-head">
+      <p class="ledger-kicker" data-i18n="kicker">Vault &middot; Field Ledger &middot; December 2026</p>
+      <h1 data-i18n="h1">What Holds Weight</h1>
+      <p class="ledger-lead" data-i18n="lead">A minimal public record of field tests across Nordic procurement, Baltic timber export, offline systems, and technical craft. Kept short so a reader can use the filters in five minutes instead of repeating the same dead ends.</p>
+    </header>
+
+    <section class="ledger-sec" id="kill-gate">
+      <span class="sec-num">I &middot; Pre-Build Filter</span>
+      <h2>The 60-Second Kill Gate</h2>
+      <p class="sec-why">Most solo projects fail before line one of code because the market is already solved for free, the timing is late, or the buyer cannot legally act. Run seven checks before building anything:</p>
+
+      <ol class="gate-list">
+        <li><div><strong>Free &amp; Incumbent Crusher.</strong> <span>Does a free GitHub repo, official alert, or entrenched platform already solve 80% of this? If yes, stop unless you hold a physical or local moat.</span></div></li>
+        <li><div><strong>Timing (&ldquo;Last Week&rsquo;s Newspaper&rdquo;).</strong> <span>Does the buyer lock in suppliers before your data signal even publishes? Late signals have zero price.</span></div></li>
+        <li><div><strong>Buyer Execution Wall.</strong> <span>Can the target buyer actually act on your output without hitting an impossible barrier (accreditation, guarantees, indemnity insurance, local licences)?</span></div></li>
+        <li><div><strong>Read Three Raw Records.</strong> <span>Never trust headlines or API titles. Inspect three real descriptions before speaking to anyone.</span></div></li>
+        <li><div><strong>Outreach &amp; Liability Law First.</strong> <span>Check target-country marketing law (for instance, Norway&rsquo;s <em>Markedsf&oslash;ringsloven &sect; 15</em> restricts cold email to named work addresses) and defect liability before drafting a pitch.</span></div></li>
+        <li><div><strong>Operator Fit.</strong> <span>Does it require cold-calling volume, formal stamps you do not hold, or capital you will not risk?</span></div></li>
+        <li><div><strong>Honest 90-Day Odds.</strong> <span>If realistic odds of real revenue within 90 days sit under 10%, call NO-GO in five lines. Do not build prototypes to defend a dead model.</span></div></li>
+      </ol>
+
+      <div class="killed-grid">
+        <div class="killed-card">
+          <span class="tag">Killed &middot; Timing &amp; Incumbent</span>
+          <h3>Public Tender Alert Feeds</h3>
+          <p>Contractors price suppliers during bidding, before award notices publish. Incumbents (Byggfakta) cover projects months earlier; basic portal alerts are free.</p>
+        </div>
+        <div class="killed-card">
+          <span class="tag">Killed &middot; Free Open Source</span>
+          <h3>Compliance &amp; Energy Wrappers</h3>
+          <p>EUDR GeoJSON validators (EFI GeoRoots), off-grid solar reports (EU PVGIS), Nord Pool relay scripts (PriceShift), and multi-LLM routers already exist free.</p>
+        </div>
+        <div class="killed-card">
+          <span class="tag">Killed &middot; Liability Wall</span>
+          <h3>Uninsured Remote QA Sign-Off</h3>
+          <p>Signing &ldquo;QA OK&rdquo; without indemnity insurance exposes the inspector to defect claims years later. Large buyers reject unaccredited solo vendors up front.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="ledger-sec" id="laws">
+      <span class="sec-num">II &middot; Ecology &amp; Physics</span>
+      <h2>Six Organic Laws for Small Operators</h2>
+      <p class="sec-why">Living and physical systems survive without scale by obeying constraints rather than fighting giants head-on.</p>
+
+      <table class="laws-table">
+        <thead>
+          <tr><th>Law</th><th>Field Meaning</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Impedance Matching</td><td>Maximum power transfers only when source matches load (Z<sub>s</sub> = Z<sub>l</sub>). A solo operator pitching a 300M-kroner bureaucracy reflects 99% of energy back as rejection. Match solo to solo or micro-firm.</td></tr>
+          <tr><td>Gause&rsquo;s Law</td><td>Two species fighting over one resource end with the larger starving the smaller. Occupy the &euro;20&ndash;&euro;250 substrate where enterprise overhead loses money on a single ticket.</td></tr>
+          <tr><td>Mycorrhizae vs. Red Queen</td><td>Stop running endless scraping/SEO arms races. Attach to an existing giant root system (Victron, Shelly, physical building trades) and supply one missing mineral.</td></tr>
+          <tr><td>Lichens on Bare Rock</td><td>Fuse two capabilities pure software teams avoid: physical atoms (timber, wiring, moisture, cold) plus offline Linux. Work in harsh zero-cloud boundary zones.</td></tr>
+          <tr><td>Catalysts</td><td>Never invent demand. Lower the activation energy on an urgent reaction already under pressure.</td></tr>
+          <tr><td>Exaptation</td><td>Repurpose organs already grown (hands-on trade eyes, scripting, languages) rather than mimicking a corporate agency.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="ledger-sec" id="learning">
+      <span class="sec-num">III &middot; Skill Retention</span>
+      <h2>Problem-First Technical Learning</h2>
+      <p class="sec-why">Reading manuals from page one creates the illusion of competence. Four mechanical steps make Linux, electrical engineering, or any technical craft stick:</p>
+
+      <div class="method-steps">
+        <div class="m-step">
+          <h3>1. Broken Problem First</h3>
+          <p>Start with a real failure (a script breaking on spaces, a dead service, a hot 24V cable). Look up flags only when the machine blocks you.</p>
+        </div>
+        <div class="m-step">
+          <h3>2. Timed Puzzle Pressure</h3>
+          <p>Use break-fix sandboxes and wargames (OverTheWire Bandit, SadServers, local auto-graded labs) so every command solves an immediate obstacle.</p>
+        </div>
+        <div class="m-step">
+          <h3>3. Three-Sentence Feynman Log</h3>
+          <p>Close every tab after solving a fault and write three plain lines: what broke, what fixed it, and why it worked. Stumbling reveals the exact gap.</p>
+        </div>
+        <div class="m-step">
+          <h3>4. Scenario Spaced Repetition</h3>
+          <p>Never memorize dry flags. Build flashcards around real failures (&ldquo;permission denied on your own script&rdquo;, &ldquo;MCB vs. 30 mA RCD on TT earthing&rdquo;).</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="ledger-sec" id="weight">
+      <span class="sec-num">IV &middot; Conclusion &middot; Late 2026</span>
+      <h2>Where Weight Still Holds</h2>
+      <div class="closing">
+        <p>By late 2026, almost every pure information product (alerts, format converters, generic reports, AI wrappers) is already free on GitHub or inside a browser.</p>
+        <p>What cannot be downloaded for free is physical competence anchored by real standards: timber framing, certified electrical panels (&lt;1000 V, MCB/RCD protection), off-grid solar and battery commissioning, and read-only offline Linux telemetry that survives rain, salt, and firmware updates.</p>
+        <p>Build where atoms and code meet. Kill everything else in sixty seconds.</p>
+      </div>
+      <div class="ledger-links">
+        <a href="archive.html">&larr; Vault</a>
+        <a href="arka.html">ARKA Housing Model</a>
+        <a href="link.html">Commission &middot; Contact</a>
+      </div>
+    </section>
+
+  </article>
+</main>
+
+<footer class="colophon">
+  <div class="wrap colophon-inner">
+    <div><a href="index.html">greifiks.org</a> 2026</div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  window.greifiksI18n({
+    lt: {
+      page_title: "Lauko sąsiuvinis · Mantas Pagalys",
+      nav_index: "Rodyklė", nav_dossier: "Bio", nav_mech: "Forma",
+      nav_writing: "Rašalas", nav_images: "Lęšis", nav_archive: "Klėtis", nav_link: "Atliepk",
+      kicker: "Klėtis · Lauko sąsiuvinis · 2026 m. gruodis",
+      h1: "Kas laiko svorį"
+    },
+    pt: {
+      page_title: "Caderno de campo · Mantas Pagalys",
+      nav_index: "Índice", nav_dossier: "Bio", nav_mech: "Forma",
+      nav_writing: "Tinta", nav_images: "Lente", nav_archive: "Cofre", nav_link: "Retorno",
+      kicker: "Cofre · Caderno de campo · Dezembro 2026",
+      h1: "O que sustenta peso"
+    },
+    no: {
+      page_title: "Feltbok · Mantas Pagalys",
+      nav_index: "Indeks", nav_dossier: "Bio", nav_mech: "Form",
+      nav_writing: "Blekk", nav_images: "Linse", nav_archive: "Hvelv", nav_link: "Gjensvar",
+      kicker: "Hvelv · Feltbok · Desember 2026",
+      h1: "Det som bærer vekt"
+    }
+  });
+})();
+</script>
+<script data-goatcounter="https://mantaspagalys.goatcounter.com/count" async src="https://gc.zgo.at/count.js" crossorigin="anonymous" referrerpolicy="strict-origin-when-cross-origin"></script>
+</body>
+</html>
