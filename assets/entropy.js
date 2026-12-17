@@ -15,41 +15,45 @@
      read right to left. Black on white, white on black. Translations: appendix.html. */
   var SLOTS = ["0", "1", " ", "ܐ", "ܒ", "ܓ", "ܕ", "ܗ", "ܘ", "ܙ", "ܚ", "ܛ", "ܝ", "ܟ", "ܠ", "ܡ", "ܢ", "ܣ", "ܥ", "ܦ", "ܨ", "ܩ", "ܪ", "ܫ", "ܬ"];
   var TXT = [22, 10, 15, 24, 7, 2, 6, 15, 22, 12, 3, 2, 15, 14, 4, 23, 2, 3, 16, 3, 2, 8, 7, 6, 15, 8, 7, 12, 2, 14, 8, 24, 7, 2, 3, 16, 8, 16, 2, 8, 4, 7, 8, 16, 2, 24, 14, 3, 2, 3, 16, 3, 2, 8, 15, 10, 4, 2, 14, 12, 2, 14, 3, 2, 5, 12, 22, 2, 12, 6, 18, 2, 7, 8, 12, 24, 2, 14, 15, 22, 10, 15, 2, 14, 15, 22, 12, 3, 2, 3, 14, 8, 2, 7, 8, 2, 14, 3, 2, 22, 10, 15, 2, 7, 8, 3, 2, 14, 12, 2, 15, 16, 8, 2, 15, 23, 13, 10, 2, 14, 15, 19, 22, 23, 2, 22, 10, 15, 24, 3, 2, 3, 14, 3, 2, 7, 8, 2, 6, 15, 24, 22, 10, 15, 2, 15, 10, 4, 2, 3, 16, 3, 2, 14, 22, 10, 12, 15, 3, 2, 8, 22, 10, 15, 3, 2, 14, 7, 2, 16, 19, 23, 12, 2, 8, 3, 12, 13, 3, 2, 6, 16, 12, 10, 7, 2, 3, 19, 2, 3, 16, 3, 2, 3, 12, 24, 12, 2, 8, 14, 3, 2, 3, 7, 8, 3, 2, 16, 8, 13, 22, 12, 3, 2, 15, 11, 14, 2, 6, 14, 12, 24, 2, 10, 17, 15, 3, 2, 14, 8, 24, 2, 15, 22, 12, 3, 2, 15, 22, 12, 15, 3, 2, 8, 15, 22, 10, 15, 16, 3, 2, 3, 24, 15, 9, 5, 24, 2, 15, 11, 14, 2, 6, 3, 23, 13, 10, 2, 22, 10, 15, 3, 2, 14, 7, 8, 2, 22, 10, 12, 15, 3, 2, 15, 11, 14, 2, 6, 3, 22, 10, 15, 2, 14, 7, 8, 2, 4, 22, 3, 2, 6, 3, 7, 8, 3, 2, 4, 22, 3, 2, 7, 8, 2, 5, 12, 22, 2, 6, 15, 24, 16, 21, 19, 2, 14, 7, 8, 2, 6, 14, 3, 2, 15, 3, 24, 2, 3, 19, 2, 7, 8, 2, 6, 14, 3, 2, 15, 8, 24, 3, 2, 16, 7, 8, 3, 2, 8, 7, 8, 2, 6, 4, 10, 12, 3, 2, 15, 20, 11, 4, 3, 2, 10, 12, 3, 2, 16, 7, 8, 3, 2, 7, 6, 3, 2, 7, 12, 2, 22, 8, 10, 7, 2, 6, 15, 22, 12, 3, 2, 6, 14, 3, 2, 6, 5, 14, 8, 24, 3, 2, 6, 15, 14, 19, 3, 2, 14, 4, 16, 12, 16, 23, 3, 2, 6, 16, 6, 18, 8, 16, 2, 3, 8, 22, 10, 24, 7, 2, 3, 24, 10, 13, 15, 8, 2, 8, 6, 18, 8, 2, 8, 3, 24, 24, 18, 12, 22, 8, 2, 7, 14, 14, 8, 12, 3, 2, 2, 2, 3, 14, 7, 3, 2, 5, 12, 22, 2, 10, 8, 4, 3, 2, 7, 8, 2, 8, 13, 14, 2, 6, 15, 21, 8, 3, 2, 4, 10, 8, 4, 3, 2, 4, 3, 14, 7, 3, 2, 15, 21, 8, 3, 2, 2, 2];
+  /* Word water (17.12.2026): the dissolve water is drawn only in fragments of Syriac words (Odes of Solomon 3,
+     1 John 4:16), black on white, white on black; never a readable page. Full text and translation: appendix.html */
+  var MS = "ܪܚܡܬܗ ܕܡܪܝܐ ܡܠܒܫ ܐܢܐ ܘܗܕܡܘܗܝ ܠܘܬܗ ܐܢܘܢ ܘܒܗܘܢ ܬܠܐ ܐܢܐ ܘܡܚܒ ܠܝ ܠܐ ܓܝܪ ܝܕܥ ܗܘܝܬ ܠܡܪܚܡ ܠܡܪܝܐ ܐܠܘ ܗܘ ܠܐ ܪܚܡ ܗܘܐ ܠܝ ܡܢܘ ܡܫܟܚ ܠܡܦܪܫ ܪܚܡܬܐ ܐܠܐ ܗܘ ܕܡܬܪܚܡ ܡܚܒ ܐܢܐ ܠܪܚܝܡܐ ܘܪܚܡܐ ܠܗ ܢܦܫܝ ܘܐܝܟܐ ܕܢܝܚܗ ܐܦ ܐܢܐ ܐܝܬܝ ܘܠܐ ܐܗܘܐ ܢܘܟܪܝܐ ܡܛܠ ܕܠܝܬ ܚܣܡܐ ܠܘܬ ܡܪܝܐ ܡܪܝܡܐ ܘܡܪܚܡܢܐ ܐܬܡܙܓܬ ܡܛܠ ܕܐܫܟܚ ܪܚܡܐ ܠܗܘ ܪܚܝܡܐ ܡܛܠ ܕܐܪܚܡ ܠܗܘ ܒܪܐ ܕܐܗܘܐ ܒܪܐ ܗܘ ܓܝܪ ܕܡܬܢܩܦ ܠܗܘ ܕܠܐ ܡܐܬ ܐܦ ܗܘ ܕܠܐ ܡܘܬܐ ܢܗܘܐ ܘܗܘ ܕܒܚܝܐ ܡܨܛܒܐ ܚܝܐ ܢܗܘܐ ܗܕܐ ܗܝ ܪܘܚܗ ܕܡܪܝܐ ܕܠܐ ܕܓܠܘܬܐ ܕܡܠܦܐ ܠܒܢܝܢܫܐ ܕܢܕܥܘܢ ܐܘܪܚܬܗ ܐܬܚܟܡܘ ܘܕܥܘ ܘܐܬܬܥܝܪܘ ܗܠܠܘܝܐ ܐܠܗܐ ܓܝܪ ܚܘܒܐ ܗܘ ܘܟܠ ܕܡܩܘܐ ܒܚܘܒܐ ܒܐܠܗܐ ܡܩܘܐ";
   window.greifiksBin = function (cv) {
-    var ctx = cv.getContext("2d"), dpr = 1, LV = 6, g = { k: [], w: [] }, gw = 0, gh = 0;
-    var L = 1e9, T = 1e9, R = -1, B = -1, tick = 0;
-    function glyphs() {
-      var F = Math.max(9, Math.round(12 * dpr));
-      gw = Math.ceil(F * 0.95); gh = Math.ceil(F * 1.3); g = { k: [], w: [] };
-      ["k", "w"].forEach(function (cl) {
-        for (var si = 0; si < SLOTS.length; si++) for (var k = 0; k < LV; k++) {
-          var c = document.createElement("canvas"); c.width = gw; c.height = gh;
-          var x = c.getContext("2d");
-          x.font = si < 2 ? F + "px ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" : Math.round(F * 1.05) + "px 'Noto Sans Syriac', serif";
-          x.textAlign = "center"; x.textBaseline = "middle";
-          x.fillStyle = (cl === "k" ? "rgba(0,0,0," : "rgba(255,255,255,") + ((k + 1) / LV).toFixed(3) + ")";
-          if (si !== 2) x.fillText(SLOTS[si], gw / 2, gh * 0.54);
-          g[cl][si * LV + k] = c;
-        }
-      });
+    var ctx = cv.getContext("2d"), dpr = 1, pages = { k: null, w: null }, gw = 0, gh = 0;
+    var L = 1e9, T = 1e9, R = -1, B = -1, tick = 0, W0 = 0, H0 = 0;
+    function page(color) {
+      var c = document.createElement("canvas"); c.width = Math.round(W0 * dpr); c.height = Math.round(H0 * dpr);
+      var x = c.getContext("2d"); x.scale(dpr, dpr);
+      x.font = "19px 'Noto Sans Syriac', serif"; x.direction = "rtl"; x.textAlign = "right"; x.textBaseline = "middle"; x.fillStyle = color;
+      var toks = MS.split(" "), LH = 30, M0 = 28, y = 16 + LH / 2, px = W0 - M0, k = 0;
+      while (y + LH / 2 <= H0 && k < 20000) {
+        var tk = toks[k % toks.length], w = x.measureText(tk).width;
+        if (px - w < M0) { y += LH; px = W0 - M0; continue; }
+        x.fillText(tk, px, y); px -= w + 11; k++;
+      }
+      return c;
     }
+    function build() { if (!W0) return; pages.k = page("#000"); pages.w = page("#fff"); }
     return {
       cellPx: 12,
-      size: function (w, h, r) { dpr = r || 1; cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); glyphs(); L = 0; T = 0; R = cv.width; B = cv.height;
-        if (document.fonts && document.fonts.load) document.fonts.load("16px 'Noto Sans Syriac'", "\u0710").then(glyphs); },
+      size: function (w, h, r) { dpr = r || 1; W0 = w; H0 = h; cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+        gw = Math.ceil(13 * dpr); gh = Math.ceil(14 * dpr); build(); L = 0; T = 0; R = cv.width; B = cv.height;
+        if (document.fonts && document.fonts.load) document.fonts.load("19px 'Noto Sans Syriac'", "\u0710").then(build); },
       begin: function () { tick ^= 1; return tick === 1; },
       clear: function () {
         if (R >= 0) ctx.clearRect(L, T, R - L, B - T);
         L = 1e9; T = 1e9; R = -1; B = -1;
       },
-      /* n = running cell number (right to left), light = black ink */
       put: function (x, y, sh, n, light) {
-        var a = sh * 3.2; if (a < 0.08) return;
-        var k = (a * LV) | 0; if (k >= LV) k = LV - 1;
-        var slot = sh > 0.12 ? 1 : 0; /* movement writes binary only; the words rise from still water on the front page */
-        if (slot === 2) return;
+        var a = sh * 3.2; if (a < 0.08) return; if (a > 1) a = 1;
+        var hsh = Math.sin(n * 12.9898 + 4.1) * 43758.5453; hsh -= Math.floor(hsh);
+        var thr = 0.02 + 0.16 * hsh; if (sh < thr) return;
+        var pg = light ? pages.k : pages.w; if (!pg) return;
         var px = ((x * dpr) - gw * 0.5) | 0, py = ((y * dpr) - gh * 0.5) | 0;
-        ctx.drawImage(g[light ? "k" : "w"][slot * LV + k], px, py);
+        if (px < 0 || py < 0 || px + gw > pg.width || py + gh > pg.height) return;
+        ctx.globalAlpha = a * Math.min(1, (sh - thr) * 10);
+        ctx.drawImage(pg, px, py, gw, gh, px, py, gw, gh);
+        ctx.globalAlpha = 1;
         if (px < L) L = px; if (py < T) T = py;
         if (px + gw > R) R = px + gw; if (py + gh > B) B = py + gh;
       }

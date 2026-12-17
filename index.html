@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' https://gc.zgo.at 'sha256-KvghXbkJDhvJEFxbYCYf+MxSVS62xdbIEUA/l5ij+bY='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https://mantaspagalys.goatcounter.com; connect-src 'self' https://mantaspagalys.goatcounter.com; font-src 'self' https://fonts.gstatic.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' https://gc.zgo.at 'sha256-V1ms+5SngCdeiICWDLXblWkhipIitKjDPBF7YIbWgos='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https://mantaspagalys.goatcounter.com; connect-src 'self' https://mantaspagalys.goatcounter.com; font-src 'self' https://fonts.gstatic.com">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mantas Pagalys</title>
 <meta name="description" content="Mantas Pagalys. On things that hold weight: roof trusses, technical standards, and spare sentences.">
@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400&family=Noto+Sans+Syriac&display=swap" rel="stylesheet">
 <script src="assets/theme.js?v=13"></script>
-<script src="assets/entropy.js?v=19"></script>
+<script src="assets/entropy.js?v=21"></script>
 <style>
 html { --bg: #000; --ink: #f2efe8; --dim: rgba(242,239,232,0.42); }
 html[data-theme="light"] { --bg: #fff; --ink: #0a0a0a; --dim: rgba(10,10,10,0.42); }
@@ -218,7 +218,7 @@ html.still canvas { display: none; }
         "  float cols = ceil(u_res.x / u_cell.x);",
         "  float k = mod(cell.y * cols + (cols - 1.0 - cell.x), u_tn);",
         /* one shade for both themes: black ink on white, white ink on black (17.12.2026) */
-        "  vec4 s = surf((cell + 0.5) * u_cell / u_res); vec3 n = s.xyz;",
+        "  vec4 s = surf(v_uv); vec3 n = s.xyz;",
         "  float ndh = dot(n, u_hv.xyz);",
         "  float rim = max(0.0, 1.0 - n.z);",
         "  float rimP = rim * 0.36 + sqrt(rim) * 0.64;",
@@ -229,13 +229,16 @@ html.still canvas { display: none; }
         "  float sh = clamp((225.0 * raw / (150.0 + raw) - suL * suL * 24.0 - s.w * 5.0) / 255.0, 0.0, 0.88);",
         "  float a = clamp(sh * 3.2, 0.0, 1.0); a = a < 0.08 ? 0.0 : a;",
         /* Abide (17.12.2026): movement writes 0 and 1; where touched water has settled, the Syriac words rise */
-        "  float slot = sh > 0.12 ? 1.0 : 0.0;",
-        "  float ink = a * texture(u_g, vec2((slot + loc.x) / u_slots, loc.y)).a;",
+
+        /* Word water (17.12.2026): the water is drawn only in Syriac words. The binary is never shown.
+           Wave shade decides where ink appears; each word has its own threshold, so a ripple shows fragments,
+           never a readable page; the surface bends the letters (shimmer). Full text: appendix.html */
         "  vec4 wd = texelFetch(u_wd, ivec2(pp), 0);",
-        "  float rv = 0.0;",
-        "  if (wd.a > 0.5) { float id = floor(wd.r * 255.0 + 0.5) + floor(wd.g * 255.0 + 0.5) * 256.0; rv = texelFetch(u_rv, ivec2(int(mod(id, 64.0)), int(id / 64.0)), 0).r; }",
-        "  float m = texture(u_ms, v_uv).a * rv;",
-        "  ink = max(ink * (1.0 - rv), m * 0.92);",
+        "  float thr = 1.0;",
+        "  if (wd.a > 0.5) { float id = floor(wd.r * 255.0 + 0.5) + floor(wd.g * 255.0 + 0.5) * 256.0; thr = 0.05 + 0.36 * fract(sin(id * 12.9898 + 4.1) * 43758.5453); }",
+        "  float m = texture(u_ms, v_uv + s.xy * vec2(9.0, 9.0) / u_res).a;",
+        "  float vis = smoothstep(thr, thr + 0.10, sh);",
+        "  float ink = m * vis * a;",
         "  outCol = vec4(vec3(u_light > 0.5 ? 1.0 - ink : ink * 0.95), 1.0);",
         "}"
       ].join("\n");
@@ -724,7 +727,7 @@ html.still canvas { display: none; }
         var rawL = sdP * 340 + rimP * 145;
         var sh = (225 * rawL / (150 + rawL) - suL * suL * 24 - h * 5) / 255;
         if (sh > 0.88) sh = 0.88;
-        if (sh > 0.03) bin.put((x + 0.5) * sxp, (y + 0.5) * syp, sh);
+        if (sh > 0.03) bin.put((x + 0.5) * sxp, (y + 0.5) * syp, sh, y * W + x, true);
       }
     }
   }
@@ -812,7 +815,6 @@ html.still canvas { display: none; }
     depth += (depthT - depth) * Math.min(1, 0.032 * kDt); boost *= Math.pow(0.965, kDt);
     var D = depth * (1.35 + (held ? 0.55 : 0) + boost * 0.85), R = (96 / C) + (held ? 20 / C : 0) + boost * (24 / C);
     var gcx = wx / C, gcy = wy / C;
-    abideStep(kDt);
 
     /* 3. GPU WebGL2 4-tap R16F liquid shader (or fast 2D fallback) */
     renderFabric(D, R, gcx, gcy, light);
