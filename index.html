@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' https://gc.zgo.at 'sha256-FuWuumsOfh3M4V96n8O8agYKrUHNGz8TyQVRTR3zV0Y=' ; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https://mantaspagalys.goatcounter.com; connect-src 'self' https://mantaspagalys.goatcounter.com; font-src 'self' https://fonts.gstatic.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' https://gc.zgo.at 'sha256-HCu65dFSr65XdDO8m8eMkVq1wA53BPtdB9iW5pfZNc0=' ; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https://mantaspagalys.goatcounter.com; connect-src 'self' https://mantaspagalys.goatcounter.com; font-src 'self' https://fonts.gstatic.com">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mantas Pagalys</title>
 <meta name="description" content="Mantas Pagalys. On things that hold weight: roof trusses, technical standards, and spare sentences.">
@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400&family=Noto+Sans+Syriac&display=swap" rel="stylesheet">
 <script src="assets/theme.js?v=13"></script>
-<script src="assets/entropy.js?v=22"></script>
+<script src="assets/entropy.js?v=23"></script>
 <style>
 html { --bg: #000; --ink: #f2efe8; --dim: rgba(242,239,232,0.42); }
 html[data-theme="light"] { --bg: #fff; --ink: #0a0a0a; --dim: rgba(10,10,10,0.42); }
@@ -254,7 +254,7 @@ html.still canvas { display: none; }
         "  float m = texture(u_ms, v_uv + s.xy * vec2(9.0, 9.0) / u_res).a;",
         "  float vis = smoothstep(thr, thr + 0.10, sh);",
         "  float ink = m * vis * a;",
-        "  outCol = vec4(vec3(u_light > 0.5 ? 1.0 - ink : ink * 0.95), 1.0);",
+        "  outCol = vec4(vec3(u_light > 0.5 ? 1.0 - ink * 0.6 : ink * 0.58), 1.0);",
         "}"
       ].join("\n");
       function sh(type, srcText) {
@@ -482,7 +482,7 @@ html.still canvas { display: none; }
     for (var i = 0; i < bytes.length; i++) for (var b = 7; b >= 0; b--) bits.push((bytes[i] >> b) & 1);
     var cell = fs * 0.43, x0 = r.left + r.width / 2 - 5.5 * cell, y0 = r.top + 0.05 * fs, k = 0;
     var lightT = root.getAttribute("data-theme") === "light";
-    var GOLD = lightT ? [154, 111, 30] : [214, 160, 62], MOSS = lightT ? [88, 107, 40] : [138, 158, 66];
+    var GOLD = lightT ? [72, 72, 72] : [196, 196, 196], MOSS = lightT ? [128, 128, 128] : [128, 128, 128]; /* greys only (17.12.2026) */
     var save = sctx.font, ls = sctx.letterSpacing, fsSave = sctx.fillStyle, seed = txt.length * 1.37;
     sctx.font = "700 " + Math.max(6, Math.round(cell * 1.3)) + "px ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace";
     if ("letterSpacing" in sctx) sctx.letterSpacing = "0px";

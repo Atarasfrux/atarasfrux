@@ -33,7 +33,7 @@
       }
       return c;
     }
-    function build() { if (!W0) return; pages.k = page("#000"); pages.w = page("#fff"); }
+    function build() { if (!W0) return; pages.k = page("#666"); pages.w = page("#9a9a9a"); }
     return {
       cellPx: 12,
       size: function (w, h, r) { dpr = r || 1; W0 = w; H0 = h; cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
