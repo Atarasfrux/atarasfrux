@@ -24,12 +24,12 @@
     function page(color) {
       var c = document.createElement("canvas"); c.width = Math.round(W0 * dpr); c.height = Math.round(H0 * dpr);
       var x = c.getContext("2d"); x.scale(dpr, dpr);
-      x.font = "19px 'Noto Sans Syriac', serif"; x.direction = "rtl"; x.textAlign = "right"; x.textBaseline = "middle"; x.fillStyle = color;
-      var toks = MS.split(" "), LH = 30, M0 = 28, y = 16 + LH / 2, px = W0 - M0, k = 0;
+      x.font = "16px 'Noto Sans Syriac', serif"; x.direction = "rtl"; x.textAlign = "right"; x.textBaseline = "middle"; x.fillStyle = color;
+      var toks = MS.split(" "), LH = 25, M0 = 24, y = 14 + LH / 2, px = W0 - M0, k = 0;
       while (y + LH / 2 <= H0 && k < 20000) {
         var tk = toks[k % toks.length], w = x.measureText(tk).width;
         if (px - w < M0) { y += LH; px = W0 - M0; continue; }
-        x.fillText(tk, px, y); px -= w + 11; k++;
+        x.fillText(tk, px, y); px -= w + 9; k++;
       }
       return c;
     }
@@ -37,7 +37,7 @@
     return {
       cellPx: 12,
       size: function (w, h, r) { dpr = r || 1; W0 = w; H0 = h; cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
-        gw = Math.ceil(13 * dpr); gh = Math.ceil(14 * dpr); build(); L = 0; T = 0; R = cv.width; B = cv.height;
+        gw = Math.ceil(12 * dpr); gh = Math.ceil(13 * dpr); build(); L = 0; T = 0; R = cv.width; B = cv.height;
         if (document.fonts && document.fonts.load) document.fonts.load("19px 'Noto Sans Syriac'", "\u0710").then(build); },
       begin: function () { tick ^= 1; return tick === 1; },
       clear: function () {

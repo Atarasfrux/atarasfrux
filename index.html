@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' https://gc.zgo.at 'sha256-scQU3y5Rl6qzAe1sPfl9PdUzj9srGgTEY/MTaA2imLQ=' ; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https://mantaspagalys.goatcounter.com; connect-src 'self' https://mantaspagalys.goatcounter.com; font-src 'self' https://fonts.gstatic.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' https://gc.zgo.at 'sha256-anzmlkbRu+m69prPgaLyMzroY9oVb4viWfRHPuLRC60=' ; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https://mantaspagalys.goatcounter.com; connect-src 'self' https://mantaspagalys.goatcounter.com; font-src 'self' https://fonts.gstatic.com">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mantas Pagalys</title>
 <meta name="description" content="Mantas Pagalys. On things that hold weight: roof trusses, technical standards, and spare sentences.">
@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400&family=Noto+Sans+Syriac&display=swap" rel="stylesheet">
 <script src="assets/theme.js?v=13"></script>
-<script src="assets/entropy.js?v=21"></script>
+<script src="assets/entropy.js?v=22"></script>
 <style>
 html { --bg: #000; --ink: #f2efe8; --dim: rgba(242,239,232,0.42); }
 html[data-theme="light"] { --bg: #fff; --ink: #0a0a0a; --dim: rgba(10,10,10,0.42); }
@@ -96,7 +96,7 @@ html.still canvas { display: none; }
     <li class="isle"><a class="t dw" href="gangway.html" data-i18n="c0_t">Threshold</a><span class="s dw" data-i18n="c0_m">Gangway · Door</span></li>
     <li class="isle"><a class="t dw" href="dossier.html" data-i18n="c1_t">Hearth</a><span class="s dw" data-i18n="c1_m">Altar · Shelter</span></li>
     <li class="isle"><a class="t dw" href="mechanics.html" data-i18n="c2_t">Forge</a><span class="s dw" data-i18n="c2_m">Anvil · Trial</span></li>
-    <li class="isle"><a class="t dw" href="writing.html" data-i18n="c3_t">Bog Eye</a><span class="s dw" data-i18n="c3_m">Source · Well</span></li>
+    <li class="isle"><a class="t dw" href="writing.html" data-i18n="c3_t">Whirlpool</a><span class="s dw" data-i18n="c3_m">Bog Eye · Source</span></li>
     <li class="isle"><a class="t dw" href="images.html" data-i18n="c4_t">Daybreak</a><span class="s dw" data-i18n="c4_m">Dawn · Clearing</span></li>
     <li class="isle"><a class="t dw" href="archive.html" data-i18n="c5_t">Lot</a><span class="s dw" data-i18n="c5_m">Grace · Gift</span></li>
     <li class="isle"><a class="t dw" href="link.html" data-i18n="c6_t">Harbour</a><span class="s dw" data-i18n="c6_m">Shore · Return</span></li>
@@ -108,14 +108,14 @@ html.still canvas { display: none; }
 <script>
 (function () {
   window.greifiksI18n({
-    lt: { c4_m: "Aušra · Proskyna", c4_m: "Aušra · Proskyna", c4_m: "Aušra · Proskyna", c4_m: "Aušra · Proskyna", c4_m: "Aušra · Proskyna", c0_t: "Slenkstis", c0_m: "Trapas · Durys", th1: "Apie tai, kas laiko svorį:", th2: "stogo santvaros, techniniai standartai ir taupūs sakiniai.", nav_index: "Rodyklė", c1_t: "Aukuras", c1_m: "Židinys · Pastogė", c2_t: "Kalvė", c2_m: "Priekalas · Išbandymas",
-      c3_t: "Akivaras", c3_m: "Ištakos · Šulinys", c4_t: "Brėkšma", c4_s1: "Atvaizdai", c4_s2: "Juosta",
+    lt: { c4_m: "Aušra · Proskyna", c4_m: "Aušra · Proskyna", c4_m: "Aušra · Proskyna", c4_m: "Aušra · Proskyna", c4_m: "Aušra · Proskyna", c4_m: "Aušra · Proskyna", c0_t: "Slenkstis", c0_m: "Trapas · Durys", th1: "Apie tai, kas laiko svorį:", th2: "stogo santvaros, techniniai standartai ir taupūs sakiniai.", nav_index: "Rodyklė", c1_t: "Aukuras", c1_m: "Židinys · Pastogė", c2_t: "Kalvė", c2_m: "Priekalas · Išbandymas",
+      c3_t: "Verpetas", c3_m: "Akivaras · Ištakos", c4_t: "Brėkšma", c4_s1: "Atvaizdai", c4_s2: "Juosta",
       c5_t: "Dalia", c5_m: "Malonė · Dovana", c6_t: "Uostas", c6_m: "Krantas · Sugrįžimas" },
-    pt: { c4_m: "Aurora · Clareira", c4_m: "Aurora · Clareira", c4_m: "Aurora · Clareira", c4_m: "Aurora · Clareira", c4_m: "Aurora · Clareira", c0_t: "Limiar", c0_m: "Prancha · Porta", th1: "Sobre o que sustenta peso:", th2: "tesouras de telhado, normas técnicas e frases enxutas.", nav_index: "Índice", c1_t: "Ara", c1_m: "Lar · Abrigo", c2_t: "Forja", c2_m: "Bigorna · Prova",
-      c3_t: "Olho-d'Água", c3_m: "Nascente · Poço", c4_t: "Alvorada", c4_s1: "Fotos", c4_s2: "Filme",
+    pt: { c4_m: "Aurora · Clareira", c4_m: "Aurora · Clareira", c4_m: "Aurora · Clareira", c4_m: "Aurora · Clareira", c4_m: "Aurora · Clareira", c4_m: "Aurora · Clareira", c0_t: "Limiar", c0_m: "Prancha · Porta", th1: "Sobre o que sustenta peso:", th2: "tesouras de telhado, normas técnicas e frases enxutas.", nav_index: "Índice", c1_t: "Ara", c1_m: "Lar · Abrigo", c2_t: "Forja", c2_m: "Bigorna · Prova",
+      c3_t: "Redemoinho", c3_m: "Olho-d'Água · Nascente", c4_t: "Alvorada", c4_s1: "Fotos", c4_s2: "Filme",
       c5_t: "Sorte", c5_m: "Graça · Dádiva", c6_t: "Porto", c6_m: "Margem · Regresso" },
-    no: { c4_m: "Daggry · Lysning", c4_m: "Daggry · Lysning", c4_m: "Daggry · Lysning", c4_m: "Daggry · Lysning", c4_m: "Daggry · Lysning", c0_t: "Terskel", c0_m: "Landgang · Dør", th1: "Om det som bærer vekt:", th2: "takstoler, tekniske standarder og knappe setninger.", nav_index: "Indeks", c1_t: "Arne", c1_m: "Ildsted · Ly", c2_t: "Smie", c2_m: "Ambolt · Prøve",
-      c3_t: "Myrauge", c3_m: "Kilde · Brønn", c4_t: "Grålysning", c4_s1: "Stillbilder", c4_s2: "Film",
+    no: { c4_m: "Daggry · Lysning", c4_m: "Daggry · Lysning", c4_m: "Daggry · Lysning", c4_m: "Daggry · Lysning", c4_m: "Daggry · Lysning", c4_m: "Daggry · Lysning", c0_t: "Terskel", c0_m: "Landgang · Dør", th1: "Om det som bærer vekt:", th2: "takstoler, tekniske standarder og knappe setninger.", nav_index: "Indeks", c1_t: "Arne", c1_m: "Ildsted · Ly", c2_t: "Smie", c2_m: "Ambolt · Prøve",
+      c3_t: "Malstrøm", c3_m: "Myrauge · Kilde", c4_t: "Grålysning", c4_s1: "Stillbilder", c4_s2: "Film",
       c5_t: "Lodd", c5_m: "Nåde · Gave", c6_t: "Havn", c6_m: "Strand · Hjemkomst" },
     onChange: function () { if (window.__tarRedraw) requestAnimationFrame(window.__tarRedraw); }
   });
@@ -356,8 +356,8 @@ html.still canvas { display: none; }
     msCv.width = wdCv.width = vw; msCv.height = wdCv.height = vh;
     var mc = msCv.getContext("2d"), wc = wdCv.getContext("2d");
     mc.clearRect(0, 0, vw, vh); wc.clearRect(0, 0, vw, vh);
-    mc.font = "19px 'Noto Sans Syriac', serif"; mc.direction = "rtl"; mc.textAlign = "right"; mc.textBaseline = "middle"; mc.fillStyle = "#fff";
-    var toks = MS.split(" "), LH = 30, M0 = 28, gap = 11, y = 16 + LH / 2, x = vw - M0, k = 0;
+    mc.font = "16px 'Noto Sans Syriac', serif"; mc.direction = "rtl"; mc.textAlign = "right"; mc.textBaseline = "middle"; mc.fillStyle = "#fff";
+    var toks = MS.split(" "), LH = 25, M0 = 24, gap = 9, y = 16 + LH / 2, x = vw - M0, k = 0;
     words = [];
     while (words.length < 4096) {
       var tk = toks[k % toks.length], w = Math.ceil(mc.measureText(tk).width);
@@ -445,6 +445,35 @@ html.still canvas { display: none; }
   function cssVar(n) { return getComputedStyle(root).getPropertyValue(n).trim(); }
 
   /* paint the six titles (at their real DOM positions) into an offscreen canvas */
+  /* Titles in ones and zeros (17.12.2026): each stone name is filled with the bits of its own letters (UTF-8) */
+  var mk = document.createElement("canvas"), mctx = mk.getContext("2d", { willReadFrequently: true });
+  function binTitle(txt, r, cs) {
+    var fs = parseFloat(cs.fontSize) || 40, w = Math.ceil(r.width + 8), h = Math.ceil(r.height + 8);
+    mk.width = w; mk.height = h;
+    mctx.font = sctx.font; if ("letterSpacing" in mctx) mctx.letterSpacing = sctx.letterSpacing;
+    mctx.textBaseline = "middle"; mctx.fillStyle = "#000"; mctx.strokeStyle = "#000"; mctx.lineWidth = Math.max(1.5, fs * 0.07); mctx.lineJoin = "round"; mctx.fillText(txt, 0, h / 2); mctx.strokeText(txt, 0, h / 2);
+    var d = mctx.getImageData(0, 0, w, h).data;
+    var bytes = new TextEncoder().encode(txt), bits = [];
+    for (var i = 0; i < bytes.length; i++) for (var b = 7; b >= 0; b--) bits.push((bytes[i] >> b) & 1);
+    var cell = Math.max(4, Math.round(fs / 11)), k = 0, save = sctx.font, ls = sctx.letterSpacing;
+    sctx.font = "600 " + Math.round(cell * 1.3) + "px ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace";
+    if ("letterSpacing" in sctx) sctx.letterSpacing = "0px";
+    var fsSave = sctx.fillStyle, lightT = root.getAttribute("data-theme") === "light";
+    /* mossy gold nuggets: gold and moss green in soft patches, every digit its own shade */
+    var GOLD = lightT ? [154, 111, 30] : [214, 160, 62], MOSS = lightT ? [88, 107, 40] : [138, 158, 66];
+    var seed = txt.length * 1.37 + txt.charCodeAt(0) * 0.11;
+    sctx.textAlign = "center";
+    for (var y = cell / 2; y < h; y += cell) for (var x = cell / 2; x < w; x += cell) {
+      var cov = 0, n0 = 0, hc = cell / 2;
+      for (var yy = Math.max(0, y - hc) | 0; yy < Math.min(h, y + hc); yy += 2) for (var xx = Math.max(0, x - hc) | 0; xx < Math.min(w, x + hc); xx += 2) { n0++; if (d[(yy * w + xx) * 4 + 3] > 90) cov++; }
+      if (n0 && cov / n0 > 0.28) {
+        var pm = 0.5 + 0.32 * Math.sin(x * 0.045 + seed) * Math.cos(y * 0.09 - seed * 0.7) + 0.18 * (Math.sin(x * 12.9898 + y * 78.233 + seed) * 43758.5453 % 1);
+        pm = pm < 0 ? 0 : (pm > 1 ? 1 : pm);
+        sctx.fillStyle = "rgb(" + ((GOLD[0] + (MOSS[0] - GOLD[0]) * pm) | 0) + "," + ((GOLD[1] + (MOSS[1] - GOLD[1]) * pm) | 0) + "," + ((GOLD[2] + (MOSS[2] - GOLD[2]) * pm) | 0) + ")";
+        sctx.fillText(bits[k % bits.length] ? "1" : "0", r.left + x, r.top + h / 2 - 4 + (y - h / 2)); k++; }
+    }
+    sctx.fillStyle = fsSave; sctx.textAlign = "start"; sctx.font = save; if ("letterSpacing" in sctx) sctx.letterSpacing = ls;
+  }
   function drawSrc() {
     if (!src.width) return;
     var inkC = cssVar("--ink"), dimC = cssVar("--dim");
@@ -460,7 +489,8 @@ html.still canvas { display: none; }
       var inMain = main.contains(el);
       sctx.fillStyle = big ? inkC : (hot ? inkC : dimC);
       sctx.globalAlpha = hovered && inMain && main.contains(hovered) && !hot ? 0.45 : 1;
-      sctx.fillText(el.innerText, r.left, r.top + r.height / 2);
+      if (el.classList.contains("t")) binTitle(el.innerText, r, cs);
+      else sctx.fillText(el.innerText, r.left, r.top + r.height / 2);
     });
     sctx.globalAlpha = 1;
     var old = groups; groups = [];
@@ -860,7 +890,9 @@ html.still canvas { display: none; }
       /* Symmetric meniscus transition factor: peaks at v=0.5 identically during emergence (0->1) and fade/collapse (1->0) */
       var tr = 4 * v * e;
       var nearNow = E || mx < 0 ? 0 : depth * Math.max(0, 1 - Math.hypot(Math.max(G.l - wx, 0, wx - G.r), Math.max(G.t - wy, 0, wy - G.b)) / reach);
-      var rise = e * e * 38 * dpr + Math.sin(t * 1.0 + G.seed) * 1.1 * dpr * v;
+      /* stones (17.12.2026): the names lie on the bottom and do not rise; ripples passing over them make them visible */
+      var rise = Math.sin(t * 1.0 + G.seed) * 1.1 * dpr * v;
+      var clear = pinned || focusIn;
       var pull = (E || mx < 0 ? 0 : (wx - G.cx) * 0.04 * nearNow) * dpr;
       var top = Math.max(0, Math.floor(G.t * dpr / S) * S), bot = Math.min(ih, G.b * dpr);
       var pad = 12 * dpr, sx0 = Math.max(0, G.l * dpr - pad), sw = Math.min(w, G.r * dpr + pad) - sx0;
@@ -873,7 +905,7 @@ html.still canvas { display: none; }
       /* Single-blit fast path when chapter is fully surfaced and resting on calm tar */
       var midWi = Math.max(1, Math.min(H - 2, (G.cy / C) | 0)) * W + gxc;
       var calmLocal = maxWave < 0.015 || (Math.abs(ren[midWi]) < 0.015 && Math.abs(ren[midWi + 1] - ren[midWi - 1]) + Math.abs(ren[midWi + W] - ren[midWi - W]) < 0.02);
-      if (v > 0.992 && dist < 0.015 && nearNow < 0.02 && calmLocal) {
+      if (clear && v > 0.992 && dist < 0.015 && nearNow < 0.02 && calmLocal) {
         ictx.globalAlpha = 1;
         ictx.drawImage(src, sx0, top, sw, bot - top, sx0, top + rise, sw, bot - top);
       } else {
@@ -889,7 +921,7 @@ html.still canvas { display: none; }
           var gw = sw + w * gd * 0.036;
           var ox = pull + (gd * (Math.sin(sy * 0.02 / dpr + t * 2.2) * 20 + Math.sin(sy * 0.11 / dpr - t * 4.5) * 7) + wave * 4.8) * dpr;
           var oy = rise - wave * 5.2 * dpr;
-          ictx.globalAlpha = v;
+          ictx.globalAlpha = v * (clear ? 1 : Math.min(1, 0.12 + wslope * 7 + (wave < 0 ? -wave : wave) * 2.2));
           ictx.drawImage(src, sx0, sy, sw, S, sx0 + ox, sy + oy, sw, hh);
           if (gd > 0.06) {
             ictx.globalAlpha = v * gd * 0.34;
