@@ -96,6 +96,8 @@ ul.tight{margin:0;padding-left:20px} ul.tight li{margin:6px 0}
 .gallery img{display:block;width:100%;height:auto}
 .gallery figcaption{font-size:13px;color:var(--ink-2);padding:10px 14px}
 .gallery .wide{grid-column:1 / -1}
+.gallery.two{grid-template-columns:1fr 1fr;margin-top:16px}
+@media (max-width:760px){.gallery.two{grid-template-columns:1fr}}
 @media (max-width:760px){.gallery{grid-template-columns:1fr}}
 .spec td:first-child{color:var(--ink-2)}
 details{margin-top:0;border-top:1px solid var(--line);padding:12px 0;max-width:860px} summary{cursor:pointer;color:var(--ink);font-size:16px} details p{color:var(--ink-2);margin:8px 0 0}
@@ -207,23 +209,25 @@ details.fold[open]>summary::after{content:" \2212"}
 <!-- design -->
 <section class="slide" id="design">
   <p class="kicker">The reference unit</p>
-  <h2>ARKA 28: drawn to the rules that make it fast and fundable</h2>
+  <h2>ARKA 29: drawn to the rules that make it fast and fundable</h2>
   <div class="gallery">
-    <figure class="wide"><img src="arka_img/04_arka28_floor_plan.jpg" alt="Floor plan of ARKA 28 v2 with bathroom, living area, kitchenette, bed and technical cupboard" loading="lazy" width="1600" height="672"><figcaption>Plan from the entrance: bathroom (WC, shower, basin), living and desk, kitchenette, bed, technical cupboard opened from outside. Second exit at the back.</figcaption></figure>
+    <figure class="wide"><img src="arka_img/04_arka29_cutaway.jpg" alt="Cutaway sketch of ARKA 29 from above: bathroom, living and sleeping area with kitchenette, bed and technical cupboard, outer dimensions 11,500 by 2,950 mm" loading="lazy" width="1600" height="992"><figcaption>Plan from the entrance: bathroom (WC, shower, basin), living and desk, kitchenette, bed, technical cupboard opened from outside. Second exit at the back.</figcaption></figure>
+  </div>
+  <div class="gallery two"><figure><img src="arka_img/05_arka29_front.jpg" alt="Sketch of ARKA 29 from the street side, front three-quarter view" loading="lazy" width="1600" height="992"><figcaption>Street side: entrance, canopy and windows.</figcaption></figure><figure><img src="arka_img/06_arka29_rear.jpg" alt="Sketch of ARKA 29 from the rear: second exit, technical cupboard door and air-to-air heat pump" loading="lazy" width="1600" height="992"><figcaption>Rear: second exit, technical cupboard opened from outside, air-to-air heat pump.</figcaption></figure>
   </div>
   <table class="spec" style="margin-top:24px">
-    <thead><tr><th>Requirement</th><th>Rule</th><th>ARKA 28, measured on the model</th></tr></thead>
+    <thead><tr><th>Requirement</th><th>Rule</th><th>ARKA 29, from the concept drawing</th></tr></thead>
     <tbody>
-      <tr><td>Simpler permit route, SAK10 § 3-1 e (no responsible enterprise only on an already-built plot)</td><td>≤30 m² BRA, one storey, ≤4.5 m high, no flue</td><td class="win">29.1 m² · 1 storey · 3.44 m · no flue</td></tr>
-      <tr><td>Room height, TEK17 § 12-7</td><td>≥2.4 m in rooms for permanent use</td><td class="win">2.66 m clear</td></tr>
-      <tr><td>Transport without escort</td><td>≤3.0 m wide</td><td class="win">2.99 m</td></tr>
+      <tr><td>Simpler permit route, SAK10 § 3-1 e (no responsible enterprise only on an already-built plot)</td><td>≤30 m² BRA, one storey, ≤4.5 m high, no flue</td><td class="win">29.0 m² · 1 storey · 3.68 m · no flue</td></tr>
+      <tr><td>Room height, TEK17 § 12-7</td><td>≥2.4 m in rooms for permanent use</td><td class="win">2.49–2.71 m clear (sloping ceiling)</td></tr>
+      <tr><td>Transport without escort</td><td>≤3.0 m wide</td><td class="win">2.95 m</td></tr>
       <tr><td>Housing benefit (bostøtte)</td><td>Own entrance, bathroom and WC, cooking, space to sleep and sit</td><td class="win">All present</td></tr>
       <tr><td>Heating</td><td>No flue under the simpler route</td><td class="win">Air-to-air heat pump and panel heaters</td></tr>
       <tr><td>Safety, from six municipal tender specifications</td><td>Sprinkler with alarm, second exit, staff access to technical installations</td><td class="win">Home sprinkler and smoke detectors, rear door, technical cupboard opened from outside with a key safe</td></tr>
       <tr><td>Hard use</td><td>Surfaces that can be cleaned and replaced</td><td class="win">Floor falling to drains, no shower glass, plywood screwed on visibly over OSB</td></tr>
     </tbody>
   </table>
-  <p class="foot">Design illustrations of the ARKA 28 reference unit, rendered from the author's parametric model, with every dimension above checked by script against the rule beside it. They are not photographs of a built house. Final dimensions follow the chosen supplier's documentation and the municipality's requirements. A home larger than 30 m² is a separate product that requires a responsible enterprise and independent control.</p>
+  <p class="foot">Line sketches of the ARKA 29 reference unit, drawn from the author's parametric concept model. The dimensions above are taken from the ARKA 29 concept drawing (A3, 1:50). They are not photographs of a built house. Final dimensions follow the chosen supplier's documentation and the municipality's requirements. A home larger than 30 m² is a separate product that requires a responsible enterprise and independent control.</p>
 </section>
 
 <!-- 6 -->

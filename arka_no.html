@@ -96,6 +96,8 @@ ul.tight{margin:0;padding-left:20px} ul.tight li{margin:6px 0}
 .gallery img{display:block;width:100%;height:auto}
 .gallery figcaption{font-size:13px;color:var(--ink-2);padding:10px 14px}
 .gallery .wide{grid-column:1 / -1}
+.gallery.two{grid-template-columns:1fr 1fr;margin-top:16px}
+@media (max-width:760px){.gallery.two{grid-template-columns:1fr}}
 @media (max-width:760px){.gallery{grid-template-columns:1fr}}
 .spec td:first-child{color:var(--ink-2)}
 details{margin-top:0;border-top:1px solid var(--line);padding:12px 0;max-width:860px} summary{cursor:pointer;color:var(--ink);font-size:16px} details p{color:var(--ink-2);margin:8px 0 0}
@@ -207,23 +209,25 @@ details.fold[open]>summary::after{content:" \2212"}
 <!-- design -->
 <section class="slide" id="design">
   <p class="kicker">Referanseenheten</p>
-  <h2>ARKA 28: tegnet etter reglene som gjør den rask å få på plass og mulig å finansiere</h2>
+  <h2>ARKA 29: tegnet etter reglene som gjør den rask å få på plass og mulig å finansiere</h2>
   <div class="gallery">
-    <figure class="wide"><img src="arka_img/04_arka28_floor_plan_nb.jpg" alt="Plantegning av ARKA 28 v2 med bad, oppholdsdel, minikjøkken, seng og teknisk skap" loading="lazy" width="1600" height="672"><figcaption>Planen sett fra inngangen: bad (WC, dusj, servant), opphold og skrivebord, minikjøkken, seng, teknisk skap som åpnes utenfra. Sekundær utgang på baksiden.</figcaption></figure>
+    <figure class="wide"><img src="arka_img/04_arka29_cutaway.jpg" alt="Oppskåret skisse av ARKA 29 sett ovenfra: bad, stue og soveplass med minikjøkken, seng og teknisk skap, ytre mål 11 500 × 2 950 mm" loading="lazy" width="1600" height="992"><figcaption>Planen sett fra inngangen: bad (WC, dusj, servant), opphold og skrivebord, minikjøkken, seng, teknisk skap som åpnes utenfra. Sekundær utgang på baksiden.</figcaption></figure>
+  </div>
+  <div class="gallery two"><figure><img src="arka_img/05_arka29_front.jpg" alt="Skisse av ARKA 29 fra gatesiden, sett skrått forfra" loading="lazy" width="1600" height="992"><figcaption>Gatesiden: inngang, baldakin og vinduer.</figcaption></figure><figure><img src="arka_img/06_arka29_rear.jpg" alt="Skisse av ARKA 29 bakfra: andre utgang, dør til teknisk skap og luft-til-luft varmepumpe" loading="lazy" width="1600" height="992"><figcaption>Baksiden: andre utgang, teknisk skap med dør utvendig, luft-til-luft varmepumpe.</figcaption></figure>
   </div>
   <table class="spec" style="margin-top:24px">
-    <thead><tr><th>Krav</th><th>Regel</th><th>ARKA 28, målt på modellen</th></tr></thead>
+    <thead><tr><th>Krav</th><th>Regel</th><th>ARKA 29, fra konsepttegningen</th></tr></thead>
     <tbody>
-      <tr><td>Enklere søknadsvei, SAK10 § 3-1 e (uten ansvarlig foretak bare på tomt som allerede er bebygd)</td><td>≤30 m² BRA, én etasje, ≤4,5 m høy, uten pipe</td><td class="win">29,1 m² · 1 etasje · 3,44 m · uten pipe</td></tr>
-      <tr><td>Romhøyde, TEK17 § 12-7</td><td>≥2,4 m i rom for varig opphold</td><td class="win">2,66 m fri høyde</td></tr>
-      <tr><td>Transport uten følgebil</td><td>≤3,0 m bred</td><td class="win">2,99 m</td></tr>
+      <tr><td>Enklere søknadsvei, SAK10 § 3-1 e (uten ansvarlig foretak bare på tomt som allerede er bebygd)</td><td>≤30 m² BRA, én etasje, ≤4,5 m høy, uten pipe</td><td class="win">29,0 m² · 1 etasje · 3,68 m · uten pipe</td></tr>
+      <tr><td>Romhøyde, TEK17 § 12-7</td><td>≥2,4 m i rom for varig opphold</td><td class="win">2,49–2,71 m fri høyde (skrå himling)</td></tr>
+      <tr><td>Transport uten følgebil</td><td>≤3,0 m bred</td><td class="win">2,95 m</td></tr>
       <tr><td>Bostøtte</td><td>Egen inngang, bad og WC, mulighet for matlaging, plass til å sove og oppholde seg</td><td class="win">Alt er på plass</td></tr>
       <tr><td>Oppvarming</td><td>Ingen pipe ved den enklere søknadsveien</td><td class="win">Luft-til-luft-varmepumpe og panelovner</td></tr>
       <tr><td>Sikkerhet, fra seks kommunale konkurransegrunnlag</td><td>Sprinkler med alarm, sekundær rømningsvei, tilgang for personell til tekniske installasjoner</td><td class="win">Boligsprinkler og røykvarslere, bakdør, teknisk skap som åpnes utenfra, med nøkkelboks</td></tr>
       <tr><td>Hardbruk</td><td>Overflater som kan rengjøres og skiftes ut</td><td class="win">Gulv med fall til sluk, ingen dusjvegger i glass, kryssfiner skrudd synlig over OSB</td></tr>
     </tbody>
   </table>
-  <p class="foot">Designillustrasjoner av referanseenheten ARKA 28, gjengitt fra opphavspersonens parametriske modell, der hvert mål over er kontrollert med skript mot regelen ved siden av. Bildene er ikke fotografier av et bygd hus. Endelige mål følger dokumentasjonen fra valgt leverandør og kommunens krav. En bolig større enn 30 m² er et eget produkt som krever ansvarlig foretak og uavhengig kontroll.</p>
+  <p class="foot">Strekskisser av referanseenheten ARKA 29, tegnet fra opphavspersonens parametriske konseptmodell. Målene over er hentet fra konsepttegningen for ARKA 29 (A3, 1:50). Bildene er ikke fotografier av et bygd hus. Endelige mål følger dokumentasjonen fra valgt leverandør og kommunens krav. En bolig større enn 30 m² er et eget produkt som krever ansvarlig foretak og uavhengig kontroll.</p>
 </section>
 
 <!-- 6 -->
