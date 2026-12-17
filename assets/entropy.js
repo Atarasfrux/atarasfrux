@@ -9,6 +9,34 @@
    Active only when entered through the front page (index.html) (sessionStorage flag) or with ?entropy=1.
    Testing: ?idle=10 sets the clock in seconds (kept for the session). */
 (function () {
+  /* Binary shadows (17.12.2026): in light mode the wave shading is drawn as 0 and 1 digits, not grey tone.
+     Deeper shadow = darker digit; the deepest shadows turn to 1, the soft ones stay 0. */
+  window.greifiksBin = function (cv) {
+    var ctx = cv.getContext("2d"), dpr = 1, g = [null, null];
+    function glyphs() {
+      var F = Math.max(8, Math.round(11 * dpr));
+      for (var d = 0; d < 2; d++) {
+        var c = document.createElement("canvas"); c.width = Math.ceil(F * 0.72); c.height = F + 3;
+        var x = c.getContext("2d");
+        x.font = F + "px ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace";
+        x.textBaseline = "top"; x.fillStyle = "#000"; x.fillText(d ? "1" : "0", 0, 1);
+        g[d] = c;
+      }
+    }
+    return {
+      cellPx: 11,
+      size: function (w, h, r) { dpr = r || 1; cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); glyphs(); },
+      clear: function () { ctx.globalAlpha = 1; ctx.clearRect(0, 0, cv.width, cv.height); },
+      put: function (x, y, sh) {
+        var a = sh * 3.2; if (a < 0.08) return; if (a > 1) a = 1;
+        var gl = g[sh > 0.15 ? 1 : 0];
+        ctx.globalAlpha = a;
+        ctx.drawImage(gl, ((x * dpr) - gl.width * 0.5) | 0, ((y * dpr) - gl.height * 0.5) | 0);
+      }
+    };
+  };
+})();
+(function () {
   var ss = window.sessionStorage, qs = new URLSearchParams(location.search);
   var isTar = /\/(index(_tar)?(\.html)?)?$/.test(location.pathname);
   try {
@@ -61,6 +89,7 @@
     ".lightbox:fullscreen.ui-show .lb-bar,.lightbox:fullscreen.ui-show .lb-foot,.lightbox.fs-pseudo.ui-show .lb-bar,.lightbox.fs-pseudo.ui-show .lb-foot{opacity:1;}",
     /* the collapse layers */
     "#entropy-water{position:fixed;inset:0;width:100vw;height:100vh;z-index:2147483645;pointer-events:none;display:block;}",
+    "#entropy-bin{position:fixed;inset:0;width:100vw;height:100vh;z-index:2147483646;pointer-events:none;display:block;}",
     "#entropy-block{position:fixed;inset:0;z-index:2147483647;pointer-events:all;background:transparent;cursor:default;}",
     "#entropy-block.over-stay{cursor:pointer;}"
   ].join("");
@@ -318,8 +347,10 @@
         radMap[y * W + x] = Math.sqrt(dx * dx + dy * dy);
       }
     }
+    var bv = document.createElement("canvas"); bv.id = "entropy-bin";
+    var bin = window.greifiksBin(bv); bin.size(vw, vh, Math.min(window.devicePixelRatio || 1, 2));
     var pool = {
-      cv: cv, ctx: ctx, img: img, u32: u32,
+      cv: cv, ctx: ctx, img: img, u32: u32, bv: bv, bin: bin, shd: new Float32Array(W * H),
       W: W, H: H, C: C, cx: cx, cy: cy, Rmax: Math.hypot(cx, cy) + 8,
       c2: waveC2, visc: waveVisc, slopeGain: slopeGain,
       cur: cur, prev: prev, nxt: nxt, ren: ren, radMap: radMap,
@@ -367,7 +398,8 @@
     var poolR = fp * fp * (3 - 2 * fp) * (pool.Rmax + 26);
     var fullFlood = ep >= 0.88;
     var invSoft = 1 / Math.max(14, 180 / pool.C);
-    var flatDark = packRGBA(0, 0, 0, 255), flatLight = packRGBA(255, 254, 252, 255);
+    var flatDark = packRGBA(0, 0, 0, 255), flatLight = packRGBA(255, 255, 255, 255);
+    var shd = pool.shd; if (light) shd.fill(0);
 
     for (var y = 0; y < H; y++) {
       var yu0 = y > 0 ? y - 1 : 0, yd0 = y < H - 1 ? y + 1 : H - 1;
@@ -397,7 +429,7 @@
           if (fa <= 0.003) { u32[i] = 0; continue; }
           if (fa >= 0.997) { u32[i] = light ? flatLight : flatDark; continue; }
           var a0 = (fa * 255) | 0;
-          u32[i] = light ? packRGBA(255, 254, 252, a0) : packRGBA(0, 0, 0, a0);
+          u32[i] = light ? packRGBA(255, 255, 255, a0) : packRGBA(0, 0, 0, a0);
           continue;
         }
 
@@ -427,16 +459,25 @@
           var rawL = sdP * 340 + rimP * 145;
           var sh = (225 * rawL / (150 + rawL) - suL * suL * 24 - h * 5) / 255;
           if (sh < 0) sh = 0; else if (sh > 0.88) sh = 0.88;
-          var rl = Math.max(0, Math.min(255, ((1 - sh * 0.62) * 255) | 0));
-          var gl = Math.max(0, Math.min(255, ((0.997 - sh * 0.82) * 255) | 0));
-          var bl = Math.max(0, Math.min(255, ((0.988 - sh * 0.94) * 255) | 0));
-          var waL = sh * 1.45; if (waL > 0.88) waL = 0.88;
-          var alphaL = fa > waL ? fa : waL;
-          u32[i] = alphaL <= 0.003 ? 0 : packRGBA(rl, gl, bl, (alphaL * 255) | 0);
+          var rl = Math.max(0, Math.min(255, ((1 - sh * 0.80) * 255) | 0)); /* neutral grey water (17.12.2026), no warm tint */
+          var gl = rl, bl = rl;
+          /* binary shadows: the white flood stays as pixels, the shade goes to the digit layer */
+          shd[i] = sh;
+          u32[i] = fa <= 0.003 ? 0 : packRGBA(255, 255, 255, (fa * 255) | 0);
         }
       }
     }
     pool.ctx.putImageData(pool.img, 0, 0);
+    pool.bin.clear();
+    if (light) {
+      var sxp = innerWidth / W, syp = innerHeight / H;
+      var step = Math.max(1, Math.round(pool.bin.cellPx / Math.min(sxp, syp)));
+      for (var by = 1; by < H - 1; by += step)
+        for (var bx = 1; bx < W - 1; bx += step) {
+          var v = shd[by * W + bx];
+          if (v > 0.03) pool.bin.put((bx + 0.5) * sxp, (by + 0.5) * syp, v);
+        }
+    }
   }
 
   function start() {
@@ -446,6 +487,7 @@
     if (!isTar) {
       pool = initPool(innerWidth, innerHeight);
       document.body.appendChild(pool.cv);
+      document.body.appendChild(pool.bv);
     }
     document.body.appendChild(blk);
     blk.addEventListener("mousemove", function (e) { blk.classList.toggle("over-stay", !!liveStay(e.clientX, e.clientY)); });
@@ -473,6 +515,7 @@
     track("rescue");
     clearTimeout(S.end); cancelAnimationFrame(S.raf);
     if (S.pool && S.pool.cv) S.pool.cv.remove();
+    if (S.pool && S.pool.bv) S.pool.bv.remove();
     if (S.blk) S.blk.remove();
     items.forEach(function (it) {
       var st = it.el.style;
@@ -488,7 +531,7 @@
     var all = document.body.querySelectorAll("h1,h2,h3,h4,p,li,a,button,span,img,video,figure,canvas,svg,blockquote,code,td,th,label,input,textarea,figcaption,hr");
     for (var i = 0; i < all.length; i++) {
       var el = all[i];
-      if (el.id === "entropy-water" || el.id === "entropy-block") continue;
+      if (el.id === "entropy-water" || el.id === "entropy-bin" || el.id === "entropy-block") continue;
       var r = el.getBoundingClientRect();
       if (r.width < 2 || r.height < 1 || r.bottom < 0 || r.top > vh || r.right < 0 || r.left > innerWidth) continue;
       var dup = false;

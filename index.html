@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' https://gc.zgo.at 'sha256-zhYa9VJIUKS1PgDyBigLeLt29B2zsETKe/GsFyNSyGc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https://mantaspagalys.goatcounter.com; connect-src 'self' https://mantaspagalys.goatcounter.com; font-src 'self' https://fonts.gstatic.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' https://gc.zgo.at 'sha256-vq4aaQG94gBbAc2wCsn6s0uie8qlR+bOjgAlZie3nmI='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https://mantaspagalys.goatcounter.com; connect-src 'self' https://mantaspagalys.goatcounter.com; font-src 'self' https://fonts.gstatic.com">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mantas Pagalys</title>
 <meta name="description" content="Mantas Pagalys. On things that hold weight: roof trusses, technical standards, and spare sentences.">
@@ -23,15 +23,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400&display=swap" rel="stylesheet">
-<script src="assets/theme.js?v=12"></script>
-<script src="assets/entropy.js?v=13"></script>
+<script src="assets/theme.js?v=13"></script>
+<script src="assets/entropy.js?v=16"></script>
 <style>
 html { --bg: #000; --ink: #f2efe8; --dim: rgba(242,239,232,0.42); }
 html[data-theme="light"] { --bg: #fff; --ink: #0a0a0a; --dim: rgba(10,10,10,0.42); }
 html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); color: var(--ink); }
 body { -webkit-font-smoothing: antialiased; }
 canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; }
-#ink { pointer-events: none; }
+#ink, #bin { pointer-events: none; }
 
 .ui, .ui button {
   font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
@@ -82,6 +82,7 @@ html.still canvas { display: none; }
 <h1 class="sr-only">Mantas Pagalys</h1>
 
 <canvas id="fabric" aria-hidden="true"></canvas>
+<canvas id="bin" aria-hidden="true"></canvas>
 <canvas id="ink" aria-hidden="true"></canvas>
 
 <button type="button" class="ui isle dw th-dark" data-theme-set="dark">Dark</button>
@@ -136,6 +137,7 @@ html.still canvas { display: none; }
   var root = document.documentElement;
   var fab = document.getElementById("fabric"), fctx = null, gl = null, glProg = null, glTex = null, glU = null, glVao = null;
   var ink = document.getElementById("ink"), ictx = ink.getContext("2d");
+  var binCv = document.getElementById("bin"), bin = window.greifiksBin ? window.greifiksBin(binCv) : null;
   var src = document.createElement("canvas"), sctx = src.getContext("2d");
   var main = document.getElementById("idx");
   var C = 5, V_PX = 3.46, waveC2 = 1.60, waveVisc = 0.016, slopeGain = 3.2;
@@ -214,7 +216,7 @@ html.still canvas { display: none; }
         "    float sdP = sd * (0.90 * sqrt(sd) + 0.10 * sd);",
         "    float raw = sdP * 340.0 + rimP * 145.0;",
         "    float sh = clamp((225.0 * raw / (150.0 + raw) - suL * suL * 24.0 - h * 5.0) / 255.0, 0.0, 0.88);",
-        "    outCol = vec4(clamp(vec3(1.0 - sh * 0.62, 0.997 - sh * 0.82, 0.988 - sh * 0.94), 0.0, 1.0), 1.0);",
+        "    outCol = vec4(clamp(vec3(1.0 - sh * 0.80), 0.0, 1.0), 1.0);",
         "  }",
         "}"
       ].join("\n");
@@ -256,20 +258,21 @@ html.still canvas { display: none; }
   function packRGBA(r, g, b) {
     return isLE ? ((255 << 24) | (b << 16) | (g << 8) | r) >>> 0 : ((r << 24) | (g << 16) | (b << 8) | 255) >>> 0;
   }
-  var flatDarkPx = packRGBA(0, 0, 0), flatLightPx = packRGBA(255, 254, 252);
+  var flatDarkPx = packRGBA(0, 0, 0), flatLightPx = packRGBA(255, 255, 255);
 
   function wake() { if (!rafId) { lastNow = 0; warmFrames = 0; rafId = requestAnimationFrame(frame); } }
 
   function fillFlat() {
     var light = root.getAttribute("data-theme") === "light";
     if (gl) {
-      gl.clearColor(light ? 1 : 0, light ? 0.997 : 0, light ? 0.988 : 0, 1);
+      gl.clearColor(light ? 1 : 0, light ? 1 : 0, light ? 1 : 0, 1);
       gl.clear(gl.COLOR_BUFFER_BIT);
     } else if (fctx) {
       u32.fill(light ? flatLightPx : flatDarkPx);
       fctx.putImageData(img, 0, 0);
     }
     if (inkDirty) { ictx.clearRect(dL, dT, dR - dL, dB - dT); inkDirty = false; }
+    if (bin) bin.clear();
   }
 
   function resize(extraStep) {
@@ -297,6 +300,7 @@ html.still canvas { display: none; }
       u32 = new Uint32Array(img.data.buffer);
     }
     ink.width = src.width = Math.round(vw * dpr); ink.height = src.height = Math.round(vh * dpr);
+    if (bin) bin.size(vw, vh, dpr);
     inkDirty = false; dL = 0; dT = 0; dR = ink.width; dB = ink.height;
     drawSrc();
     fillFlat();
@@ -547,16 +551,57 @@ html.still canvas { display: none; }
           var sh = (225 * rawL / (150 + rawL) - suL * suL * 24 - h * 5) / 255;
           if (sh < 0) sh = 0; else if (sh > 0.88) sh = 0.88;
           u32[i] = packRGBA(
-            Math.max(0, Math.min(255, ((1 - sh * 0.62) * 255) | 0)),
-            Math.max(0, Math.min(255, ((0.997 - sh * 0.82) * 255) | 0)),
-            Math.max(0, Math.min(255, ((0.988 - sh * 0.94) * 255) | 0))
+            Math.max(0, Math.min(255, ((1 - sh * 0.80) * 255) | 0)),
+            Math.max(0, Math.min(255, ((1 - sh * 0.80) * 255) | 0)),
+            Math.max(0, Math.min(255, ((1 - sh * 0.80) * 255) | 0))
           );
         }
       }
     }
   }
 
+  /* binary shadows (17.12.2026): light mode draws the wave shade as 0/1 digits on white */
+  function drawBin(D, R, gcx, gcy) {
+    bin.clear();
+    var R2 = R * R, wellR2 = R2 * 20, DR2 = 2 * D * R, DR = D * R, sg = slopeGain;
+    var sxp = vw / W, syp = vh / H, step = Math.max(1, Math.round(bin.cellPx / Math.min(sxp, syp)));
+    for (var y = 1; y < H - 1; y += step) {
+      var dy = y - gcy, dy2 = dy * dy, row = y * W, rowU = row - W, rowD = row + W;
+      for (var x = 1; x < W - 1; x += step) {
+        var gx = 0.5 * (ren[row + x + 1] - ren[row + x - 1])
+               + 0.25 * (ren[rowU + x + 1] - ren[rowU + x - 1] + ren[rowD + x + 1] - ren[rowD + x - 1]);
+        var gy = 0.5 * (ren[rowD + x] - ren[rowU + x])
+               + 0.25 * (ren[rowD + x - 1] - ren[rowU + x - 1] + ren[rowD + x + 1] - ren[rowU + x + 1]);
+        var h = ren[row + x];
+        if (D > 0.001 && dy2 < wellR2) {
+          var dx = x - gcx, r2 = dx * dx + dy2;
+          if (r2 < wellR2) { var q2 = r2 + R2, q = Math.sqrt(q2), f = DR2 / (q * q2); gx += f * dx; gy += f * dy; h -= DR / q; }
+        }
+        if (gx > -0.0012 && gx < 0.0012 && gy > -0.0012 && gy < 0.0012 && h > -0.04 && h < 0.04) continue;
+        var sx = -gx * sg, sy = -gy * sg;
+        var invL = 1 / Math.sqrt(1 + sx * sx + sy * sy);
+        var nx = sx * invL, ny = sy * invL, nz = invL;
+        var ndh = nx * Hx + ny * Hy + nz * Hz;
+        var rim = 1 - nz, rimP = rim * 0.36 + Math.sqrt(rim) * 0.64;
+        var sd = ndh < Hz ? (Hz - ndh) * invOneMinusHz : 0;
+        var suL = ndh > Hz ? (ndh - Hz) * invOneMinusHz : 0;
+        var sdP = sd > 0 ? sd * (0.90 * Math.sqrt(sd) + 0.10 * sd) : 0;
+        var rawL = sdP * 340 + rimP * 145;
+        var sh = (225 * rawL / (150 + rawL) - suL * suL * 24 - h * 5) / 255;
+        if (sh > 0.88) sh = 0.88;
+        if (sh > 0.03) bin.put((x + 0.5) * sxp, (y + 0.5) * syp, sh);
+      }
+    }
+  }
+
   function renderFabric(D, R, gcx, gcy, light) {
+    if (light && bin) {
+      if (gl) { gl.clearColor(1, 1, 1, 1); gl.clear(gl.COLOR_BUFFER_BIT); }
+      else if (fctx) { u32.fill(flatLightPx); fctx.putImageData(img, 0, 0); }
+      drawBin(D, R, gcx, gcy);
+      return;
+    }
+    if (bin) bin.clear();
     if (gl) {
       gl.bindTexture(gl.TEXTURE_2D, glTex);
       gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, W, H, gl.RED, gl.FLOAT, ren);

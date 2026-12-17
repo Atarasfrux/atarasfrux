@@ -1,8 +1,8 @@
 /* greifiks.org — Zero-Flash Theme & Automatic Timezone-First i18n Controller */
 (function () {
-  var KEY = "greifiks-theme";
+  var KEY = "greifiks-theme-v2"; /* v2 17.12.2026: light default; old saved "dark" no longer sticks */
   var root = document.documentElement;
-  var theme = "dark";
+  var theme = "light";
   try {
     var saved = localStorage.getItem(KEY);
     if (saved === "light" || saved === "dark") theme = saved;
@@ -25,7 +25,7 @@
   }
 
   function applySaved() {
-    var t = "dark";
+    var t = "light";
     try {
       var saved = localStorage.getItem(KEY);
       if (saved === "light" || saved === "dark") t = saved;
