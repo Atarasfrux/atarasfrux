@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' https://gc.zgo.at 'sha256-vq4aaQG94gBbAc2wCsn6s0uie8qlR+bOjgAlZie3nmI='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https://mantaspagalys.goatcounter.com; connect-src 'self' https://mantaspagalys.goatcounter.com; font-src 'self' https://fonts.gstatic.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' https://gc.zgo.at 'sha256-ne32NrWky/Z6lIDncu8jGPBn31TP8qbNg/EPK7StJ2Q='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https://mantaspagalys.goatcounter.com; connect-src 'self' https://mantaspagalys.goatcounter.com; font-src 'self' https://fonts.gstatic.com">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mantas Pagalys</title>
 <meta name="description" content="Mantas Pagalys. On things that hold weight: roof trusses, technical standards, and spare sentences.">
@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400&display=swap" rel="stylesheet">
 <script src="assets/theme.js?v=13"></script>
-<script src="assets/entropy.js?v=16"></script>
+<script src="assets/entropy.js?v=17"></script>
 <style>
 html { --bg: #000; --ink: #f2efe8; --dim: rgba(242,239,232,0.42); }
 html[data-theme="light"] { --bg: #fff; --ink: #0a0a0a; --dim: rgba(10,10,10,0.42); }
@@ -273,9 +273,11 @@ html.still canvas { display: none; }
     }
     if (inkDirty) { ictx.clearRect(dL, dT, dR - dL, dB - dT); inkDirty = false; }
     if (bin) bin.clear();
+    fabWhite = light;
   }
 
   function resize(extraStep) {
+    fabWhite = false;
     dpr = Math.min(window.devicePixelRatio || 1, lowTier ? 1.5 : 2);
     vw = window.innerWidth; vh = window.innerHeight;
     var targetCells = lowTier ? 52000 : 88000;
@@ -560,8 +562,10 @@ html.still canvas { display: none; }
     }
   }
 
+  var fabWhite = false;
   /* binary shadows (17.12.2026): light mode draws the wave shade as 0/1 digits on white */
   function drawBin(D, R, gcx, gcy) {
+    if (!bin.begin()) return;
     bin.clear();
     var R2 = R * R, wellR2 = R2 * 20, DR2 = 2 * D * R, DR = D * R, sg = slopeGain;
     var sxp = vw / W, syp = vh / H, step = Math.max(1, Math.round(bin.cellPx / Math.min(sxp, syp)));
@@ -596,11 +600,16 @@ html.still canvas { display: none; }
 
   function renderFabric(D, R, gcx, gcy, light) {
     if (light && bin) {
-      if (gl) { gl.clearColor(1, 1, 1, 1); gl.clear(gl.COLOR_BUFFER_BIT); }
-      else if (fctx) { u32.fill(flatLightPx); fctx.putImageData(img, 0, 0); }
+      /* the water under the digits is plain white: paint it once, not every frame */
+      if (!fabWhite) {
+        if (gl) { gl.clearColor(1, 1, 1, 1); gl.clear(gl.COLOR_BUFFER_BIT); }
+        else if (fctx) { u32.fill(flatLightPx); fctx.putImageData(img, 0, 0); }
+        fabWhite = true;
+      }
       drawBin(D, R, gcx, gcy);
       return;
     }
+    fabWhite = false;
     if (bin) bin.clear();
     if (gl) {
       gl.bindTexture(gl.TEXTURE_2D, glTex);

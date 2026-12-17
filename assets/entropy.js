@@ -12,26 +12,38 @@
   /* Binary shadows (17.12.2026): in light mode the wave shading is drawn as 0 and 1 digits, not grey tone.
      Deeper shadow = darker digit; the deepest shadows turn to 1, the soft ones stay 0. */
   window.greifiksBin = function (cv) {
-    var ctx = cv.getContext("2d"), dpr = 1, g = [null, null];
+    /* Fast path (17.12.2026): 2 digits x 8 pre-baked shades, no alpha state changes, dirty-rect clear,
+       and the digit layer redraws at half rate (digits are discrete anyway). */
+    var ctx = cv.getContext("2d"), dpr = 1, LV = 8, g = [], gw = 0, gh = 0;
+    var L = 1e9, T = 1e9, R = -1, B = -1, tick = 0;
     function glyphs() {
       var F = Math.max(8, Math.round(11 * dpr));
-      for (var d = 0; d < 2; d++) {
-        var c = document.createElement("canvas"); c.width = Math.ceil(F * 0.72); c.height = F + 3;
+      gw = Math.ceil(F * 0.72); gh = F + 3; g = [];
+      for (var d = 0; d < 2; d++) for (var k = 0; k < LV; k++) {
+        var c = document.createElement("canvas"); c.width = gw; c.height = gh;
         var x = c.getContext("2d");
         x.font = F + "px ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace";
-        x.textBaseline = "top"; x.fillStyle = "#000"; x.fillText(d ? "1" : "0", 0, 1);
-        g[d] = c;
+        x.textBaseline = "top"; x.fillStyle = "rgba(0,0,0," + ((k + 1) / LV).toFixed(3) + ")";
+        x.fillText(d ? "1" : "0", 0, 1);
+        g[d * LV + k] = c;
       }
     }
     return {
       cellPx: 11,
-      size: function (w, h, r) { dpr = r || 1; cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); glyphs(); },
-      clear: function () { ctx.globalAlpha = 1; ctx.clearRect(0, 0, cv.width, cv.height); },
+      size: function (w, h, r) { dpr = r || 1; cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); glyphs(); L = 0; T = 0; R = cv.width; B = cv.height; },
+      /* returns false on the skipped half-rate frames: the caller then keeps the previous digits */
+      begin: function () { tick ^= 1; return tick === 1; },
+      clear: function () {
+        if (R >= 0) ctx.clearRect(L, T, R - L, B - T);
+        L = 1e9; T = 1e9; R = -1; B = -1;
+      },
       put: function (x, y, sh) {
-        var a = sh * 3.2; if (a < 0.08) return; if (a > 1) a = 1;
-        var gl = g[sh > 0.15 ? 1 : 0];
-        ctx.globalAlpha = a;
-        ctx.drawImage(gl, ((x * dpr) - gl.width * 0.5) | 0, ((y * dpr) - gl.height * 0.5) | 0);
+        var a = sh * 3.2; if (a < 0.08) return;
+        var k = (a * LV) | 0; if (k >= LV) k = LV - 1;
+        var px = ((x * dpr) - gw * 0.5) | 0, py = ((y * dpr) - gh * 0.5) | 0;
+        ctx.drawImage(g[(sh > 0.15 ? LV : 0) + k], px, py);
+        if (px < L) L = px; if (py < T) T = py;
+        if (px + gw > R) R = px + gw; if (py + gh > B) B = py + gh;
       }
     };
   };
@@ -468,7 +480,7 @@
       }
     }
     pool.ctx.putImageData(pool.img, 0, 0);
-    pool.bin.clear();
+    if (pool.bin.begin()) { pool.bin.clear();
     if (light) {
       var sxp = innerWidth / W, syp = innerHeight / H;
       var step = Math.max(1, Math.round(pool.bin.cellPx / Math.min(sxp, syp)));
@@ -477,7 +489,7 @@
           var v = shd[by * W + bx];
           if (v > 0.03) pool.bin.put((bx + 0.5) * sxp, (by + 0.5) * syp, v);
         }
-    }
+    } }
   }
 
   function start() {
