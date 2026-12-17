@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' https://gc.zgo.at 'sha256-OgAekP7G1wANmKgGxs3a7seiK0QxJIqdlK+VCefWCP0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https://mantaspagalys.goatcounter.com; connect-src 'self' https://mantaspagalys.goatcounter.com; font-src 'self' https://fonts.gstatic.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' https://gc.zgo.at 'sha256-0UeMAN9w7+TOU5YfJD3n0itP0rhthQTgqewW6Oq6PS4='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https://mantaspagalys.goatcounter.com; connect-src 'self' https://mantaspagalys.goatcounter.com; font-src 'self' https://fonts.gstatic.com">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mantas Pagalys</title>
 <meta name="description" content="Mantas Pagalys. On things that hold weight: roof trusses, technical standards, and spare sentences.">
@@ -22,7 +22,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400&family=Noto+Sans+Syriac&display=swap" rel="stylesheet">
 <script src="assets/theme.js?v=13"></script>
 <script src="assets/entropy.js?v=17"></script>
 <style>
@@ -178,6 +178,9 @@ html.still canvas { display: none; }
         "uniform sampler2D u_g;",
         "uniform vec2 u_res;",
         "uniform vec2 u_cell;",
+        "uniform sampler2D u_t;",
+        "uniform float u_tn;",
+        "uniform float u_slots;",
         "vec4 surf(vec2 tuv){",
         "  vec2 px = 1.0 / u_grid;",
         "  vec2 p = tuv * u_grid - 0.5;",
@@ -232,8 +235,12 @@ html.still canvas { display: none; }
         "    float raw = sdP * 340.0 + rimP * 145.0;",
         "    float sh = clamp((225.0 * raw / (150.0 + raw) - suL * suL * 24.0 - s.w * 5.0) / 255.0, 0.0, 0.88);",
         "    float a = clamp(sh * 3.2, 0.0, 1.0); a = a < 0.08 ? 0.0 : a;",
-        "    float dig = sh > 0.15 ? 1.0 : 0.0;",
-        "    float ink = a * texture(u_g, vec2((dig + loc.x) * 0.5, loc.y)).a;",
+        /* soft shadow: 0, middle: 1, deep: the Syriac text (Ode 3, 1 John 4:16), read right to left */
+        "    float cols = ceil(u_res.x / u_cell.x);",
+        "    float k = mod(cell.y * cols + (cols - 1.0 - cell.x), u_tn);",
+        "    float letter = floor(texelFetch(u_t, ivec2(int(k), 0), 0).r * 255.0 + 0.5);",
+        "    float slot = sh > 0.24 ? letter : (sh > 0.12 ? 1.0 : 0.0);",
+        "    float ink = a * texture(u_g, vec2((slot + loc.x) / u_slots, loc.y)).a;",
         "    outCol = vec4(vec3(1.0 - ink), 1.0);",
         "  }",
         "}"
@@ -256,21 +263,40 @@ html.still canvas { display: none; }
       ctx.texParameteri(ctx.TEXTURE_2D, ctx.TEXTURE_WRAP_T, ctx.CLAMP_TO_EDGE);
       ctx.uniform1i(ctx.getUniformLocation(pr, "u_h"), 0);
       ctx.uniform4f(ctx.getUniformLocation(pr, "u_hv"), Hx, Hy, Hz, invOneMinusHz);
-      /* glyph atlas: "0" and "1" side by side, white on transparent, 2x for crisp edges */
-      var ga = document.createElement("canvas"), GW = 18, GH = 26; ga.width = GW * 2; ga.height = GH;
-      var gx2 = ga.getContext("2d");
-      gx2.font = "22px ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace";
-      gx2.textAlign = "center"; gx2.textBaseline = "middle"; gx2.fillStyle = "#fff";
-      gx2.fillText("0", GW * 0.5, GH * 0.54); gx2.fillText("1", GW * 1.5, GH * 0.54);
-      var gTex = ctx.createTexture(); ctx.activeTexture(ctx.TEXTURE1); ctx.bindTexture(ctx.TEXTURE_2D, gTex);
+      /* glyph atlas: 0, 1, blank, then the 22 Syriac letters; text texture: the passage as atlas slots */
+      var SLOTS = ["0", "1", " ", "ܐ", "ܒ", "ܓ", "ܕ", "ܗ", "ܘ", "ܙ", "ܚ", "ܛ", "ܝ", "ܟ", "ܠ", "ܡ", "ܢ", "ܣ", "ܥ", "ܦ", "ܨ", "ܩ", "ܪ", "ܫ", "ܬ"];
+      var TXT = new Uint8Array([22, 10, 15, 24, 7, 2, 6, 15, 22, 12, 3, 2, 15, 14, 4, 23, 2, 3, 16, 3, 2, 8, 7, 6, 15, 8, 7, 12, 2, 14, 8, 24, 7, 2, 3, 16, 8, 16, 2, 8, 4, 7, 8, 16, 2, 24, 14, 3, 2, 3, 16, 3, 2, 8, 15, 10, 4, 2, 14, 12, 2, 14, 3, 2, 5, 12, 22, 2, 12, 6, 18, 2, 7, 8, 12, 24, 2, 14, 15, 22, 10, 15, 2, 14, 15, 22, 12, 3, 2, 3, 14, 8, 2, 7, 8, 2, 14, 3, 2, 22, 10, 15, 2, 7, 8, 3, 2, 14, 12, 2, 15, 16, 8, 2, 15, 23, 13, 10, 2, 14, 15, 19, 22, 23, 2, 22, 10, 15, 24, 3, 2, 3, 14, 3, 2, 7, 8, 2, 6, 15, 24, 22, 10, 15, 2, 15, 10, 4, 2, 3, 16, 3, 2, 14, 22, 10, 12, 15, 3, 2, 8, 22, 10, 15, 3, 2, 14, 7, 2, 16, 19, 23, 12, 2, 8, 3, 12, 13, 3, 2, 6, 16, 12, 10, 7, 2, 3, 19, 2, 3, 16, 3, 2, 3, 12, 24, 12, 2, 8, 14, 3, 2, 3, 7, 8, 3, 2, 16, 8, 13, 22, 12, 3, 2, 15, 11, 14, 2, 6, 14, 12, 24, 2, 10, 17, 15, 3, 2, 14, 8, 24, 2, 15, 22, 12, 3, 2, 15, 22, 12, 15, 3, 2, 8, 15, 22, 10, 15, 16, 3, 2, 3, 24, 15, 9, 5, 24, 2, 15, 11, 14, 2, 6, 3, 23, 13, 10, 2, 22, 10, 15, 3, 2, 14, 7, 8, 2, 22, 10, 12, 15, 3, 2, 15, 11, 14, 2, 6, 3, 22, 10, 15, 2, 14, 7, 8, 2, 4, 22, 3, 2, 6, 3, 7, 8, 3, 2, 4, 22, 3, 2, 7, 8, 2, 5, 12, 22, 2, 6, 15, 24, 16, 21, 19, 2, 14, 7, 8, 2, 6, 14, 3, 2, 15, 3, 24, 2, 3, 19, 2, 7, 8, 2, 6, 14, 3, 2, 15, 8, 24, 3, 2, 16, 7, 8, 3, 2, 8, 7, 8, 2, 6, 4, 10, 12, 3, 2, 15, 20, 11, 4, 3, 2, 10, 12, 3, 2, 16, 7, 8, 3, 2, 7, 6, 3, 2, 7, 12, 2, 22, 8, 10, 7, 2, 6, 15, 22, 12, 3, 2, 6, 14, 3, 2, 6, 5, 14, 8, 24, 3, 2, 6, 15, 14, 19, 3, 2, 14, 4, 16, 12, 16, 23, 3, 2, 6, 16, 6, 18, 8, 16, 2, 3, 8, 22, 10, 24, 7, 2, 3, 24, 10, 13, 15, 8, 2, 8, 6, 18, 8, 2, 8, 3, 24, 24, 18, 12, 22, 8, 2, 7, 14, 14, 8, 12, 3, 2, 2, 2, 3, 14, 7, 3, 2, 5, 12, 22, 2, 10, 8, 4, 3, 2, 7, 8, 2, 8, 13, 14, 2, 6, 15, 21, 8, 3, 2, 4, 10, 8, 4, 3, 2, 4, 3, 14, 7, 3, 2, 15, 21, 8, 3, 2, 2, 2]);
+      var GW = 24, GH = 30, ga = document.createElement("canvas"); ga.width = GW * SLOTS.length; ga.height = GH;
+      var gTex = ctx.createTexture();
+      function buildAtlas() {
+        var x = ga.getContext("2d"); x.clearRect(0, 0, ga.width, ga.height);
+        x.textAlign = "center"; x.textBaseline = "middle"; x.fillStyle = "#fff";
+        for (var si = 0; si < SLOTS.length; si++) {
+          x.font = si < 2 ? "22px ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" : "24px 'Noto Sans Syriac', serif";
+          x.fillText(SLOTS[si], GW * (si + 0.5), GH * (si < 2 ? 0.54 : 0.5));
+        }
+        ctx.activeTexture(ctx.TEXTURE1); ctx.bindTexture(ctx.TEXTURE_2D, gTex);
+        ctx.texImage2D(ctx.TEXTURE_2D, 0, ctx.RGBA, ctx.RGBA, ctx.UNSIGNED_BYTE, ga);
+        ctx.activeTexture(ctx.TEXTURE0); ctx.bindTexture(ctx.TEXTURE_2D, glTex);
+      }
+      ctx.activeTexture(ctx.TEXTURE1); ctx.bindTexture(ctx.TEXTURE_2D, gTex);
       ctx.texParameteri(ctx.TEXTURE_2D, ctx.TEXTURE_MIN_FILTER, ctx.LINEAR);
       ctx.texParameteri(ctx.TEXTURE_2D, ctx.TEXTURE_MAG_FILTER, ctx.LINEAR);
       ctx.texParameteri(ctx.TEXTURE_2D, ctx.TEXTURE_WRAP_S, ctx.CLAMP_TO_EDGE);
       ctx.texParameteri(ctx.TEXTURE_2D, ctx.TEXTURE_WRAP_T, ctx.CLAMP_TO_EDGE);
-      ctx.texImage2D(ctx.TEXTURE_2D, 0, ctx.RGBA, ctx.RGBA, ctx.UNSIGNED_BYTE, ga);
-      ctx.activeTexture(ctx.TEXTURE0); ctx.bindTexture(ctx.TEXTURE_2D, glTex);
+      var tTex = ctx.createTexture(); ctx.activeTexture(ctx.TEXTURE2); ctx.bindTexture(ctx.TEXTURE_2D, tTex);
+      ctx.texParameteri(ctx.TEXTURE_2D, ctx.TEXTURE_MIN_FILTER, ctx.NEAREST);
+      ctx.texParameteri(ctx.TEXTURE_2D, ctx.TEXTURE_MAG_FILTER, ctx.NEAREST);
+      ctx.pixelStorei(ctx.UNPACK_ALIGNMENT, 1);
+      ctx.texImage2D(ctx.TEXTURE_2D, 0, ctx.R8, TXT.length, 1, 0, ctx.RED, ctx.UNSIGNED_BYTE, TXT);
+      ctx.activeTexture(ctx.TEXTURE0);
+      buildAtlas();
+      if (document.fonts && document.fonts.load) document.fonts.load("24px 'Noto Sans Syriac'", "\u0710").then(function () { buildAtlas(); if (window.__tarRedraw) requestAnimationFrame(window.__tarRedraw); });
       ctx.uniform1i(ctx.getUniformLocation(pr, "u_g"), 1);
-      ctx.uniform2f(ctx.getUniformLocation(pr, "u_cell"), 9.0, 13.0);
+      ctx.uniform1i(ctx.getUniformLocation(pr, "u_t"), 2);
+      ctx.uniform1f(ctx.getUniformLocation(pr, "u_tn"), TXT.length);
+      ctx.uniform1f(ctx.getUniformLocation(pr, "u_slots"), SLOTS.length);
+      ctx.uniform2f(ctx.getUniformLocation(pr, "u_cell"), 11.0, 15.0);
       glU = {
         res: ctx.getUniformLocation(pr, "u_res"),
         grid: ctx.getUniformLocation(pr, "u_grid"),
