@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' https://gc.zgo.at 'sha256-anzmlkbRu+m69prPgaLyMzroY9oVb4viWfRHPuLRC60=' ; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https://mantaspagalys.goatcounter.com; connect-src 'self' https://mantaspagalys.goatcounter.com; font-src 'self' https://fonts.gstatic.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' https://gc.zgo.at 'sha256-FuWuumsOfh3M4V96n8O8agYKrUHNGz8TyQVRTR3zV0Y=' ; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https://mantaspagalys.goatcounter.com; connect-src 'self' https://mantaspagalys.goatcounter.com; font-src 'self' https://fonts.gstatic.com">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mantas Pagalys</title>
 <meta name="description" content="Mantas Pagalys. On things that hold weight: roof trusses, technical standards, and spare sentences.">
@@ -69,6 +69,21 @@ main li:last-child { margin-bottom: 0; }
   font-size: 0.64rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--dim);
 }
 .s a { color: var(--dim); text-decoration: none; }
+html.live main .t { padding-top: 4.4em; text-align: center; min-width: 5.4em; }
+/* Circle with a dot (17.12.2026): six stones on a ring, the fourth (the whirlpool, the middle of the journey) at the centre */
+@media (min-width: 700px) and (min-height: 520px) {
+  main ul { position: relative; width: min(92vmin, 900px); height: min(92vmin, 900px); }
+  main li { position: absolute; left: 50%; top: 50%; margin: 0; white-space: nowrap; --r: min(33vmin, 340px); }
+  main li .t { font-size: clamp(1.15rem, 3.3vmin, 2.1rem); }
+  main li:nth-child(1) { transform: translate(-50%, -50%) translate(0, calc(var(--r) * -1)); }
+  main li:nth-child(2) { transform: translate(-50%, -50%) translate(calc(var(--r) * 0.866), calc(var(--r) * -0.5)); }
+  main li:nth-child(3) { transform: translate(-50%, -50%) translate(calc(var(--r) * 0.866), calc(var(--r) * 0.5)); }
+  main li:nth-child(4) { transform: translate(-50%, -50%); }
+  main li:nth-child(5) { transform: translate(-50%, -50%) translate(0, var(--r)); }
+  main li:nth-child(6) { transform: translate(-50%, -50%) translate(calc(var(--r) * -0.866), calc(var(--r) * 0.5)); }
+  main li:nth-child(7) { transform: translate(-50%, -50%) translate(calc(var(--r) * -0.866), calc(var(--r) * -0.5)); }
+}
+
 
 /* live mode: the canvas draws the words, the DOM keeps only the click targets */
 html.live main, html.live .isle, html.live .isle * { color: transparent !important; user-select: none; pointer-events: none; }
@@ -93,13 +108,13 @@ html.still canvas { display: none; }
 
 <main id="idx">
   <ul>
-    <li class="isle"><a class="t dw" href="gangway.html" data-i18n="c0_t">Threshold</a><span class="s dw" data-i18n="c0_m">Gangway · Door</span></li>
-    <li class="isle"><a class="t dw" href="dossier.html" data-i18n="c1_t">Hearth</a><span class="s dw" data-i18n="c1_m">Altar · Shelter</span></li>
-    <li class="isle"><a class="t dw" href="mechanics.html" data-i18n="c2_t">Forge</a><span class="s dw" data-i18n="c2_m">Anvil · Trial</span></li>
-    <li class="isle"><a class="t dw" href="writing.html" data-i18n="c3_t">Whirlpool</a><span class="s dw" data-i18n="c3_m">Bog Eye · Source</span></li>
-    <li class="isle"><a class="t dw" href="images.html" data-i18n="c4_t">Daybreak</a><span class="s dw" data-i18n="c4_m">Dawn · Clearing</span></li>
-    <li class="isle"><a class="t dw" href="archive.html" data-i18n="c5_t">Lot</a><span class="s dw" data-i18n="c5_m">Grace · Gift</span></li>
-    <li class="isle"><a class="t dw" href="link.html" data-i18n="c6_t">Harbour</a><span class="s dw" data-i18n="c6_m">Shore · Return</span></li>
+    <li class="isle"><a class="t dw" href="gangway.html" data-i18n="c0_t">Threshold</a></li>
+    <li class="isle"><a class="t dw" href="dossier.html" data-i18n="c1_t">Hearth</a></li>
+    <li class="isle"><a class="t dw" href="mechanics.html" data-i18n="c2_t">Forge</a></li>
+    <li class="isle"><a class="t dw" href="writing.html" data-i18n="c3_t">Whirlpool</a></li>
+    <li class="isle"><a class="t dw" href="images.html" data-i18n="c4_t">Daybreak</a></li>
+    <li class="isle"><a class="t dw" href="archive.html" data-i18n="c5_t">Lot</a></li>
+    <li class="isle"><a class="t dw" href="link.html" data-i18n="c6_t">Harbour</a></li>
   </ul>
 </main>
 
@@ -331,7 +346,7 @@ html.still canvas { display: none; }
 
   function wake() { if (!rafId) { lastNow = 0; warmFrames = 0; rafId = requestAnimationFrame(frame); } }
 
-  function fillFlat() {
+  function fillFlat(keepInk) {
     var light = root.getAttribute("data-theme") === "light";
     if (gl) {
       gl.clearColor(light ? 1 : 0, light ? 1 : 0, light ? 1 : 0, 1);
@@ -340,7 +355,7 @@ html.still canvas { display: none; }
       u32.fill(light ? flatLightPx : flatDarkPx);
       fctx.putImageData(img, 0, 0);
     }
-    if (inkDirty) { ictx.clearRect(dL, dT, dR - dL, dB - dT); inkDirty = false; }
+    if (inkDirty && !keepInk) { ictx.clearRect(dL, dT, dR - dL, dB - dT); inkDirty = false; }
     if (bin) bin.clear();
     fabWhite = light;
   }
@@ -445,34 +460,41 @@ html.still canvas { display: none; }
   function cssVar(n) { return getComputedStyle(root).getPropertyValue(n).trim(); }
 
   /* paint the six titles (at their real DOM positions) into an offscreen canvas */
-  /* Titles in ones and zeros (17.12.2026): each stone name is filled with the bits of its own letters (UTF-8) */
-  var mk = document.createElement("canvas"), mctx = mk.getContext("2d", { willReadFrequently: true });
-  function binTitle(txt, r, cs) {
-    var fs = parseFloat(cs.fontSize) || 40, w = Math.ceil(r.width + 8), h = Math.ceil(r.height + 8);
-    mk.width = w; mk.height = h;
-    mctx.font = sctx.font; if ("letterSpacing" in mctx) mctx.letterSpacing = sctx.letterSpacing;
-    mctx.textBaseline = "middle"; mctx.fillStyle = "#000"; mctx.strokeStyle = "#000"; mctx.lineWidth = Math.max(1.5, fs * 0.07); mctx.lineJoin = "round"; mctx.fillText(txt, 0, h / 2); mctx.strokeText(txt, 0, h / 2);
-    var d = mctx.getImageData(0, 0, w, h).data;
+  /* Stones (17.12.2026): each section is the original picture behind an Aramaic letter, drawn in the bits
+     of its own word in mossy gold, with the word in clean type beside it. door (dalet), house (beth),
+     hand (yodh), water (mem), eye (ayin), palm (kaph), mouth (pe). Sources and stages: appendix.html */
+  var PICT = {
+    "gangway.html": ["..#######..", "..#.....#..", "..#.....#..", "..#.....#..", "..#...#.#..", "..#.....#..", "..#.....#..", "..#.....#..", "###########"],
+    "dossier.html": [".....#.....", "....#.#....", "...#...#...", "..#.....#..", ".#########.", ".#.......#.", ".#..###..#.", ".#..#.#..#.", ".#########."],
+    "mechanics.html": ["......#.#.#", "......#.#.#", ".....######", ".....#####.", "....####...", "...###.....", "..###......", ".###.......", "###........"],
+    "writing.html": ["...........", ".#...#...#.", "#.#.#.#.#.#", "...#...#...", "...........", ".#...#...#.", "#.#.#.#.#.#", "...#...#...", "..........."],
+    "images.html": ["...........", "...#####...", ".##.....##.", "#....#....#", "#...###...#", "#....#....#", ".##.....##.", "...#####...", "..........."],
+    "archive.html": ["..#.#.#.#..", "..#.#.#.#..", "..#.#.#.#..", "#.#######..", ".#########.", "..########.", "..#######..", "...#####...", "...#####..."],
+    "link.html": ["...........", "..#######..", ".#.......#.", "#.........#", "#..#####..#", "#.........#", ".#.......#.", "..#######..", "..........."]
+  };
+  function drawStone(el, r, cs) {
+    var txt = el.innerText, fs = parseFloat(cs.fontSize) || 40, pad = parseFloat(cs.paddingTop) || 0;
+    var tw = sctx.measureText(txt).width;
+    sctx.fillText(txt, r.left + (r.width - tw) / 2, r.top + pad + (r.height - pad) / 2);
+    var P = PICT[(el.getAttribute("href") || "").split("/").pop()];
+    if (!P || pad < 4) return;
     var bytes = new TextEncoder().encode(txt), bits = [];
     for (var i = 0; i < bytes.length; i++) for (var b = 7; b >= 0; b--) bits.push((bytes[i] >> b) & 1);
-    var cell = Math.max(4, Math.round(fs / 11)), k = 0, save = sctx.font, ls = sctx.letterSpacing;
-    sctx.font = "600 " + Math.round(cell * 1.3) + "px ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace";
-    if ("letterSpacing" in sctx) sctx.letterSpacing = "0px";
-    var fsSave = sctx.fillStyle, lightT = root.getAttribute("data-theme") === "light";
-    /* mossy gold nuggets: gold and moss green in soft patches, every digit its own shade */
+    var cell = fs * 0.43, x0 = r.left + r.width / 2 - 5.5 * cell, y0 = r.top + 0.05 * fs, k = 0;
+    var lightT = root.getAttribute("data-theme") === "light";
     var GOLD = lightT ? [154, 111, 30] : [214, 160, 62], MOSS = lightT ? [88, 107, 40] : [138, 158, 66];
-    var seed = txt.length * 1.37 + txt.charCodeAt(0) * 0.11;
+    var save = sctx.font, ls = sctx.letterSpacing, fsSave = sctx.fillStyle, seed = txt.length * 1.37;
+    sctx.font = "700 " + Math.max(6, Math.round(cell * 1.3)) + "px ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace";
+    if ("letterSpacing" in sctx) sctx.letterSpacing = "0px";
     sctx.textAlign = "center";
-    for (var y = cell / 2; y < h; y += cell) for (var x = cell / 2; x < w; x += cell) {
-      var cov = 0, n0 = 0, hc = cell / 2;
-      for (var yy = Math.max(0, y - hc) | 0; yy < Math.min(h, y + hc); yy += 2) for (var xx = Math.max(0, x - hc) | 0; xx < Math.min(w, x + hc); xx += 2) { n0++; if (d[(yy * w + xx) * 4 + 3] > 90) cov++; }
-      if (n0 && cov / n0 > 0.28) {
-        var pm = 0.5 + 0.32 * Math.sin(x * 0.045 + seed) * Math.cos(y * 0.09 - seed * 0.7) + 0.18 * (Math.sin(x * 12.9898 + y * 78.233 + seed) * 43758.5453 % 1);
-        pm = pm < 0 ? 0 : (pm > 1 ? 1 : pm);
-        sctx.fillStyle = "rgb(" + ((GOLD[0] + (MOSS[0] - GOLD[0]) * pm) | 0) + "," + ((GOLD[1] + (MOSS[1] - GOLD[1]) * pm) | 0) + "," + ((GOLD[2] + (MOSS[2] - GOLD[2]) * pm) | 0) + ")";
-        sctx.fillText(bits[k % bits.length] ? "1" : "0", r.left + x, r.top + h / 2 - 4 + (y - h / 2)); k++; }
+    for (var ry = 0; ry < P.length; ry++) for (var cx = 0; cx < P[ry].length; cx++) {
+      if (P[ry].charAt(cx) !== "#") continue;
+      var pm = 0.5 + 0.32 * Math.sin(cx * 0.9 + seed) * Math.cos(ry * 1.1 - seed) + 0.18 * (Math.sin(cx * 12.9898 + ry * 78.233 + seed) * 43758.5453 % 1);
+      pm = pm < 0 ? 0 : (pm > 1 ? 1 : pm);
+      sctx.fillStyle = "rgb(" + ((GOLD[0] + (MOSS[0] - GOLD[0]) * pm) | 0) + "," + ((GOLD[1] + (MOSS[1] - GOLD[1]) * pm) | 0) + "," + ((GOLD[2] + (MOSS[2] - GOLD[2]) * pm) | 0) + ")";
+      sctx.fillText(bits[k % bits.length] ? "1" : "0", x0 + (cx + 0.5) * cell, y0 + (ry + 0.5) * cell); k++;
     }
-    sctx.fillStyle = fsSave; sctx.textAlign = "start"; sctx.font = save; if ("letterSpacing" in sctx) sctx.letterSpacing = ls;
+    sctx.textAlign = "start"; sctx.font = save; sctx.fillStyle = fsSave; if ("letterSpacing" in sctx) sctx.letterSpacing = ls;
   }
   function drawSrc() {
     if (!src.width) return;
@@ -489,7 +511,7 @@ html.still canvas { display: none; }
       var inMain = main.contains(el);
       sctx.fillStyle = big ? inkC : (hot ? inkC : dimC);
       sctx.globalAlpha = hovered && inMain && main.contains(hovered) && !hot ? 0.45 : 1;
-      if (el.classList.contains("t")) binTitle(el.innerText, r, cs);
+      if (el.classList.contains("t")) drawStone(el, r, cs);
       else sctx.fillText(el.innerText, r.left, r.top + r.height / 2);
     });
     sctx.globalAlpha = 1;
@@ -630,7 +652,7 @@ html.still canvas { display: none; }
   });
   new MutationObserver(function () { requestAnimationFrame(function () { drawSrc(); fillFlat(); wake(); }); })
     .observe(root, { attributes: true, attributeFilter: ["data-theme"] });
-  window.addEventListener("resize", function () { resize(perfScaled ? 1 : 0); });
+  window.addEventListener("resize", function () { resize(perfScaled ? 1 : 0); wake(); });
 
   var STEP = 1000 / 60;
   /* 9-point isotropic Mehrstellen Laplacian + grid-invariant wave speed + Neumann basin-wall reflection */
@@ -855,7 +877,7 @@ html.still canvas { display: none; }
     var reach = 175 + boost * 65;
     var dist = pinned ? vel * 0.28 : vel;
     var w = ink.width, ih = ink.height, S = Math.max(2, Math.round(3 * dpr));
-    var any = false;
+    var any = false, moving = false;
     if (inkDirty) { ictx.clearRect(dL, dT, dR - dL, dB - dT); inkDirty = false; }
     var nL = w, nT = ih, nR = 0, nB = 0;
     for (var g = 0; g < groups.length; g++) {
@@ -868,11 +890,12 @@ html.still canvas { display: none; }
         var near = mx < 0 ? 0 : depth * Math.max(0, 1 - Math.sqrt(ddx * ddx + ddy * ddy) / reach);
         var isHot = hovered && G.li.contains(hovered);
         var gl = G.sec ? Math.max(global, pinned ? 1 : 0) : (focusIn ? 1 : (G.idx && pinned ? 1 : 0));
-        tg = Math.max(gl, Math.min(1, near * 1.6), isHot ? 1 : 0);
+        tg = Math.max(gl, Math.min(1, near * 1.6), isHot ? 1 : 0, G.sec ? 0.45 : 0);
       }
       /* Symmetric rise / fade pace matched to liquid wave decay */
       var rate = tg > G.vis ? 0.062 : (E ? 0.042 : 0.052);
       G.vis += (tg - G.vis) * Math.min(1, rate * kDt);
+      if (Math.abs(tg - G.vis) > 0.003) moving = true;
       /* Exact mirror meniscus rings: +lift at 0.25 rising, -poke at 0.75 sinking */
       if (!G.up && tg > 0.5 && G.vis > 0.25) {
         G.up = true;
@@ -921,7 +944,7 @@ html.still canvas { display: none; }
           var gw = sw + w * gd * 0.036;
           var ox = pull + (gd * (Math.sin(sy * 0.02 / dpr + t * 2.2) * 20 + Math.sin(sy * 0.11 / dpr - t * 4.5) * 7) + wave * 4.8) * dpr;
           var oy = rise - wave * 5.2 * dpr;
-          ictx.globalAlpha = v * (clear ? 1 : Math.min(1, 0.12 + wslope * 7 + (wave < 0 ? -wave : wave) * 2.2));
+          ictx.globalAlpha = v * (clear ? 1 : Math.min(1, 0.55 + wslope * 7 + (wave < 0 ? -wave : wave) * 2.2 + Math.max(0, v - 0.45) * 1.2));
           ictx.drawImage(src, sx0, sy, sw, S, sx0 + ox, sy + oy, sw, hh);
           if (gd > 0.06) {
             ictx.globalAlpha = v * gd * 0.34;
@@ -934,10 +957,10 @@ html.still canvas { display: none; }
     ictx.globalAlpha = 1;
 
     /* true mathematical equilibrium sleep: zero CPU when flat and quiet, zero change to any visible frame */
-    if (maxWave > 0.0008 || rvAny || maxM > 0.02 || depth > 0.0005 || depthT > 0 || boost > 0.0005 || energy > 0.0005 || vel > 0.0005 || any || E || pinned || focusIn || touchUntil) {
+    if (maxWave > 0.0008 || rvAny || maxM > 0.02 || depth > 0.0005 || depthT > 0 || boost > 0.0005 || energy > 0.0005 || vel > 0.0005 || moving || E || pinned || focusIn || touchUntil) {
       rafId = requestAnimationFrame(frame);
     } else {
-      cur.fill(0); prev.fill(0); nxt.fill(0); ren.fill(0); if (Mf) { Mf.fill(0); Dm.fill(0); } fillFlat();
+      cur.fill(0); prev.fill(0); nxt.fill(0); ren.fill(0); if (Mf) { Mf.fill(0); Dm.fill(0); } fillFlat(true);
     }
   }
 
