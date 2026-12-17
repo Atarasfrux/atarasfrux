@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' https://gc.zgo.at 'sha256-0UeMAN9w7+TOU5YfJD3n0itP0rhthQTgqewW6Oq6PS4='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https://mantaspagalys.goatcounter.com; connect-src 'self' https://mantaspagalys.goatcounter.com; font-src 'self' https://fonts.gstatic.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' https://gc.zgo.at 'sha256-KvghXbkJDhvJEFxbYCYf+MxSVS62xdbIEUA/l5ij+bY='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https://mantaspagalys.goatcounter.com; connect-src 'self' https://mantaspagalys.goatcounter.com; font-src 'self' https://fonts.gstatic.com">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mantas Pagalys</title>
 <meta name="description" content="Mantas Pagalys. On things that hold weight: roof trusses, technical standards, and spare sentences.">
@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400&family=Noto+Sans+Syriac&display=swap" rel="stylesheet">
 <script src="assets/theme.js?v=13"></script>
-<script src="assets/entropy.js?v=17"></script>
+<script src="assets/entropy.js?v=19"></script>
 <style>
 html { --bg: #000; --ink: #f2efe8; --dim: rgba(242,239,232,0.42); }
 html[data-theme="light"] { --bg: #fff; --ink: #0a0a0a; --dim: rgba(10,10,10,0.42); }
@@ -72,6 +72,8 @@ main li:last-child { margin-bottom: 0; }
 
 /* live mode: the canvas draws the words, the DOM keeps only the click targets */
 html.live main, html.live .isle, html.live .isle * { color: transparent !important; user-select: none; pointer-events: none; }
+/* 17.12.2026: links always answer a click, even before the title has surfaced; hovering surfaces it */
+html.live .isle a, html.live .isle button, html.live button.isle { pointer-events: auto; }
 html.live .isle.on a, html.live .isle.on button, html.live button.isle.on { pointer-events: auto; }
 .s span.dw { margin: 0 0.55em; }
 html.still canvas { display: none; }
@@ -181,6 +183,9 @@ html.still canvas { display: none; }
         "uniform sampler2D u_t;",
         "uniform float u_tn;",
         "uniform float u_slots;",
+        "uniform sampler2D u_ms;",
+        "uniform sampler2D u_wd;",
+        "uniform sampler2D u_rv;",
         "vec4 surf(vec2 tuv){",
         "  vec2 px = 1.0 / u_grid;",
         "  vec2 p = tuv * u_grid - 0.5;",
@@ -207,42 +212,31 @@ html.still canvas { display: none; }
         "}",
         "void main(){",
         "  float Hz = u_hv.z, inv1 = u_hv.w;",
-        "  if (u_light < 0.5) {",
-        "    vec4 s = surf(v_uv); vec3 n = s.xyz;",
-        "    float ndh = dot(n, u_hv.xyz);",
-        "    float rim = max(0.0, 1.0 - n.z);",
-        "    float rimP = rim * 0.36 + sqrt(rim) * 0.64;",
-        "    float su = max(0.0, (ndh - Hz) * inv1);",
-        "    float ndh2 = -n.x * u_hv.x - n.y * u_hv.y + n.z * Hz;",
-        "    float su2 = max(0.0, (ndh2 - Hz) * inv1);",
-        "    float raw = su * su * 460.0 + su * 165.0 + su2 * su2 * 32.0 + rimP * 135.0;",
-        "    float t = (242.0 * raw / (165.0 + raw)) / 255.0;",
-        "    float sky = su * su * 0.14;",
-        "    vec3 col = vec3(t * 0.88 + sky, t * (0.31 + 0.24 * t) + sky * 0.82, t * (0.05 + 0.13 * t * t) + sky * 0.52);",
-        "    outCol = vec4(clamp(col, 0.0, 1.0), 1.0);",
-        "  } else {",
-        /* binary shadows on the GPU: one shade per character cell, drawn as a 0 (soft) or 1 (deep) */
-        "    vec2 pp = v_uv * u_res;",
-        "    vec2 cell = floor(pp / u_cell);",
-        "    vec2 loc = (pp - cell * u_cell) / u_cell;",
-        "    vec4 s = surf((cell + 0.5) * u_cell / u_res); vec3 n = s.xyz;",
-        "    float ndh = dot(n, u_hv.xyz);",
-        "    float rim = max(0.0, 1.0 - n.z);",
-        "    float rimP = rim * 0.36 + sqrt(rim) * 0.64;",
-        "    float sd = max(0.0, (Hz - ndh) * inv1);",
-        "    float suL = max(0.0, (ndh - Hz) * inv1);",
-        "    float sdP = sd * (0.90 * sqrt(sd) + 0.10 * sd);",
-        "    float raw = sdP * 340.0 + rimP * 145.0;",
-        "    float sh = clamp((225.0 * raw / (150.0 + raw) - suL * suL * 24.0 - s.w * 5.0) / 255.0, 0.0, 0.88);",
-        "    float a = clamp(sh * 3.2, 0.0, 1.0); a = a < 0.08 ? 0.0 : a;",
-        /* soft shadow: 0, middle: 1, deep: the Syriac text (Ode 3, 1 John 4:16), read right to left */
-        "    float cols = ceil(u_res.x / u_cell.x);",
-        "    float k = mod(cell.y * cols + (cols - 1.0 - cell.x), u_tn);",
-        "    float letter = floor(texelFetch(u_t, ivec2(int(k), 0), 0).r * 255.0 + 0.5);",
-        "    float slot = sh > 0.24 ? letter : (sh > 0.12 ? 1.0 : 0.0);",
-        "    float ink = a * texture(u_g, vec2((slot + loc.x) / u_slots, loc.y)).a;",
-        "    outCol = vec4(vec3(1.0 - ink), 1.0);",
-        "  }",
+        "  vec2 pp = v_uv * u_res;",
+        "  vec2 cell = floor(pp / u_cell);",
+        "  vec2 loc = (pp - cell * u_cell) / u_cell;",
+        "  float cols = ceil(u_res.x / u_cell.x);",
+        "  float k = mod(cell.y * cols + (cols - 1.0 - cell.x), u_tn);",
+        /* one shade for both themes: black ink on white, white ink on black (17.12.2026) */
+        "  vec4 s = surf((cell + 0.5) * u_cell / u_res); vec3 n = s.xyz;",
+        "  float ndh = dot(n, u_hv.xyz);",
+        "  float rim = max(0.0, 1.0 - n.z);",
+        "  float rimP = rim * 0.36 + sqrt(rim) * 0.64;",
+        "  float sd = max(0.0, (Hz - ndh) * inv1);",
+        "  float suL = max(0.0, (ndh - Hz) * inv1);",
+        "  float sdP = sd * (0.90 * sqrt(sd) + 0.10 * sd);",
+        "  float raw = sdP * 340.0 + rimP * 145.0;",
+        "  float sh = clamp((225.0 * raw / (150.0 + raw) - suL * suL * 24.0 - s.w * 5.0) / 255.0, 0.0, 0.88);",
+        "  float a = clamp(sh * 3.2, 0.0, 1.0); a = a < 0.08 ? 0.0 : a;",
+        /* Abide (17.12.2026): movement writes 0 and 1; where touched water has settled, the Syriac words rise */
+        "  float slot = sh > 0.12 ? 1.0 : 0.0;",
+        "  float ink = a * texture(u_g, vec2((slot + loc.x) / u_slots, loc.y)).a;",
+        "  vec4 wd = texelFetch(u_wd, ivec2(pp), 0);",
+        "  float rv = 0.0;",
+        "  if (wd.a > 0.5) { float id = floor(wd.r * 255.0 + 0.5) + floor(wd.g * 255.0 + 0.5) * 256.0; rv = texelFetch(u_rv, ivec2(int(mod(id, 64.0)), int(id / 64.0)), 0).r; }",
+        "  float m = texture(u_ms, v_uv).a * rv;",
+        "  ink = max(ink * (1.0 - rv), m * 0.92);",
+        "  outCol = vec4(vec3(u_light > 0.5 ? 1.0 - ink : ink * 0.95), 1.0);",
         "}"
       ].join("\n");
       function sh(type, srcText) {
@@ -291,9 +285,21 @@ html.still canvas { display: none; }
       ctx.texImage2D(ctx.TEXTURE_2D, 0, ctx.R8, TXT.length, 1, 0, ctx.RED, ctx.UNSIGNED_BYTE, TXT);
       ctx.activeTexture(ctx.TEXTURE0);
       buildAtlas();
-      if (document.fonts && document.fonts.load) document.fonts.load("24px 'Noto Sans Syriac'", "\u0710").then(function () { buildAtlas(); if (window.__tarRedraw) requestAnimationFrame(window.__tarRedraw); });
+      if (document.fonts && document.fonts.load) document.fonts.load("24px 'Noto Sans Syriac'", "\u0710").then(function () { buildAtlas(); if (window.__abideLayout) window.__abideLayout(); if (window.__tarRedraw) requestAnimationFrame(window.__tarRedraw); });
       ctx.uniform1i(ctx.getUniformLocation(pr, "u_g"), 1);
       ctx.uniform1i(ctx.getUniformLocation(pr, "u_t"), 2);
+      ctx.uniform1i(ctx.getUniformLocation(pr, "u_ms"), 3);
+      ctx.uniform1i(ctx.getUniformLocation(pr, "u_wd"), 4);
+      ctx.uniform1i(ctx.getUniformLocation(pr, "u_rv"), 5);
+      [3, 4, 5].forEach(function (u) {
+        var tx = ctx.createTexture(); ctx.activeTexture(ctx.TEXTURE0 + u); ctx.bindTexture(ctx.TEXTURE_2D, tx);
+        var f = u === 3 ? ctx.LINEAR : ctx.NEAREST;
+        ctx.texParameteri(ctx.TEXTURE_2D, ctx.TEXTURE_MIN_FILTER, f); ctx.texParameteri(ctx.TEXTURE_2D, ctx.TEXTURE_MAG_FILTER, f);
+        ctx.texParameteri(ctx.TEXTURE_2D, ctx.TEXTURE_WRAP_S, ctx.CLAMP_TO_EDGE); ctx.texParameteri(ctx.TEXTURE_2D, ctx.TEXTURE_WRAP_T, ctx.CLAMP_TO_EDGE);
+        if (u === 5) ctx.texImage2D(ctx.TEXTURE_2D, 0, ctx.R8, 64, 64, 0, ctx.RED, ctx.UNSIGNED_BYTE, new Uint8Array(4096));
+        else ctx.texImage2D(ctx.TEXTURE_2D, 0, ctx.RGBA, 1, 1, 0, ctx.RGBA, ctx.UNSIGNED_BYTE, new Uint8Array(4));
+      });
+      ctx.activeTexture(ctx.TEXTURE0);
       ctx.uniform1f(ctx.getUniformLocation(pr, "u_tn"), TXT.length);
       ctx.uniform1f(ctx.getUniformLocation(pr, "u_slots"), SLOTS.length);
       ctx.uniform2f(ctx.getUniformLocation(pr, "u_cell"), 11.0, 15.0);
@@ -336,6 +342,68 @@ html.still canvas { display: none; }
     fabWhite = light;
   }
 
+  /* Abide (17.12.2026): the Syriac of Odes of Solomon 3 and 1 John 4:16 lies under the water as a manuscript page,
+     joined script, right to left. A word rises only where the water was moved and has become still again,
+     then sinks back over about half a minute. Translations: appendix.html. */
+  var MS = "ܪܚܡܬܗ ܕܡܪܝܐ ܡܠܒܫ ܐܢܐ ܘܗܕܡܘܗܝ ܠܘܬܗ ܐܢܘܢ ܘܒܗܘܢ ܬܠܐ ܐܢܐ ܘܡܚܒ ܠܝ ܠܐ ܓܝܪ ܝܕܥ ܗܘܝܬ ܠܡܪܚܡ ܠܡܪܝܐ ܐܠܘ ܗܘ ܠܐ ܪܚܡ ܗܘܐ ܠܝ ܡܢܘ ܡܫܟܚ ܠܡܦܪܫ ܪܚܡܬܐ ܐܠܐ ܗܘ ܕܡܬܪܚܡ ܡܚܒ ܐܢܐ ܠܪܚܝܡܐ ܘܪܚܡܐ ܠܗ ܢܦܫܝ ܘܐܝܟܐ ܕܢܝܚܗ ܐܦ ܐܢܐ ܐܝܬܝ ܘܠܐ ܐܗܘܐ ܢܘܟܪܝܐ ܡܛܠ ܕܠܝܬ ܚܣܡܐ ܠܘܬ ܡܪܝܐ ܡܪܝܡܐ ܘܡܪܚܡܢܐ ܐܬܡܙܓܬ ܡܛܠ ܕܐܫܟܚ ܪܚܡܐ ܠܗܘ ܪܚܝܡܐ ܡܛܠ ܕܐܪܚܡ ܠܗܘ ܒܪܐ ܕܐܗܘܐ ܒܪܐ ܗܘ ܓܝܪ ܕܡܬܢܩܦ ܠܗܘ ܕܠܐ ܡܐܬ ܐܦ ܗܘ ܕܠܐ ܡܘܬܐ ܢܗܘܐ ܘܗܘ ܕܒܚܝܐ ܡܨܛܒܐ ܚܝܐ ܢܗܘܐ ܗܕܐ ܗܝ ܪܘܚܗ ܕܡܪܝܐ ܕܠܐ ܕܓܠܘܬܐ ܕܡܠܦܐ ܠܒܢܝܢܫܐ ܕܢܕܥܘܢ ܐܘܪܚܬܗ ܐܬܚܟܡܘ ܘܕܥܘ ܘܐܬܬܥܝܪܘ ܗܠܠܘܝܐ ܐܠܗܐ ܓܝܪ ܚܘܒܐ ܗܘ ܘܟܠ ܕܡܩܘܐ ܒܚܘܒܐ ܒܐܠܗܐ ܡܩܘܐ";
+  var msCv = document.createElement("canvas"), wdCv = document.createElement("canvas");
+  var words = [], rvF = new Float32Array(4096), rvB = new Uint8Array(4096), Mf = null, Dm = null, rvAny = false, maxM = 0;
+  function abideLayout() {
+    if (!gl || !vw) return;
+    msCv.width = wdCv.width = vw; msCv.height = wdCv.height = vh;
+    var mc = msCv.getContext("2d"), wc = wdCv.getContext("2d");
+    mc.clearRect(0, 0, vw, vh); wc.clearRect(0, 0, vw, vh);
+    mc.font = "19px 'Noto Sans Syriac', serif"; mc.direction = "rtl"; mc.textAlign = "right"; mc.textBaseline = "middle"; mc.fillStyle = "#fff";
+    var toks = MS.split(" "), LH = 30, M0 = 28, gap = 11, y = 16 + LH / 2, x = vw - M0, k = 0;
+    words = [];
+    while (words.length < 4096) {
+      var tk = toks[k % toks.length], w = Math.ceil(mc.measureText(tk).width);
+      if (x - w < M0) { y += LH; x = vw - M0; if (y + LH / 2 > vh) break; }
+      var id = words.length, x0 = Math.round(x - w - gap / 2), x1 = Math.round(x + gap / 2);
+      mc.fillText(tk, x, y);
+      wc.fillStyle = "rgb(" + (id & 255) + "," + (id >> 8) + ",0)";
+      wc.fillRect(x0, Math.round(y - LH / 2), x1 - x0, LH);
+      words.push({ a: x - w * 0.8, b: x - w * 0.5, c: x - w * 0.2, y: y });
+      x -= w + gap; k++;
+    }
+    rvF.fill(0); rvB.fill(0); rvAny = false;
+    gl.activeTexture(gl.TEXTURE3); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, msCv);
+    gl.activeTexture(gl.TEXTURE4); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, wdCv);
+    gl.activeTexture(gl.TEXTURE5); gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, 64, 64, gl.RED, gl.UNSIGNED_BYTE, rvB);
+    gl.activeTexture(gl.TEXTURE0);
+  }
+  window.__abideLayout = abideLayout;
+  function abideStep(kDt) {
+    if (!gl || !Mf) return;
+    var dD = Math.pow(0.997, kDt), dM = Math.pow(0.9993, kDt), n = cur.length, mm = 0;
+    for (var i = 0; i < n; i++) {
+      var r = ren[i], v = cur[i] - prev[i];
+      var a = (r < 0 ? -r : r) + (v < 0 ? -v : v) * 6;
+      var d = Dm[i] * dD, ai = a * 40; if (ai > 1) ai = 1; if (ai > d) d = ai; Dm[i] = d;
+      var calm = a < 0.004 ? 1 : (a > 0.03 ? 0 : (0.03 - a) / 0.026);
+      var m = Mf[i] * dM, dm = d * calm; if (dm > m) m = dm; Mf[i] = m;
+      if (m > mm) mm = m;
+    }
+    maxM = mm;
+    if (mm < 0.02 && !rvAny) return;
+    var any = false, prevR = 0;
+    for (var w = 0; w < words.length; w++) {
+      var W0 = words[w], gy = Math.min(H - 1, (W0.y / C) | 0) * W;
+      var mv = (Mf[gy + Math.min(W - 1, (W0.a / C) | 0)] + Mf[gy + Math.min(W - 1, (W0.b / C) | 0)] + Mf[gy + Math.min(W - 1, (W0.c / C) | 0)]) / 3;
+      var tq = mv <= 0.32 ? 0 : (mv >= 0.75 ? 1 : (mv - 0.32) / 0.43); tq = tq * tq * (3 - 2 * tq);
+      if (prevR * 0.4 > tq) tq = prevR * 0.4;
+      var rr = rvF[w]; rr += (tq - rr) * Math.min(1, (tq > rr ? 0.035 : 0.02) * kDt);
+      if (rr < 0.004) rr = 0;
+      rvF[w] = rr; rvB[w] = (rr * 255) | 0; prevR = rr;
+      if (rr > 0) any = true;
+    }
+    if (any || rvAny) {
+      gl.activeTexture(gl.TEXTURE5); gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, 64, 64, gl.RED, gl.UNSIGNED_BYTE, rvB);
+      gl.activeTexture(gl.TEXTURE0);
+    }
+    rvAny = any;
+  }
+
   function resize(extraStep) {
     fabWhite = false;
     dpr = Math.min(window.devicePixelRatio || 1, lowTier ? 1.5 : 2);
@@ -349,6 +417,7 @@ html.still canvas { display: none; }
     slopeGain = 3.2 * (5 / C);
     W = Math.ceil(vw / C) + 2; H = Math.ceil(vh / C) + 2;
     cur = new Float32Array(W * H); prev = new Float32Array(W * H); nxt = new Float32Array(W * H); ren = new Float32Array(W * H);
+    Mf = new Float32Array(W * H); Dm = new Float32Array(W * H);
     if (gl) {
       /* Render fluid at 1x CSS pixel resolution (crisp liquid lighting, 2.25x less GPU fill-rate & VRAM) */
       fab.width = vw; fab.height = vh;
@@ -367,6 +436,7 @@ html.still canvas { display: none; }
     inkDirty = false; dL = 0; dT = 0; dR = ink.width; dB = ink.height;
     drawSrc();
     fillFlat();
+    abideLayout();
   }
 
   function cssVar(n) { return getComputedStyle(root).getPropertyValue(n).trim(); }
@@ -742,6 +812,7 @@ html.still canvas { display: none; }
     depth += (depthT - depth) * Math.min(1, 0.032 * kDt); boost *= Math.pow(0.965, kDt);
     var D = depth * (1.35 + (held ? 0.55 : 0) + boost * 0.85), R = (96 / C) + (held ? 20 / C : 0) + boost * (24 / C);
     var gcx = wx / C, gcy = wy / C;
+    abideStep(kDt);
 
     /* 3. GPU WebGL2 4-tap R16F liquid shader (or fast 2D fallback) */
     renderFabric(D, R, gcx, gcy, light);
@@ -829,10 +900,10 @@ html.still canvas { display: none; }
     ictx.globalAlpha = 1;
 
     /* true mathematical equilibrium sleep: zero CPU when flat and quiet, zero change to any visible frame */
-    if (maxWave > 0.0008 || depth > 0.0005 || depthT > 0 || boost > 0.0005 || energy > 0.0005 || vel > 0.0005 || any || E || pinned || focusIn || touchUntil) {
+    if (maxWave > 0.0008 || rvAny || maxM > 0.02 || depth > 0.0005 || depthT > 0 || boost > 0.0005 || energy > 0.0005 || vel > 0.0005 || any || E || pinned || focusIn || touchUntil) {
       rafId = requestAnimationFrame(frame);
     } else {
-      cur.fill(0); prev.fill(0); nxt.fill(0); ren.fill(0); fillFlat();
+      cur.fill(0); prev.fill(0); nxt.fill(0); ren.fill(0); if (Mf) { Mf.fill(0); Dm.fill(0); } fillFlat();
     }
   }
 

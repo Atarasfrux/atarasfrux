@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' https://gc.zgo.at 'sha256-cmLV4V/4wxqSYPQiO1T24DesgeyMfsl8JUve4PdSHuA='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https://mantaspagalys.goatcounter.com; connect-src 'self' https://mantaspagalys.goatcounter.com; font-src 'self' https://fonts.gstatic.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' https://gc.zgo.at 'sha256-d8f4si4Q0Mqrw7l/UMMXpkwvHB5WNqrktuot5ICUqE0=' ; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https://mantaspagalys.goatcounter.com; connect-src 'self' https://mantaspagalys.goatcounter.com; font-src 'self' https://fonts.gstatic.com">
 <meta name="darkreader-lock">
 <meta name="robots" content="noindex, nofollow, noai, noimageai">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -59,6 +59,13 @@ input:focus,select:focus{outline:1.5px solid var(--accent);outline-offset:1px}
 .bar,.bar>span{border-radius:0}
 .nav a,.nav button{border-radius:0;font-family:Jost,sans-serif;letter-spacing:.12em;text-transform:uppercase;font-size:11px}
 b,strong{font-weight:500}
+
+/* ===== calm edition (17.12.2026): black and white like the rest of greifiks.org ===== */
+:root{--bg:#ffffff;--surface:#fafafa;--line:#e2e2e2;--ink:#111111;--ink-2:#3a3a3a;--ink-3:#6a6a6a;--accent:#111111;--accent-ink:#111111;--good:#111111;--bad:#111111;--chip:transparent}
+:root[data-theme="dark"]{--bg:#000000;--surface:#0a0a0a;--line:#262626;--ink:#f0f0f0;--ink-2:#c6c6c6;--ink-3:#8a8a8a;--accent:#f0f0f0;--accent-ink:#f0f0f0;--good:#f0f0f0;--bad:#f0f0f0;--chip:transparent}
+.kicker{color:var(--ink-3);font-weight:400;letter-spacing:.22em}
+.emblem{color:var(--ink)}
+.nav a,.nav button,input,select,.card,.panel,.metric{border-radius:0!important}
 </style>
 </head>
 <body>
@@ -200,9 +207,9 @@ b,strong{font-weight:500}
   }
   $("lang").onclick=()=>setLang(document.documentElement.lang!=="en",true);
   window.addEventListener("hashchange",()=>{if(loadHash())calc();});
-  const root=document.documentElement, TKEY="greifiks-theme";
+  const root=document.documentElement, TKEY="greifiks-theme-v2";
   function syncCalcTheme(){
-    try{const s=localStorage.getItem(TKEY);root.setAttribute("data-theme",(s==="light"||s==="dark")?s:"dark");}catch(e){root.setAttribute("data-theme","dark");}
+    try{const s=localStorage.getItem(TKEY);root.setAttribute("data-theme",(s==="light"||s==="dark")?s:"light");}catch(e){root.setAttribute("data-theme","light");}
   }
   syncCalcTheme();
   window.addEventListener("pageshow",syncCalcTheme);

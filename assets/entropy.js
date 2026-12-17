@@ -11,37 +11,45 @@
 (function () {
   /* Binary shadows (17.12.2026): in light mode the wave shading is drawn as 0 and 1 digits, not grey tone.
      Deeper shadow = darker digit; the deepest shadows turn to 1, the soft ones stay 0. */
+  /* Water text (17.12.2026): soft shade 0, middle 1, deep shade the Syriac of Odes of Solomon 3 and 1 John 4:16,
+     read right to left. Black on white, white on black. Translations: appendix.html. */
+  var SLOTS = ["0", "1", " ", "ܐ", "ܒ", "ܓ", "ܕ", "ܗ", "ܘ", "ܙ", "ܚ", "ܛ", "ܝ", "ܟ", "ܠ", "ܡ", "ܢ", "ܣ", "ܥ", "ܦ", "ܨ", "ܩ", "ܪ", "ܫ", "ܬ"];
+  var TXT = [22, 10, 15, 24, 7, 2, 6, 15, 22, 12, 3, 2, 15, 14, 4, 23, 2, 3, 16, 3, 2, 8, 7, 6, 15, 8, 7, 12, 2, 14, 8, 24, 7, 2, 3, 16, 8, 16, 2, 8, 4, 7, 8, 16, 2, 24, 14, 3, 2, 3, 16, 3, 2, 8, 15, 10, 4, 2, 14, 12, 2, 14, 3, 2, 5, 12, 22, 2, 12, 6, 18, 2, 7, 8, 12, 24, 2, 14, 15, 22, 10, 15, 2, 14, 15, 22, 12, 3, 2, 3, 14, 8, 2, 7, 8, 2, 14, 3, 2, 22, 10, 15, 2, 7, 8, 3, 2, 14, 12, 2, 15, 16, 8, 2, 15, 23, 13, 10, 2, 14, 15, 19, 22, 23, 2, 22, 10, 15, 24, 3, 2, 3, 14, 3, 2, 7, 8, 2, 6, 15, 24, 22, 10, 15, 2, 15, 10, 4, 2, 3, 16, 3, 2, 14, 22, 10, 12, 15, 3, 2, 8, 22, 10, 15, 3, 2, 14, 7, 2, 16, 19, 23, 12, 2, 8, 3, 12, 13, 3, 2, 6, 16, 12, 10, 7, 2, 3, 19, 2, 3, 16, 3, 2, 3, 12, 24, 12, 2, 8, 14, 3, 2, 3, 7, 8, 3, 2, 16, 8, 13, 22, 12, 3, 2, 15, 11, 14, 2, 6, 14, 12, 24, 2, 10, 17, 15, 3, 2, 14, 8, 24, 2, 15, 22, 12, 3, 2, 15, 22, 12, 15, 3, 2, 8, 15, 22, 10, 15, 16, 3, 2, 3, 24, 15, 9, 5, 24, 2, 15, 11, 14, 2, 6, 3, 23, 13, 10, 2, 22, 10, 15, 3, 2, 14, 7, 8, 2, 22, 10, 12, 15, 3, 2, 15, 11, 14, 2, 6, 3, 22, 10, 15, 2, 14, 7, 8, 2, 4, 22, 3, 2, 6, 3, 7, 8, 3, 2, 4, 22, 3, 2, 7, 8, 2, 5, 12, 22, 2, 6, 15, 24, 16, 21, 19, 2, 14, 7, 8, 2, 6, 14, 3, 2, 15, 3, 24, 2, 3, 19, 2, 7, 8, 2, 6, 14, 3, 2, 15, 8, 24, 3, 2, 16, 7, 8, 3, 2, 8, 7, 8, 2, 6, 4, 10, 12, 3, 2, 15, 20, 11, 4, 3, 2, 10, 12, 3, 2, 16, 7, 8, 3, 2, 7, 6, 3, 2, 7, 12, 2, 22, 8, 10, 7, 2, 6, 15, 22, 12, 3, 2, 6, 14, 3, 2, 6, 5, 14, 8, 24, 3, 2, 6, 15, 14, 19, 3, 2, 14, 4, 16, 12, 16, 23, 3, 2, 6, 16, 6, 18, 8, 16, 2, 3, 8, 22, 10, 24, 7, 2, 3, 24, 10, 13, 15, 8, 2, 8, 6, 18, 8, 2, 8, 3, 24, 24, 18, 12, 22, 8, 2, 7, 14, 14, 8, 12, 3, 2, 2, 2, 3, 14, 7, 3, 2, 5, 12, 22, 2, 10, 8, 4, 3, 2, 7, 8, 2, 8, 13, 14, 2, 6, 15, 21, 8, 3, 2, 4, 10, 8, 4, 3, 2, 4, 3, 14, 7, 3, 2, 15, 21, 8, 3, 2, 2, 2];
   window.greifiksBin = function (cv) {
-    /* Fast path (17.12.2026): 2 digits x 8 pre-baked shades, no alpha state changes, dirty-rect clear,
-       and the digit layer redraws at half rate (digits are discrete anyway). */
-    var ctx = cv.getContext("2d"), dpr = 1, LV = 8, g = [], gw = 0, gh = 0;
+    var ctx = cv.getContext("2d"), dpr = 1, LV = 6, g = { k: [], w: [] }, gw = 0, gh = 0;
     var L = 1e9, T = 1e9, R = -1, B = -1, tick = 0;
     function glyphs() {
-      var F = Math.max(8, Math.round(11 * dpr));
-      gw = Math.ceil(F * 0.72); gh = F + 3; g = [];
-      for (var d = 0; d < 2; d++) for (var k = 0; k < LV; k++) {
-        var c = document.createElement("canvas"); c.width = gw; c.height = gh;
-        var x = c.getContext("2d");
-        x.font = F + "px ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace";
-        x.textBaseline = "top"; x.fillStyle = "rgba(0,0,0," + ((k + 1) / LV).toFixed(3) + ")";
-        x.fillText(d ? "1" : "0", 0, 1);
-        g[d * LV + k] = c;
-      }
+      var F = Math.max(9, Math.round(12 * dpr));
+      gw = Math.ceil(F * 0.95); gh = Math.ceil(F * 1.3); g = { k: [], w: [] };
+      ["k", "w"].forEach(function (cl) {
+        for (var si = 0; si < SLOTS.length; si++) for (var k = 0; k < LV; k++) {
+          var c = document.createElement("canvas"); c.width = gw; c.height = gh;
+          var x = c.getContext("2d");
+          x.font = si < 2 ? F + "px ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" : Math.round(F * 1.05) + "px 'Noto Sans Syriac', serif";
+          x.textAlign = "center"; x.textBaseline = "middle";
+          x.fillStyle = (cl === "k" ? "rgba(0,0,0," : "rgba(255,255,255,") + ((k + 1) / LV).toFixed(3) + ")";
+          if (si !== 2) x.fillText(SLOTS[si], gw / 2, gh * 0.54);
+          g[cl][si * LV + k] = c;
+        }
+      });
     }
     return {
-      cellPx: 11,
-      size: function (w, h, r) { dpr = r || 1; cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); glyphs(); L = 0; T = 0; R = cv.width; B = cv.height; },
-      /* returns false on the skipped half-rate frames: the caller then keeps the previous digits */
+      cellPx: 12,
+      size: function (w, h, r) { dpr = r || 1; cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); glyphs(); L = 0; T = 0; R = cv.width; B = cv.height;
+        if (document.fonts && document.fonts.load) document.fonts.load("16px 'Noto Sans Syriac'", "\u0710").then(glyphs); },
       begin: function () { tick ^= 1; return tick === 1; },
       clear: function () {
         if (R >= 0) ctx.clearRect(L, T, R - L, B - T);
         L = 1e9; T = 1e9; R = -1; B = -1;
       },
-      put: function (x, y, sh) {
+      /* n = running cell number (right to left), light = black ink */
+      put: function (x, y, sh, n, light) {
         var a = sh * 3.2; if (a < 0.08) return;
         var k = (a * LV) | 0; if (k >= LV) k = LV - 1;
+        var slot = sh > 0.12 ? 1 : 0; /* movement writes binary only; the words rise from still water on the front page */
+        if (slot === 2) return;
         var px = ((x * dpr) - gw * 0.5) | 0, py = ((y * dpr) - gh * 0.5) | 0;
-        ctx.drawImage(g[(sh > 0.15 ? LV : 0) + k], px, py);
+        ctx.drawImage(g[light ? "k" : "w"][slot * LV + k], px, py);
         if (px < L) L = px; if (py < T) T = py;
         if (px + gw > R) R = px + gw; if (py + gh > B) B = py + gh;
       }
@@ -411,7 +419,7 @@
     var fullFlood = ep >= 0.88;
     var invSoft = 1 / Math.max(14, 180 / pool.C);
     var flatDark = packRGBA(0, 0, 0, 255), flatLight = packRGBA(255, 255, 255, 255);
-    var shd = pool.shd; if (light) shd.fill(0);
+    var shd = pool.shd; shd.fill(0);
 
     for (var y = 0; y < H; y++) {
       var yu0 = y > 0 ? y - 1 : 0, yd0 = y < H - 1 ? y + 1 : H - 1;
@@ -451,20 +459,7 @@
         var ndh = nx * Hx + ny * Hy + nz * Hz;
         var rim = 1 - nz, rimP = rim * 0.36 + Math.sqrt(rim) * 0.64;
 
-        if (!light) {
-          var su = ndh > Hz ? (ndh - Hz) * invOneMinusHz : 0;
-          var ndh2 = -nx * Hx - ny * Hy + nz * Hz;
-          var su2 = ndh2 > Hz ? (ndh2 - Hz) * invOneMinusHz : 0;
-          var raw = su * su * 460 + su * 165 + su2 * su2 * 32 + rimP * 135;
-          var tv = (242 * raw / (165 + raw)) / 255;
-          var sky = su * su * 0.14;
-          var rr = Math.min(255, ((tv * 0.88 + sky) * 255) | 0);
-          var gg = Math.min(255, ((tv * (0.31 + 0.24 * tv) + sky * 0.82) * 255) | 0);
-          var bb = Math.min(255, ((tv * (0.05 + 0.13 * tv * tv) + sky * 0.52) * 255) | 0);
-          var wa = tv * 1.38; if (wa > 0.92) wa = 0.92;
-          var alpha = fa > wa ? fa : wa;
-          u32[i] = alpha <= 0.003 ? 0 : packRGBA(rr, gg, bb, (alpha * 255) | 0);
-        } else {
+        {
           var sd = ndh < Hz ? (Hz - ndh) * invOneMinusHz : 0;
           var suL = ndh > Hz ? (ndh - Hz) * invOneMinusHz : 0;
           var sdP = sd > 0 ? sd * (0.90 * Math.sqrt(sd) + 0.10 * sd) : 0;
@@ -475,19 +470,20 @@
           var gl = rl, bl = rl;
           /* binary shadows: the white flood stays as pixels, the shade goes to the digit layer */
           shd[i] = sh;
-          u32[i] = fa <= 0.003 ? 0 : packRGBA(255, 255, 255, (fa * 255) | 0);
+          u32[i] = fa <= 0.003 ? 0 : (light ? packRGBA(255, 255, 255, (fa * 255) | 0) : packRGBA(0, 0, 0, (fa * 255) | 0));
         }
       }
     }
     pool.ctx.putImageData(pool.img, 0, 0);
     if (pool.bin.begin()) { pool.bin.clear();
-    if (light) {
+    {
       var sxp = innerWidth / W, syp = innerHeight / H;
       var step = Math.max(1, Math.round(pool.bin.cellPx / Math.min(sxp, syp)));
-      for (var by = 1; by < H - 1; by += step)
-        for (var bx = 1; bx < W - 1; bx += step) {
+      var cols = Math.ceil((W - 2) / step), rowN = 0;
+      for (var by = 1; by < H - 1; by += step, rowN++)
+        for (var bx = 1, colN = 0; bx < W - 1; bx += step, colN++) {
           var v = shd[by * W + bx];
-          if (v > 0.03) pool.bin.put((bx + 0.5) * sxp, (by + 0.5) * syp, v);
+          if (v > 0.03) pool.bin.put((bx + 0.5) * sxp, (by + 0.5) * syp, v, rowN * cols + (cols - 1 - colN), light);
         }
     } }
   }
