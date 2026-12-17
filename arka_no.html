@@ -163,6 +163,8 @@ details.fold.sub{margin-top:28px} details.fold.sub>summary h3{display:inline;mar
 details.fold.sub>summary::after{font-size:1.2rem}
 p.fig-sub{color:var(--ink-2);margin:24px 0 16px}
 h3.pilot{margin-top:56px}
+ul.steps3{list-style:none;padding:0;margin:8px 0 32px;max-width:820px} ul.steps3 li{padding:10px 0;border-top:1px solid var(--line)} ul.steps3 b{font-weight:500;margin-right:6px}
+.summary.proof div{grid-template-columns:190px 1fr}
 .nav a,.nav button{border-radius:0!important}
 .gallery figure,.pilot-box,.grid2>div{border-radius:0}
 .gallery figure{border-color:var(--line)}
@@ -205,7 +207,7 @@ h3.pilot{margin-top:56px}
   <svg class="emblem" aria-hidden="true" viewBox="0 0 48 30"><g stroke="currentColor" stroke-width="2.4"><line x1="0" y1="15.0" x2="48" y2="15.0"/><line x1="8.0" y1="2" x2="8.0" y2="28"/><line x1="24.0" y1="2" x2="24.0" y2="28"/><line x1="40.0" y1="2" x2="40.0" y2="28"/></g></svg>
   <p class="kicker">ARKA · en liten fast bolig · oktober 2026</p>
   <h1>Et rom å vente i, eller en egen dør</h1>
-  <p class="lead">På et hotellrom tar du bare en pause under lysstoffrør. En liten bolig med sin egen klinke er der livet er ment å skje. ARKA former karet; det som gjør det levende, tilhører den som har nøkkelen.</p>
+  <p class="lead">Et hotellrom er bare en pause under lysstoffrør. En liten bolig med sin egen klinke er der livet er ment å skje. ARKA former karet; det som gjør det levende, tilhører den som har nøkkelen.</p>
   <dl class="summary"><div><dt>Hva det er</dt><dd>En fast, fabrikkbygd bolig på om lag 29 m² på en kommunal tomt, eid av kommunen og finansiert av Husbanken.</dd></div><div><dt>Hva det koster</dt><dd>Høyst om lag 1 300 kr i måneden for kommunen etter husleie, mot om lag 16 200 kr per husstand per måned for midlertidig botilbud (en norsk by, 2025).</dd></div><div><dt>Hva vi ber om</dt><dd>Et pilotprosjekt: 5 boliger, én kommune, ett år.</dd></div></dl>
   <p class="foot note-city"><b>Om eksempelbyen:</b> tallene er reelle og offentlige (kommunens netto utgifter for 2025, omtalt i Nettavisen 16.02.2026). Kommunen navngis ikke fordi det ikke er etablert kontakt med den. Kilde og utregning oppgis på forespørsel.</p>
   <a class="cta" href="mailto:pagalysm@gmail.com?subject=ARKA%20%E2%80%93%20beregning%20for%20v%C3%A5r%20kommune">Be om en beregning med deres egne tall</a>
@@ -215,56 +217,35 @@ h3.pilot{margin-top:56px}
 <!-- I -->
 <section class="slide">
   <p class="kicker">I · Det som holder</p>
-  <h2>Plikten finnes allerede, og det gjør delene også</h2>
-  <p class="lead">Kommunene har plikt til å hjelpe dem som ikke klarer å skaffe seg bolig selv. Alt som trengs for å oppfylle plikten med en fast bolig, finnes allerede: tomter med vann og strøm, fabrikker som bygger små boliger, en statlig boligbank, bostøtte. ARKA finner ikke opp noe av dette. Modellen kobler bare delene sammen.</p>
+  <h2>Plikten finnes allerede. Det gjør delene også.</h2>
+  <p class="lead">I de fleste byer har kommunen allerede plikt til å skaffe bolig til dem som ikke klarer det selv. Verktøyene for å svare på den plikten med en fast bolig finnes også: byggeklare tomter, fabrikker som lager små modulboliger, langsiktig offentlig finansiering og bostøtte. ARKA finner ikke opp noe av dette. Den setter bare delene sammen.</p>
   <div class="flow">
-    <div class="step"><b>1 · Tomt</b>En kommunal tomt med vann, avløp og strøm på plass. Aller best er en tomt som allerede er bebygd: der trenger boligen ikke ansvarlig foretak (SAK10 § 3-1 e). Én bolig per tomt sprer boligene i vanlige gater, slik Housing First-praksis anbefaler.</div>
-    <div class="step"><b>2 · Bolig</b>En ferdig bolig under 30 m² fra en etablert fabrikk, kjøpt separat gjennom åpen konkurranse til ≈28 000 kr per m².</div>
-    <div class="step"><b>3 · Eier</b>Kommunen. Mva.-kompensasjon er bare mulig for boliger som er spesielt tilrettelagt, og praksis har vært streng siden 2013, så alle tall her forutsetter at det ikke gis kompensasjon.</div>
-    <div class="step"><b>4 · Lån</b>Husbanken låner en kommune inntil 100 % av verdien (låneforskriften § 7-4), over inntil 50 år, med fast rente i inntil 20 år. Kommuner kan ikke gå konkurs.</div>
-    <div class="step"><b>5 · Husleie</b>7 050 kr i måneden uten oppvarming: det høyeste beløpet bostøtten regner med fullt ut for én person. Husleien dekker det meste av kostnaden; kommunen bærer resten, høyst omtrent 1 300 kr i måneden.</div>
+    <div class="step"><b>1 · Tomt</b>En kommunal tomt med vann, avløp og strøm på plass. Aller best en tomt som allerede har et bygg, noe som vanligvis forenkler byggesaken. Én bolig per tomt vever boligene inn i vanlige gater i stedet for å samle dem for seg.</div>
+    <div class="step"><b>2 · Bolig</b>En ferdig, fast bolig under 30 m², bygget av en etablert fabrikk og kjøpt inn gjennom en åpen anbudskonkurranse.</div>
+    <div class="step"><b>3 · Eier</b>Kommunen, eller—der kommunen helst ikke vil låne—en stiftelse eller en formålsdrevet investor med en tildelingsavtale som lar kommunen beholde retten til å plassere leietakere.</div>
+    <div class="step"><b>4 · Finansiering</b>Langsiktig, rimelig offentlig finansiering over 40 til 50 år, med fast rente der det finnes. Offentlige låntakere er lav risiko.</div>
+    <div class="step"><b>5 · Husleie</b>Satt innenfor taket for vanlig bostøtte for én person. Husleien dekker det meste av den månedlige kostnaden; kommunen bærer bare det lille gapet som er igjen.</div>
   </div>
-  <p class="foot">For en kommune som ikke ønsker å låne: en stiftelse eller investor eier boligene med lån fra Husbanken på 85 %, under en tilvisningsavtale som gir kommunen rett til å tildele leietakere. Den løsningen krever mer enn 15 % egenkapital for å kunne finansieres. Se «Ett hus, tre finansieringsmodeller».</p>
 </section>
 
 <!-- II -->
 <section class="slide">
-  <p class="kicker">II · Det som ikke holder</p>
-  <h2>Det midlertidige svaret har blitt det langvarige og dyre</h2>
-  <p class="lead">I 2024 bodde 7 077 husstander i midlertidig botilbud, det høyeste tallet som er registrert og 60 % flere enn i 2021. En norsk by brukte om lag 16 200 kr per husstand per måned på dette i 2025. En fast ARKA-bolig ville kostet den samme kommunen høyst om lag 1 300 kr i måneden etter husleie.</p>
-  <p>Mangelen er ikke boliger som sådan. Ved utgangen av 2025 sto 9 396 kommunale boliger uten leietaker, mens 14 458 søknader om kommunal bolig ble avslått (SSB-tabell 12008 og 12012). Der ledige boliger passer, bør de brukes først. Det boligmassen mangler, er den enkle, robuste boligen spredt i vanlige gater. Pengene brukes allerede; spørsmålet er hva de kjøper.</p>
-  <details class="fold sub"><summary><h3>Tallene</h3></summary>
-  <div class="grid3">
-    <div class="card"><div class="n">7&nbsp;077</div><div class="l">husstander i midlertidig botilbud i 2024: det høyeste antallet som noen gang er registrert, en økning på 60 % siden 2021 <span class="tag">kilde</span></div></div>
-    <div class="card"><div class="n">≈16&nbsp;200 kr</div><div class="l">per husstand per måned: netto utgifter til midlertidig botilbud i en norsk by i 2025 (13,6 mill. kr, omtrent 70 husstander) <span class="tag">beregnet</span></div></div>
-    <div class="card"><div class="n">2&nbsp;000 kr</div><div class="l">per døgn: den øvre satsen Stavanger betaler; over 40 mill. kr brukt på tjenesten i fjor <span class="tag">kilde</span></div></div>
-  </div>
-  <p class="fig-sub">Kroner per måned, per husstand. Til venstre: det en norsk by i gjennomsnitt betalte for midlertidig botilbud i 2025. Det er et gjennomsnitt over året for alle husstandene, også dem som bare bodde der en kort periode. En hel måned på hotell koster langt mer. Til høyre: det meste en fast ARKA-bolig koster kommunen etter husleie, med vanlig tomt, uten mva.-kompensasjon og uten gavebidrag. <span class="tag">beregnet</span></p>
-  <div class="chart" style="margin-top:32px">
-    <h3>Kommunens netto månedlige kostnad per husstand som får bolig</h3>
-    <p class="note">Bolig: lån fra Husbanken til 4,774 % (20 år fast rente, oktober 2026) over 50 år, driftskostnader 1 640 kr/mnd. (vedlikehold, kommunale avgifter, forsikring), husleie 7 050 kr ved 95 % utleiegrad, uten mva.-kompensasjon. Midlertidig botilbud: Stavangers øvre døgnsats × 365 / 12; en norsk bys netto utgift i 2025 ÷ omtrent 70 husstander.</p>
-    <div id="c1"></div>
-  </div>
-  <p class="fig-sub">Samme omfang i hver søyle: én liten fast bolig, inkludert grunnarbeid og tilknytninger. Besparelsen kommer av måten boligen kjøpes på, ikke av at det bygges mindre.</p>
-  <div class="chart">
-    <h3>Investeringskostnad per bolig, millioner kroner ekskl. mva.</h3>
-    <p class="note">Anbud på hardbruksbolig: Ringsaker 2024, én hardbruksbolig, komplett leveranse inkl. klargjøring av tomt, vann og strøm. Totalentreprise: anslag oppgitt av kommuner i egne kunngjøringer, 55–85 000 kr/m² × 30 m². ARKA-veien: modul ≈28 000 kr/m² × 30 m², grunnarbeid 275 000 kr på vanlig tomt eller 100 000 kr på opparbeidet tomt, pluss 40 000 kr i bikostnader.</p>
-    <div id="c2"></div>
-  </div>
-  <div class="chart" style="margin-top:24px"><h3>Kommunens netto månedlige kostnad etter husleie, uten mva.-kompensasjon</h3>
-    <p class="note">Lån til 4,774 % over 50 år med månedlige terminer; driftskostnader 1 640 kr/mnd.; husleie 7 050 kr ved 95 % utleiegrad; 40 000 kr i bikostnader per bolig. En opparbeidet tomt med et gavebidrag på 200 000 kr gir et overskudd på omtrent 535 kr i måneden.</p>
-    <div id="c3"></div>
-  </div>
-  <p class="foot"><b>I de seks største boligmarkedene er regnestykket sterkere.</b> Bostøtten har høyere boutgiftstak i Oslo (+27 982 kr i året) og i Bergen, Trondheim, Tromsø, Stavanger og Bærum (+19 079 kr), slik at husleien kan være 8 640–9 382 kr i måneden. Der dekker en bolig på opparbeidet tomt sitt eget lån 1,22–1,35 ganger, uten gave og uten mva.-kompensasjon (forskrift om bostøtte § 3).</p>
-  <p class="foot">Husleien alene dekker ikke lånet i alle tilfeller, og modellen later ikke som om den gjør det. Med mva.-kompensasjon, som bare er mulig for spesielt tilrettelagte boliger, blir hvert tilfelle omtrent 1 100–1 300 kr bedre i måneden. Over 20 år lønner boligen seg for enhver kommune der midlertidig botilbud koster mer enn omtrent 9 600–11 000 kr per husstand per måned (317–363 kr per døgn). Gjennomsnittet i eksempelbyen i 2025 var omtrent 16 200.</p>
-  </details>
+  <p class="kicker">II · Der det glipper</p>
+  <h2>Det midlertidige svaret har blitt det langvarige og dyre.</h2>
+  <p class="lead">Når faste boliger for én person mangler, faller kommunene tilbake på nødrom, hospits og leide hotellrom. Det koster gjerne flere ganger mer enn nettokostnaden ved å eie en liten fast bolig—og det kjøper verken stabilitet, privatliv eller en varig verdi.</p>
+  <p>Mangelen er sjelden bare det samlede antallet boliger. Tomme kommunale boliger står ofte uutleid samtidig som søknader avslås, fordi boligmassen ikke passer behovet. Det som mangler, er den enkle, varige boligen med egen dør, plassert stille i en vanlig gate. Pengene brukes allerede; spørsmålet er bare hva de kjøper.</p>
 </section>
 
 <!-- III -->
 <section class="slide" id="design">
-  <p class="kicker">III · Det som kan bygges opp igjen</p>
-  <h2>Én liten bolig, så fem, så dokumentasjonen</h2>
-  <p class="lead">ARKA 29 er en enkelt bolig under 30 m²: egen inngang, bad, et sted å lage mat, sove og sitte, og en ekstra dør på baksiden. Den er tegnet etter reglene som lar en kommune bestille den uten ny byggeforskrift eller ny bank.</p>
+  <p class="kicker">III · Det som tetter gapet</p>
+  <h2>Én liten bolig, så fem, så dokumentasjonen.</h2>
+  <p class="lead">ARKA 29 er én bolig under 30 m²: egen inngang, et bad, plass til å lage mat, sove og sitte, og en dør nummer to på baksiden. Den er tegnet for å fungere innenfor dagens bygge- og låneregler, uten å vente på en ny forskrift eller en ny bank.</p>
+  <ul class="steps3">
+    <li><b>Én</b> beviser enheten, byggesaksveien og den faktiske kostnaden på en ekte tomt.</li>
+    <li><b>Fem</b> beviser at det kan gjentas: innkjøp, transport, plassering og stabile leieforhold.</li>
+    <li><b>Dokumentasjonen</b> gir kommunen kontrollerte tall til å skalere—eller stoppe—på fakta i stedet for løfter.</li>
+  </ul>
   <div class="gallery">
     <figure class="wide"><img src="arka_img/04_arka29_cutaway.jpg" alt="Oppskåret skisse av ARKA 29 sett ovenfra: bad, stue og soveplass med minikjøkken, seng og teknisk skap, ytre mål 11 500 × 2 950 mm" loading="lazy" width="1600" height="992"><figcaption>Planen sett fra inngangen: bad (WC, dusj, servant), opphold og skrivebord, minikjøkken, seng, teknisk skap som åpnes utenfra. Sekundær utgang på baksiden.</figcaption></figure>
   </div>
@@ -326,6 +307,44 @@ h3.pilot{margin-top:56px}
     <p class="note">Samme grunnlag for begge søylene: opparbeidet tomt, uten mva.-kompensasjon. Kjøpt direkte: 1,225 mill. kr per bolig inkl. mva., altså 8 hele boliger. Katalysator: 270 000 kr per bolig med kommunalt lån fra Husbanken.</p>
     <div id="c4"></div>
   </div>
+  </details>
+</section>
+
+<!-- proof -->
+<section class="slide">
+  <p class="kicker">Konseptbevis · Norge</p>
+  <dl class="summary proof">
+    <div><dt>Midlertidig bolig</dt><dd>I 2024 bodde 7 077 husstander i midlertidig bolig—det høyeste tallet som er registrert, 60 % over 2021. I 2025 brukte én norsk by om lag 16 200 kr per husstand per måned på det.</dd></div>
+    <div><dt>Misforhold</dt><dd>Ved utgangen av 2025 stod 9 396 kommunale boliger uutleid, mens 14 458 søknader om kommunal bolig ble avslått (SSB-tabell 12008 og 12012). Der eksisterende boliger passer, bør de brukes først.</dd></div>
+    <div><dt>Byggesak</dt><dd>På en tomt som allerede har et bygg, krever en liten frittliggende bolig under 30 m² som regel ikke ansvarlig foretak (SAK10 § 3-1 e).</dd></div>
+    <div><dt>Innkjøp og mva.</dt><dd>≈28 000 kr per m² etter leverandørens listepris; den åpne anbudskonkurransen setter den reelle prisen. Mva.-kompensasjon gjelder bare for spesielt tilpassede boliger, og praksis har vært streng siden 2013, så alle tall forutsetter ingen kompensasjon.</dd></div>
+    <div><dt>Finansiering</dt><dd>Husbanken låner ut til kommuner opptil 100 % av verdien (låneforskriften § 7-4) over opptil 50 år, med fast rente i opptil 20. Alternativt kan en stiftelse eller investor eie boligen med 85 % lån i Husbanken under en tilvisningsavtale (som regel kreves mer enn 15 % egenkapital for at det skal være bankbart).</dd></div>
+    <div><dt>Månedsregnestykket</dt><dd>Husleie på 7 050 kr i måneden uten oppvarming—det høyeste bostøtten regner fullt for én person. Etter husleien bærer kommunen høyst om lag 1 300 kr i måneden.</dd></div>
+  </dl>
+  <details class="fold sub"><summary><h3>Tallene</h3></summary>
+  <div class="grid3">
+    <div class="card"><div class="n">7&nbsp;077</div><div class="l">husstander i midlertidig botilbud i 2024: det høyeste antallet som noen gang er registrert, en økning på 60 % siden 2021 <span class="tag">kilde</span></div></div>
+    <div class="card"><div class="n">≈16&nbsp;200 kr</div><div class="l">per husstand per måned: netto utgifter til midlertidig botilbud i en norsk by i 2025 (13,6 mill. kr, omtrent 70 husstander) <span class="tag">beregnet</span></div></div>
+    <div class="card"><div class="n">2&nbsp;000 kr</div><div class="l">per døgn: den øvre satsen Stavanger betaler; over 40 mill. kr brukt på tjenesten i fjor <span class="tag">kilde</span></div></div>
+  </div>
+  <p class="fig-sub">Kroner per måned, per husstand. Til venstre: det en norsk by i gjennomsnitt betalte for midlertidig botilbud i 2025. Det er et gjennomsnitt over året for alle husstandene, også dem som bare bodde der en kort periode. En hel måned på hotell koster langt mer. Til høyre: det meste en fast ARKA-bolig koster kommunen etter husleie, med vanlig tomt, uten mva.-kompensasjon og uten gavebidrag. <span class="tag">beregnet</span></p>
+  <div class="chart" style="margin-top:32px">
+    <h3>Kommunens netto månedlige kostnad per husstand som får bolig</h3>
+    <p class="note">Bolig: lån fra Husbanken til 4,774 % (20 år fast rente, oktober 2026) over 50 år, driftskostnader 1 640 kr/mnd. (vedlikehold, kommunale avgifter, forsikring), husleie 7 050 kr ved 95 % utleiegrad, uten mva.-kompensasjon. Midlertidig botilbud: Stavangers øvre døgnsats × 365 / 12; en norsk bys netto utgift i 2025 ÷ omtrent 70 husstander.</p>
+    <div id="c1"></div>
+  </div>
+  <p class="fig-sub">Samme omfang i hver søyle: én liten fast bolig, inkludert grunnarbeid og tilknytninger. Besparelsen kommer av måten boligen kjøpes på, ikke av at det bygges mindre.</p>
+  <div class="chart">
+    <h3>Investeringskostnad per bolig, millioner kroner ekskl. mva.</h3>
+    <p class="note">Anbud på hardbruksbolig: Ringsaker 2024, én hardbruksbolig, komplett leveranse inkl. klargjøring av tomt, vann og strøm. Totalentreprise: anslag oppgitt av kommuner i egne kunngjøringer, 55–85 000 kr/m² × 30 m². ARKA-veien: modul ≈28 000 kr/m² × 30 m², grunnarbeid 275 000 kr på vanlig tomt eller 100 000 kr på opparbeidet tomt, pluss 40 000 kr i bikostnader.</p>
+    <div id="c2"></div>
+  </div>
+  <div class="chart" style="margin-top:24px"><h3>Kommunens netto månedlige kostnad etter husleie, uten mva.-kompensasjon</h3>
+    <p class="note">Lån til 4,774 % over 50 år med månedlige terminer; driftskostnader 1 640 kr/mnd.; husleie 7 050 kr ved 95 % utleiegrad; 40 000 kr i bikostnader per bolig. En opparbeidet tomt med et gavebidrag på 200 000 kr gir et overskudd på omtrent 535 kr i måneden.</p>
+    <div id="c3"></div>
+  </div>
+  <p class="foot"><b>I de seks største boligmarkedene er regnestykket sterkere.</b> Bostøtten har høyere boutgiftstak i Oslo (+27 982 kr i året) og i Bergen, Trondheim, Tromsø, Stavanger og Bærum (+19 079 kr), slik at husleien kan være 8 640–9 382 kr i måneden. Der dekker en bolig på opparbeidet tomt sitt eget lån 1,22–1,35 ganger, uten gave og uten mva.-kompensasjon (forskrift om bostøtte § 3).</p>
+  <p class="foot">Husleien alene dekker ikke lånet i alle tilfeller, og modellen later ikke som om den gjør det. Med mva.-kompensasjon, som bare er mulig for spesielt tilrettelagte boliger, blir hvert tilfelle omtrent 1 100–1 300 kr bedre i måneden. Over 20 år lønner boligen seg for enhver kommune der midlertidig botilbud koster mer enn omtrent 9 600–11 000 kr per husstand per måned (317–363 kr per døgn). Gjennomsnittet i eksempelbyen i 2025 var omtrent 16 200.</p>
   </details>
 </section>
 
