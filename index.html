@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' https://gc.zgo.at 'sha256-ne32NrWky/Z6lIDncu8jGPBn31TP8qbNg/EPK7StJ2Q='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https://mantaspagalys.goatcounter.com; connect-src 'self' https://mantaspagalys.goatcounter.com; font-src 'self' https://fonts.gstatic.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' https://gc.zgo.at 'sha256-OgAekP7G1wANmKgGxs3a7seiK0QxJIqdlK+VCefWCP0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https://mantaspagalys.goatcounter.com; connect-src 'self' https://mantaspagalys.goatcounter.com; font-src 'self' https://fonts.gstatic.com">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mantas Pagalys</title>
 <meta name="description" content="Mantas Pagalys. On things that hold weight: roof trusses, technical standards, and spare sentences.">
@@ -91,6 +91,7 @@ html.still canvas { display: none; }
 
 <main id="idx">
   <ul>
+    <li class="isle"><a class="t dw" href="gangway.html" data-i18n="c0_t">Gangway</a><span class="s dw" data-i18n="c0_m">What came aboard last</span></li>
     <li class="isle"><a class="t dw" href="dossier.html" data-i18n="c1_t">Bio</a><span class="s dw" data-i18n="c1_m">2006&ndash;2026</span></li>
     <li class="isle"><a class="t dw" href="mechanics.html" data-i18n="c2_t">Form</a><span class="s dw" data-i18n="c2_m">Timber Frame &middot; Skiftesverk</span></li>
     <li class="isle"><a class="t dw" href="writing.html" data-i18n="c3_t">Ink</a><span class="s dw" data-i18n="c3_m">Antinovel&#279; &middot; Fragments &middot; Legends</span></li>
@@ -105,13 +106,13 @@ html.still canvas { display: none; }
 <script>
 (function () {
   window.greifiksI18n({
-    lt: { th1: "Apie tai, kas laiko svorį:", th2: "stogo santvaros, techniniai standartai ir taupūs sakiniai.", nav_index: "Rodyklė", c1_t: "Bio", c1_m: "2006&ndash;2026", c2_t: "Forma", c2_m: "Medinis karkasas &middot; Skiftesverk",
+    lt: { c0_t: "Trapas", c0_m: "Kas įlipo paskutinis", th1: "Apie tai, kas laiko svorį:", th2: "stogo santvaros, techniniai standartai ir taupūs sakiniai.", nav_index: "Rodyklė", c1_t: "Bio", c1_m: "2006&ndash;2026", c2_t: "Forma", c2_m: "Medinis karkasas &middot; Skiftesverk",
       c3_t: "Rašalas", c3_m: "Antinovelė &middot; Nuotrupos &middot; Padavimai", c4_t: "Lęšis", c4_s1: "Atvaizdai", c4_s2: "Juosta",
       c5_t: "Klėtis", c5_m: "ARKA &middot; Mažas medinis namas", c6_t: "Atliepk", c6_m: "Užsakymai &middot; Pagautė" },
-    pt: { th1: "Sobre o que sustenta peso:", th2: "tesouras de telhado, normas técnicas e frases enxutas.", nav_index: "Índice", c1_t: "Bio", c1_m: "2006&ndash;2026", c2_t: "Forma", c2_m: "Estrutura de madeira &middot; Skiftesverk",
+    pt: { c0_t: "Prancha", c0_m: "O que subiu a bordo por último", th1: "Sobre o que sustenta peso:", th2: "tesouras de telhado, normas técnicas e frases enxutas.", nav_index: "Índice", c1_t: "Bio", c1_m: "2006&ndash;2026", c2_t: "Forma", c2_m: "Estrutura de madeira &middot; Skiftesverk",
       c3_t: "Tinta", c3_m: "Antinovel&#279; &middot; Fragmentos &middot; Lendas", c4_t: "Lente", c4_s1: "Fotos", c4_s2: "Filme",
       c5_t: "Cofre", c5_m: "ARKA &middot; Casa pequena de madeira", c6_t: "Retorno", c6_m: "Encomendas &middot; Apoio" },
-    no: { th1: "Om det som bærer vekt:", th2: "takstoler, tekniske standarder og knappe setninger.", nav_index: "Indeks", c1_t: "Bio", c1_m: "2006&ndash;2026", c2_t: "Form", c2_m: "Trekonstruksjon &middot; Skiftesverk",
+    no: { c0_t: "Landgang", c0_m: "Det som kom om bord sist", th1: "Om det som bærer vekt:", th2: "takstoler, tekniske standarder og knappe setninger.", nav_index: "Indeks", c1_t: "Bio", c1_m: "2006&ndash;2026", c2_t: "Form", c2_m: "Trekonstruksjon &middot; Skiftesverk",
       c3_t: "Blekk", c3_m: "Antinovelė &middot; Fragmenter &middot; Sagn", c4_t: "Linse", c4_s1: "Stillbilder", c4_s2: "Film",
       c5_t: "Hvelv", c5_m: "ARKA &middot; Lite trehus", c6_t: "Gjensvar", c6_m: "Oppdrag &middot; Støtte" },
     onChange: function () { if (window.__tarRedraw) requestAnimationFrame(window.__tarRedraw); }
@@ -174,9 +175,12 @@ html.still canvas { display: none; }
         "uniform float u_slope;",
         "in vec2 v_uv;",
         "out vec4 outCol;",
-        "void main(){",
+        "uniform sampler2D u_g;",
+        "uniform vec2 u_res;",
+        "uniform vec2 u_cell;",
+        "vec4 surf(vec2 tuv){",
         "  vec2 px = 1.0 / u_grid;",
-        "  vec2 p = v_uv * u_grid - 0.5;",
+        "  vec2 p = tuv * u_grid - 0.5;",
         "  vec2 fp = fract(p);",
         "  vec2 qf = fp * fp * fp * (fp * (fp * 6.0 - 15.0) + 10.0);",
         "  vec2 uv = (floor(p) + qf + 0.5) * px;",
@@ -189,19 +193,22 @@ html.still canvas { display: none; }
         "  float gy = hD - hU;",
         "  float D = u_well.z, R = u_well.w;",
         "  if (D > 0.001) {",
-        "    vec2 d = v_uv * u_grid - u_well.xy;",
+        "    vec2 d = tuv * u_grid - u_well.xy;",
         "    float r2 = dot(d, d), R2 = R * R;",
         "    if (r2 < R2 * 22.0) {",
         "      float q2 = r2 + R2, q = sqrt(q2), fac = 2.0 * D * R / (q * q2);",
         "      gx += fac * d.x; gy += fac * d.y; h -= D * R / q;",
         "    }",
         "  }",
-        "  vec3 n = normalize(vec3(-gx * u_slope, -gy * u_slope, 1.0));",
+        "  return vec4(normalize(vec3(-gx * u_slope, -gy * u_slope, 1.0)), h);",
+        "}",
+        "void main(){",
         "  float Hz = u_hv.z, inv1 = u_hv.w;",
-        "  float ndh = dot(n, u_hv.xyz);",
-        "  float rim = max(0.0, 1.0 - n.z);",
-        "  float rimP = rim * 0.36 + sqrt(rim) * 0.64;",
         "  if (u_light < 0.5) {",
+        "    vec4 s = surf(v_uv); vec3 n = s.xyz;",
+        "    float ndh = dot(n, u_hv.xyz);",
+        "    float rim = max(0.0, 1.0 - n.z);",
+        "    float rimP = rim * 0.36 + sqrt(rim) * 0.64;",
         "    float su = max(0.0, (ndh - Hz) * inv1);",
         "    float ndh2 = -n.x * u_hv.x - n.y * u_hv.y + n.z * Hz;",
         "    float su2 = max(0.0, (ndh2 - Hz) * inv1);",
@@ -211,12 +218,23 @@ html.still canvas { display: none; }
         "    vec3 col = vec3(t * 0.88 + sky, t * (0.31 + 0.24 * t) + sky * 0.82, t * (0.05 + 0.13 * t * t) + sky * 0.52);",
         "    outCol = vec4(clamp(col, 0.0, 1.0), 1.0);",
         "  } else {",
+        /* binary shadows on the GPU: one shade per character cell, drawn as a 0 (soft) or 1 (deep) */
+        "    vec2 pp = v_uv * u_res;",
+        "    vec2 cell = floor(pp / u_cell);",
+        "    vec2 loc = (pp - cell * u_cell) / u_cell;",
+        "    vec4 s = surf((cell + 0.5) * u_cell / u_res); vec3 n = s.xyz;",
+        "    float ndh = dot(n, u_hv.xyz);",
+        "    float rim = max(0.0, 1.0 - n.z);",
+        "    float rimP = rim * 0.36 + sqrt(rim) * 0.64;",
         "    float sd = max(0.0, (Hz - ndh) * inv1);",
         "    float suL = max(0.0, (ndh - Hz) * inv1);",
         "    float sdP = sd * (0.90 * sqrt(sd) + 0.10 * sd);",
         "    float raw = sdP * 340.0 + rimP * 145.0;",
-        "    float sh = clamp((225.0 * raw / (150.0 + raw) - suL * suL * 24.0 - h * 5.0) / 255.0, 0.0, 0.88);",
-        "    outCol = vec4(clamp(vec3(1.0 - sh * 0.80), 0.0, 1.0), 1.0);",
+        "    float sh = clamp((225.0 * raw / (150.0 + raw) - suL * suL * 24.0 - s.w * 5.0) / 255.0, 0.0, 0.88);",
+        "    float a = clamp(sh * 3.2, 0.0, 1.0); a = a < 0.08 ? 0.0 : a;",
+        "    float dig = sh > 0.15 ? 1.0 : 0.0;",
+        "    float ink = a * texture(u_g, vec2((dig + loc.x) * 0.5, loc.y)).a;",
+        "    outCol = vec4(vec3(1.0 - ink), 1.0);",
         "  }",
         "}"
       ].join("\n");
@@ -238,7 +256,23 @@ html.still canvas { display: none; }
       ctx.texParameteri(ctx.TEXTURE_2D, ctx.TEXTURE_WRAP_T, ctx.CLAMP_TO_EDGE);
       ctx.uniform1i(ctx.getUniformLocation(pr, "u_h"), 0);
       ctx.uniform4f(ctx.getUniformLocation(pr, "u_hv"), Hx, Hy, Hz, invOneMinusHz);
+      /* glyph atlas: "0" and "1" side by side, white on transparent, 2x for crisp edges */
+      var ga = document.createElement("canvas"), GW = 18, GH = 26; ga.width = GW * 2; ga.height = GH;
+      var gx2 = ga.getContext("2d");
+      gx2.font = "22px ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace";
+      gx2.textAlign = "center"; gx2.textBaseline = "middle"; gx2.fillStyle = "#fff";
+      gx2.fillText("0", GW * 0.5, GH * 0.54); gx2.fillText("1", GW * 1.5, GH * 0.54);
+      var gTex = ctx.createTexture(); ctx.activeTexture(ctx.TEXTURE1); ctx.bindTexture(ctx.TEXTURE_2D, gTex);
+      ctx.texParameteri(ctx.TEXTURE_2D, ctx.TEXTURE_MIN_FILTER, ctx.LINEAR);
+      ctx.texParameteri(ctx.TEXTURE_2D, ctx.TEXTURE_MAG_FILTER, ctx.LINEAR);
+      ctx.texParameteri(ctx.TEXTURE_2D, ctx.TEXTURE_WRAP_S, ctx.CLAMP_TO_EDGE);
+      ctx.texParameteri(ctx.TEXTURE_2D, ctx.TEXTURE_WRAP_T, ctx.CLAMP_TO_EDGE);
+      ctx.texImage2D(ctx.TEXTURE_2D, 0, ctx.RGBA, ctx.RGBA, ctx.UNSIGNED_BYTE, ga);
+      ctx.activeTexture(ctx.TEXTURE0); ctx.bindTexture(ctx.TEXTURE_2D, glTex);
+      ctx.uniform1i(ctx.getUniformLocation(pr, "u_g"), 1);
+      ctx.uniform2f(ctx.getUniformLocation(pr, "u_cell"), 9.0, 13.0);
       glU = {
+        res: ctx.getUniformLocation(pr, "u_res"),
         grid: ctx.getUniformLocation(pr, "u_grid"),
         well: ctx.getUniformLocation(pr, "u_well"),
         light: ctx.getUniformLocation(pr, "u_light"),
@@ -296,6 +330,7 @@ html.still canvas { display: none; }
       gl.bindTexture(gl.TEXTURE_2D, glTex);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.R16F, W, H, 0, gl.RED, gl.FLOAT, ren);
       gl.uniform2f(glU.grid, W, H);
+      gl.uniform2f(glU.res, vw, vh);
       gl.uniform1f(glU.slope, slopeGain);
     } else {
       fab.width = W; fab.height = H; img = fctx.createImageData(W, H);
@@ -599,8 +634,8 @@ html.still canvas { display: none; }
   }
 
   function renderFabric(D, R, gcx, gcy, light) {
-    if (light && bin) {
-      /* the water under the digits is plain white: paint it once, not every frame */
+    if (light && bin && !gl) {
+      /* 2D fallback only: digits on the CPU layer (the WebGL path draws them in the shader) */
       if (!fabWhite) {
         if (gl) { gl.clearColor(1, 1, 1, 1); gl.clear(gl.COLOR_BUFFER_BIT); }
         else if (fctx) { u32.fill(flatLightPx); fctx.putImageData(img, 0, 0); }
